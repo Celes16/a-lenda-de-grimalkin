@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c81bl2vp2tf5r"
+path="res://.godot/imported/25. Tales by Firelight.wav-acd5d3fbcbe90dd251089bc0b27c9724.sample"
+
+[deps]
+
+source_file="res://audio/Loops/Wav/25. Tales by Firelight.wav"
+dest_files=["res://.godot/imported/25. Tales by Firelight.wav-acd5d3fbcbe90dd251089bc0b27c9724.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

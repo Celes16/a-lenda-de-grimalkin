@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dp6f6cqrl03co"
+path="res://.godot/imported/6. Moonlit Vale.wav-52a29103b449d80ed50bb9e8226bcedf.sample"
+
+[deps]
+
+source_file="res://audio/Tracks/Wav/6. Moonlit Vale.wav"
+dest_files=["res://.godot/imported/6. Moonlit Vale.wav-52a29103b449d80ed50bb9e8226bcedf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

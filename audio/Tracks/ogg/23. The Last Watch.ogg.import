@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cxneydohxopyy"
+path="res://.godot/imported/23. The Last Watch.ogg-7e7ab4e8bdef7958908f633d27bfcb5e.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Tracks/ogg/23. The Last Watch.ogg"
+dest_files=["res://.godot/imported/23. The Last Watch.ogg-7e7ab4e8bdef7958908f633d27bfcb5e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

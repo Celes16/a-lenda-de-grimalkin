@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://247p3bbw2dlr"
+path="res://.godot/imported/4. Ballad of Ashenwood.ogg-99325ffbe4f9b94cf695bfa7551f82dc.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/4. Ballad of Ashenwood.ogg"
+dest_files=["res://.godot/imported/4. Ballad of Ashenwood.ogg-99325ffbe4f9b94cf695bfa7551f82dc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

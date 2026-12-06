@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://def2pmextk57k"
+path="res://.godot/imported/7. Chant of the Fallen.ogg-fe62dd32867d9650f9c19e5b93c37ec6.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/7. Chant of the Fallen.ogg"
+dest_files=["res://.godot/imported/7. Chant of the Fallen.ogg-fe62dd32867d9650f9c19e5b93c37ec6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

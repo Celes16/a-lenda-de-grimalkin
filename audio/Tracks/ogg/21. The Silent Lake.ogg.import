@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ca4smp2rkojil"
+path="res://.godot/imported/21. The Silent Lake.ogg-94a1c4cabee9da791044e2ece63ff23a.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Tracks/ogg/21. The Silent Lake.ogg"
+dest_files=["res://.godot/imported/21. The Silent Lake.ogg-94a1c4cabee9da791044e2ece63ff23a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

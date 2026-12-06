@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cc1haykq6j3km"
+path="res://.godot/imported/1. Dawn of Blades.ogg-80fb0c23ab5c34eda56df7ca875ae1db.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Tracks/ogg/1. Dawn of Blades.ogg"
+dest_files=["res://.godot/imported/1. Dawn of Blades.ogg-80fb0c23ab5c34eda56df7ca875ae1db.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

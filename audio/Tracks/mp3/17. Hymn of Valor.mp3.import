@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dv0tyym0y5uv8"
+path="res://.godot/imported/17. Hymn of Valor.mp3-5f45ea058426e122df99240404a03c02.mp3str"
+
+[deps]
+
+source_file="res://audio/Tracks/mp3/17. Hymn of Valor.mp3"
+dest_files=["res://.godot/imported/17. Hymn of Valor.mp3-5f45ea058426e122df99240404a03c02.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

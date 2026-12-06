@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://e46x32u3603b"
+path="res://.godot/imported/4. Ballad of Ashenwood.mp3-2b3a1e22c4051d50b051bc0664cd0f71.mp3str"
+
+[deps]
+
+source_file="res://audio/Tracks/mp3/4. Ballad of Ashenwood.mp3"
+dest_files=["res://.godot/imported/4. Ballad of Ashenwood.mp3-2b3a1e22c4051d50b051bc0664cd0f71.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

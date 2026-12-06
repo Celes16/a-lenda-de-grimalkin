@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cg5u7360hj3ac"
+path="res://.godot/imported/12. March of Iron.ogg-0d9ff0435a631af30a99aedbff5098a8.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/12. March of Iron.ogg"
+dest_files=["res://.godot/imported/12. March of Iron.ogg-0d9ff0435a631af30a99aedbff5098a8.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

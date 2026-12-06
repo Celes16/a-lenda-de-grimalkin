@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://doyucpytcbgm5"
+path="res://.godot/imported/19. Call of the Raven.ogg-6ca67e7a097ae46004a462d730f576ac.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/19. Call of the Raven.ogg"
+dest_files=["res://.godot/imported/19. Call of the Raven.ogg-6ca67e7a097ae46004a462d730f576ac.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

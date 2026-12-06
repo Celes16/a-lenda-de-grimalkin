@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dsr4c4vi72n8e"
+path="res://.godot/imported/11. Whispers in the Fog.ogg-aaecd0489291f3fd779247d3c4de62cd.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/11. Whispers in the Fog.ogg"
+dest_files=["res://.godot/imported/11. Whispers in the Fog.ogg-aaecd0489291f3fd779247d3c4de62cd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://q22y6w1ni1l6"
+path="res://.godot/imported/28. Tales of the Hearth.ogg-1791cbdf99a04f4829a833214323e78e.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/28. Tales of the Hearth.ogg"
+dest_files=["res://.godot/imported/28. Tales of the Hearth.ogg-1791cbdf99a04f4829a833214323e78e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

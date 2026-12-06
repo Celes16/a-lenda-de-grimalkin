@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cm6xhon678f21"
+path="res://.godot/imported/15. Legends of the Flame.ogg-b0571cbbb450ba2c21e068e53498ce93.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Tracks/ogg/15. Legends of the Flame.ogg"
+dest_files=["res://.godot/imported/15. Legends of the Flame.ogg-b0571cbbb450ba2c21e068e53498ce93.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

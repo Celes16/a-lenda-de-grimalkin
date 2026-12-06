@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dx7galj1duq17"
+path="res://.godot/imported/5. Riders of the Storm.mp3-7eba10d5748205624891d672a6bea724.mp3str"
+
+[deps]
+
+source_file="res://audio/Loops/mp3/5. Riders of the Storm.mp3"
+dest_files=["res://.godot/imported/5. Riders of the Storm.mp3-7eba10d5748205624891d672a6bea724.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

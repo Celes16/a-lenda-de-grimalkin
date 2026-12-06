@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bimxcs8v6b26x"
+path="res://.godot/imported/26. Echoes of Eternity.ogg-5d3fdb1819536ab8890f57146187268d.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Tracks/ogg/26. Echoes of Eternity.ogg"
+dest_files=["res://.godot/imported/26. Echoes of Eternity.ogg-5d3fdb1819536ab8890f57146187268d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ccej2syyau7ja"
+path="res://.godot/imported/27. The Broken Crown.ogg-8cd5dddff9d41303b98b85368386b025.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/27. The Broken Crown.ogg"
+dest_files=["res://.godot/imported/27. The Broken Crown.ogg-8cd5dddff9d41303b98b85368386b025.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

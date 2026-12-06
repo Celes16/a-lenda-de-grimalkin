@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bsqgm4v64h8hj"
+path="res://.godot/imported/6. Moonlit Vale.ogg-23e4aa17468e2a3f09174d12698c5a75.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Tracks/ogg/6. Moonlit Vale.ogg"
+dest_files=["res://.godot/imported/6. Moonlit Vale.ogg-23e4aa17468e2a3f09174d12698c5a75.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://di8wbb8hea0fk"
+path="res://.godot/imported/19. Call of the Raven.mp3-7966ff0576d03f6501aa5440faa498e0.mp3str"
+
+[deps]
+
+source_file="res://audio/Tracks/mp3/19. Call of the Raven.mp3"
+dest_files=["res://.godot/imported/19. Call of the Raven.mp3-7966ff0576d03f6501aa5440faa498e0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

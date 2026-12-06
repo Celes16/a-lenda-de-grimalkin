@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://swmo7b3jjo7u"
+path="res://.godot/imported/13. The Forgotten Grove.mp3-1911a9499ec3f97cc9af13ce0714c7a1.mp3str"
+
+[deps]
+
+source_file="res://audio/Loops/mp3/13. The Forgotten Grove.mp3"
+dest_files=["res://.godot/imported/13. The Forgotten Grove.mp3-1911a9499ec3f97cc9af13ce0714c7a1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

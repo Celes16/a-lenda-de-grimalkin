@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://br3ytwvenmltl"
+path="res://.godot/imported/22. Banners in the Wind.mp3-450d13fdd56af81808b36fbc63f1e65c.mp3str"
+
+[deps]
+
+source_file="res://audio/Loops/mp3/22. Banners in the Wind.mp3"
+dest_files=["res://.godot/imported/22. Banners in the Wind.mp3-450d13fdd56af81808b36fbc63f1e65c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

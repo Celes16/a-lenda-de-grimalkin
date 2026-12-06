@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://7fxx4pivkw5p"
+path="res://.godot/imported/10. Crown of Thorns.ogg-03f4e4fda8c10fd06a80da4626c7c041.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/10. Crown of Thorns.ogg"
+dest_files=["res://.godot/imported/10. Crown of Thorns.ogg-03f4e4fda8c10fd06a80da4626c7c041.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

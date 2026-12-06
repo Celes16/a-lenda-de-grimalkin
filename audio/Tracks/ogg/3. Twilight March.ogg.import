@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://h8pinvgbdoou"
+path="res://.godot/imported/3. Twilight March.ogg-becbca2a4e9adce865a2474560ac742c.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Tracks/ogg/3. Twilight March.ogg"
+dest_files=["res://.godot/imported/3. Twilight March.ogg-becbca2a4e9adce865a2474560ac742c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

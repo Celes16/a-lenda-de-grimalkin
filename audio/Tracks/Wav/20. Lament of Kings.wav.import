@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c3wdxu412hqci"
+path="res://.godot/imported/20. Lament of Kings.wav-230adf6f2431b553d43198cb0228a821.sample"
+
+[deps]
+
+source_file="res://audio/Tracks/Wav/20. Lament of Kings.wav"
+dest_files=["res://.godot/imported/20. Lament of Kings.wav-230adf6f2431b553d43198cb0228a821.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

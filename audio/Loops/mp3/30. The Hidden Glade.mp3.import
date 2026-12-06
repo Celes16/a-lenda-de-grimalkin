@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://phhk73ud7jwf"
+path="res://.godot/imported/30. The Hidden Glade.mp3-3624bb5abc63a1fde52e45ff44df4d50.mp3str"
+
+[deps]
+
+source_file="res://audio/Loops/mp3/30. The Hidden Glade.mp3"
+dest_files=["res://.godot/imported/30. The Hidden Glade.mp3-3624bb5abc63a1fde52e45ff44df4d50.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

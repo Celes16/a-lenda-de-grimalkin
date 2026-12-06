@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bwvmm71rek8sj"
+path="res://.godot/imported/26. Echoes of Eternity.wav-7fb5f5c7febcfa0f280a4f8cdec621ad.sample"
+
+[deps]
+
+source_file="res://audio/Loops/Wav/26. Echoes of Eternity.wav"
+dest_files=["res://.godot/imported/26. Echoes of Eternity.wav-7fb5f5c7febcfa0f280a4f8cdec621ad.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://xbw3mn8jlr05"
+path="res://.godot/imported/29. Arcane Whispers.ogg-42df3b26bf080e41151c7db42abe4dbc.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/29. Arcane Whispers.ogg"
+dest_files=["res://.godot/imported/29. Arcane Whispers.ogg-42df3b26bf080e41151c7db42abe4dbc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

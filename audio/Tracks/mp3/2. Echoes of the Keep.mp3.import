@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dlqvtvm71sivh"
+path="res://.godot/imported/2. Echoes of the Keep.mp3-6278720635035cebf1128b12128c0f0a.mp3str"
+
+[deps]
+
+source_file="res://audio/Tracks/mp3/2. Echoes of the Keep.mp3"
+dest_files=["res://.godot/imported/2. Echoes of the Keep.mp3-6278720635035cebf1128b12128c0f0a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

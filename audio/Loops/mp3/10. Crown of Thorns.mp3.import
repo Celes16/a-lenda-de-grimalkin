@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dq41utr4gesqb"
+path="res://.godot/imported/10. Crown of Thorns.mp3-f9b7665d2d8b2494a345093fc7d0f0f5.mp3str"
+
+[deps]
+
+source_file="res://audio/Loops/mp3/10. Crown of Thorns.mp3"
+dest_files=["res://.godot/imported/10. Crown of Thorns.mp3-f9b7665d2d8b2494a345093fc7d0f0f5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

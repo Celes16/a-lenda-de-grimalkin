@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d37lo0efa1l6p"
+path="res://.godot/imported/8. Frostbound Path.mp3-cec7854c8cbc2a57cb77cc33b77c1cd7.mp3str"
+
+[deps]
+
+source_file="res://audio/Loops/mp3/8. Frostbound Path.mp3"
+dest_files=["res://.godot/imported/8. Frostbound Path.mp3-cec7854c8cbc2a57cb77cc33b77c1cd7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

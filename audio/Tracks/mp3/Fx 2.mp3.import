@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://76l2ucysvq4j"
+path="res://.godot/imported/Fx 2.mp3-659eb89def69f3a89aec1e4163439217.mp3str"
+
+[deps]
+
+source_file="res://audio/Tracks/mp3/Fx 2.mp3"
+dest_files=["res://.godot/imported/Fx 2.mp3-659eb89def69f3a89aec1e4163439217.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

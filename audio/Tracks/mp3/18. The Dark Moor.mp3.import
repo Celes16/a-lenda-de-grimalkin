@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ctkx1iw3y3pu7"
+path="res://.godot/imported/18. The Dark Moor.mp3-694b7e0a30cc8daa6a2c4a30f07503e0.mp3str"
+
+[deps]
+
+source_file="res://audio/Tracks/mp3/18. The Dark Moor.mp3"
+dest_files=["res://.godot/imported/18. The Dark Moor.mp3-694b7e0a30cc8daa6a2c4a30f07503e0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

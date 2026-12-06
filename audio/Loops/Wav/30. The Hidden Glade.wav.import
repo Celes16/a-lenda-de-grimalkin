@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bo5swuv6jfww0"
+path="res://.godot/imported/30. The Hidden Glade.wav-42ca49ff78212ca93c47780b0777e738.sample"
+
+[deps]
+
+source_file="res://audio/Loops/Wav/30. The Hidden Glade.wav"
+dest_files=["res://.godot/imported/30. The Hidden Glade.wav-42ca49ff78212ca93c47780b0777e738.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

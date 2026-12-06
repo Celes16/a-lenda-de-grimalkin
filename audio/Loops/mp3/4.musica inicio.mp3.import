@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b8gxyvdfstj1x"
+path="res://.godot/imported/4.musica inicio.mp3-bb10c6f961f04728c74f72fc027b1d70.mp3str"
+
+[deps]
+
+source_file="res://audio/Loops/mp3/4.musica inicio.mp3"
+dest_files=["res://.godot/imported/4.musica inicio.mp3-bb10c6f961f04728c74f72fc027b1d70.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

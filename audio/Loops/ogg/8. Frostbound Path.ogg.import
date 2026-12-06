@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cjl3nx8gr35ca"
+path="res://.godot/imported/8. Frostbound Path.ogg-ec0e4a9af54b06c9c04369fe2272161a.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/8. Frostbound Path.ogg"
+dest_files=["res://.godot/imported/8. Frostbound Path.ogg-ec0e4a9af54b06c9c04369fe2272161a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

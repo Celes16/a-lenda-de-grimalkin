@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://djn6sfcrd64d2"
+path="res://.godot/imported/24. Blood and Honor.wav-ac0556e521fafd8152116d93746c7aac.sample"
+
+[deps]
+
+source_file="res://audio/Loops/Wav/24. Blood and Honor.wav"
+dest_files=["res://.godot/imported/24. Blood and Honor.wav-ac0556e521fafd8152116d93746c7aac.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cux343wf20621"
+path="res://.godot/imported/22. Banners in the Wind.ogg-05d4c97b194ca37ba2e2c4b037742fc6.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Loops/ogg/22. Banners in the Wind.ogg"
+dest_files=["res://.godot/imported/22. Banners in the Wind.ogg-05d4c97b194ca37ba2e2c4b037742fc6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bwtqov2t522c5"
+path="res://.godot/imported/16. Silent Citadel.mp3-d1ca0ba2ca5e30856aa7cad3a448b660.mp3str"
+
+[deps]
+
+source_file="res://audio/Tracks/mp3/16. Silent Citadel.mp3"
+dest_files=["res://.godot/imported/16. Silent Citadel.mp3-d1ca0ba2ca5e30856aa7cad3a448b660.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

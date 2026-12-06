@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://npeexoyqpom6"
+path="res://.godot/imported/17. Hymn of Valor.wav-2a03fb22b7701ecc9bcf27e016fdd84a.sample"
+
+[deps]
+
+source_file="res://audio/Tracks/Wav/17. Hymn of Valor.wav"
+dest_files=["res://.godot/imported/17. Hymn of Valor.wav-2a03fb22b7701ecc9bcf27e016fdd84a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://1k03ww33235v"
+path="res://.godot/imported/2. Echoes of the Keep.wav-7716090b5ab2b60e64ff65e87290ed85.sample"
+
+[deps]
+
+source_file="res://audio/Tracks/Wav/2. Echoes of the Keep.wav"
+dest_files=["res://.godot/imported/2. Echoes of the Keep.wav-7716090b5ab2b60e64ff65e87290ed85.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

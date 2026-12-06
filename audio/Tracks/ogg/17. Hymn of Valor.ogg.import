@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cobwajdwdtvh7"
+path="res://.godot/imported/17. Hymn of Valor.ogg-681f8762078e6adcb9d08e809ab99b0d.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Tracks/ogg/17. Hymn of Valor.ogg"
+dest_files=["res://.godot/imported/17. Hymn of Valor.ogg-681f8762078e6adcb9d08e809ab99b0d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

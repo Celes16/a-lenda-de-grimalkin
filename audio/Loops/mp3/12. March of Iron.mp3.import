@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://tivx4glcx2ec"
+path="res://.godot/imported/12. March of Iron.mp3-bf93ca2bc16d85341a6dd2042eb325e9.mp3str"
+
+[deps]
+
+source_file="res://audio/Loops/mp3/12. March of Iron.mp3"
+dest_files=["res://.godot/imported/12. March of Iron.mp3-bf93ca2bc16d85341a6dd2042eb325e9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
