@@ -8,7 +8,10 @@ extends Area2D
 
 ## PRECISA SER ÚNICO EM TODO O JOGO. SEM ISSO O SAVE TRATA TODOS OS BAÚS
 ## COMO O MESMO E ELES SOMEM EM MASSA.
-@export var id: String = "t1_bau_01"
+## SE FICAR VAZIO, VIRA "nome_da_cena/NomeDoNó" (EX.: "floresta/floresta_bau_03").
+## O PADRÃO ANTIGO ERA "t1_bau_01", E OS CINCO BAÚS DA FLORESTA FICARAM
+## COM ESSE MESMO ID PORQUE NENHUM FOI TROCADO NO INSPETOR.
+@export var id: String = ""
 
 ## QUANTAS POÇÕES ESTE BAÚ GUARDA. USE 1 E 2 MISTURADOS: SE TODOS TIVESSEM
 ## A MESMA QUANTIDADE, O JOGADOR CONTARIA E SABERIA QUANTOS FALTAM.
@@ -31,6 +34,9 @@ var _aberto: bool = false
 
 
 func _ready() -> void:
+	if id == "":
+		id = _id_automatico()
+
 	indicador.visible = false
 	body_entered.connect(_ao_entrar)
 	body_exited.connect(_ao_sair)
@@ -61,12 +67,10 @@ func _process(_delta: float) -> void:
 	if _aberto or not _jogador_perto:
 		return
 	if Input.is_action_just_pressed("interagir"):
-		print("baú viu o E | qtd: ", quantidade)
 		_abrir()
 
 
 func _abrir() -> void:
-	print("BAÚ ABRIU: ", id, " dando ", quantidade)
 	_aberto = true
 	indicador.visible = false
 	Estado.abrir_bau(id)
@@ -81,3 +85,12 @@ func _mostrar_aberto() -> void:
 	else:
 		# SEM ARTE DE BAÚ ABERTO AINDA: ESCURECE PRA DAR ALGUM FEEDBACK.
 		sprite.modulate = Color(0.5, 0.5, 0.5)
+
+
+# NOME DA CENA + NOME DO NÓ. O GODOT NÃO DEIXA DOIS IRMÃOS COM O MESMO NOME,
+# ENTÃO ISSO É ÚNICO DENTRO DA CENA. RENOMEAR O NÓ MUDA O ID.
+func _id_automatico() -> String:
+	var cena := ""
+	if owner and owner.scene_file_path != "":
+		cena = owner.scene_file_path.get_file().get_basename()
+	return "%s/%s" % [cena, name]

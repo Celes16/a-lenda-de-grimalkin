@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/opcoes.gd" id="1_script"]
+[ext_resource type="Theme" path="res://entidades/tema_menu.tres" id="2_tema"]
+
+[node name="Opcoes" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_script")
+
+[node name="Fundo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.01, 0.04, 0.6)
+
+[node name="Painel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -92.0
+offset_right = 124.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Painel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Abas" type="HBoxContainer" parent="Painel/Coluna"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AbaAudio" type="Button" parent="Painel/Coluna/Abas"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Aba"
+toggle_mode = true
+button_pressed = true
+text = "Áudio"
+
+[node name="AbaVideo" type="Button" parent="Painel/Coluna/Abas"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Aba"
+toggle_mode = true
+text = "Vídeo"
+
+[node name="AbaControles" type="Button" parent="Painel/Coluna/Abas"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Aba"
+toggle_mode = true
+text = "Controles"
+
+[node name="Separador" type="HSeparator" parent="Painel/Coluna"]
+layout_mode = 2
+
+[node name="Audio" type="GridContainer" parent="Painel/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="RotuloMusica" type="Label" parent="Painel/Coluna/Audio"]
+layout_mode = 2
+text = "Música"
+
+[node name="SliderMusica" type="HSlider" parent="Painel/Coluna/Audio"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 80.0
+
+[node name="PorcentoMusica" type="Label" parent="Painel/Coluna/Audio"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "80%"
+horizontal_alignment = 2
+
+[node name="RotuloEfeitos" type="Label" parent="Painel/Coluna/Audio"]
+layout_mode = 2
+text = "Efeitos"
+
+[node name="SliderEfeitos" type="HSlider" parent="Painel/Coluna/Audio"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 80.0
+
+[node name="PorcentoEfeitos" type="Label" parent="Painel/Coluna/Audio"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "80%"
+horizontal_alignment = 2
+
+[node name="Video" type="GridContainer" parent="Painel/Coluna"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="RotuloResolucao" type="Label" parent="Painel/Coluna/Video"]
+layout_mode = 2
+text = "Resolução"
+
+[node name="BotaoResolucao" type="Button" parent="Painel/Coluna/Video"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "864×624"
+
+[node name="RotuloExibicao" type="Label" parent="Painel/Coluna/Video"]
+layout_mode = 2
+text = "Exibição"
+
+[node name="BotaoExibicao" type="Button" parent="Painel/Coluna/Video"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Janela"
+
+[node name="Controles" type="GridContainer" parent="Painel/Coluna"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 1
+columns = 2
+
+[node name="Espaco" type="Control" parent="Painel/Coluna"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Rodape" type="HBoxContainer" parent="Painel/Coluna"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Padrao" type="Button" parent="Painel/Coluna/Rodape"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Padrão"
+
+[node name="Vao" type="Control" parent="Painel/Coluna/Rodape"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Voltar" type="Button" parent="Painel/Coluna/Rodape"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Voltar"
+
+[node name="Salvar" type="Button" parent="Painel/Coluna/Rodape"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Salvar"

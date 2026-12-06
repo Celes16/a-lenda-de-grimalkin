@@ -170,6 +170,7 @@ position = Vector2(4, 177)
 
 [node name="Portal" parent="." unique_id=1421950144 instance=ExtResource("11_ho8jk")]
 position = Vector2(1166, 180)
+cena_seguinte = "uid://dan45ghl8im21"
 
 [node name="PlataformaCai" parent="." unique_id=650149149 instance=ExtResource("11_nubns")]
 position = Vector2(451, 103)
@@ -186,9 +187,10 @@ position = Vector2(572, 62)
 [node name="Espinhos" parent="." unique_id=1072807193 instance=ExtResource("1_5v4rf")]
 position = Vector2(845, 188)
 
-[node name="Camera" parent="." unique_id=1589397678 instance=ExtResource("3_fibqs")]
+[node name="Camera" parent="." unique_id=1589397678 node_paths=PackedStringArray("tilemap") instance=ExtResource("3_fibqs")]
 position = Vector2(5, 179)
 limit_right = 1215752192
+tilemap = NodePath("../Node2D/Terreno")
 
 [node name="GatoZumbi" parent="." unique_id=1200789477 instance=ExtResource("7_vhhyr")]
 position = Vector2(374, 173)

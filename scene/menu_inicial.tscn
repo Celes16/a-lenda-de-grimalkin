@@ -1,0 +1,144 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu_inicial.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://entidades/cenario_menu.tscn" id="2_cenario"]
+[ext_resource type="Script" uid="uid://i6qedp3kf3c3" path="res://musica_da_cena.gd" id="3_musica"]
+[ext_resource type="AudioStream" uid="uid://b8gxyvdfstj1x" path="res://audio/Loops/mp3/4.musica inicio.mp3" id="4_faixa"]
+[ext_resource type="Theme" path="res://entidades/tema_menu.tres" id="5_tema"]
+[ext_resource type="Texture2D" path="res://sprites/ui/logo.png" id="6_logo"]
+[ext_resource type="PackedScene" path="res://entidades/opcoes.tscn" id="7_opcoes"]
+
+[node name="MenuInicial" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Cenario" parent="." instance=ExtResource("2_cenario")]
+
+[node name="MusicaDaCena" type="Node" parent="."]
+script = ExtResource("3_musica")
+faixa = ExtResource("4_faixa")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Raiz" type="Control" parent="Interface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("5_tema")
+
+[node name="Logo" type="TextureRect" parent="Interface/Raiz"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 10.0
+offset_right = 120.0
+offset_bottom = 74.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_logo")
+stretch_mode = 2
+
+[node name="Botoes" type="VBoxContainer" parent="Interface/Raiz"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_top = 84.0
+offset_right = 48.0
+offset_bottom = 176.0
+grow_horizontal = 2
+theme_override_constants/separation = 4
+
+[node name="BotaoNovoJogo" type="Button" parent="Interface/Raiz/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Novo jogo"
+
+[node name="BotaoOpcoes" type="Button" parent="Interface/Raiz/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Opções"
+
+[node name="BotaoCreditos" type="Button" parent="Interface/Raiz/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Créditos"
+
+[node name="BotaoSair" type="Button" parent="Interface/Raiz/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sair"
+
+[node name="PainelCreditos" type="Control" parent="Interface/Raiz"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="ColorRect" parent="Interface/Raiz/PainelCreditos"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.01, 0.04, 0.6)
+
+[node name="Painel" type="PanelContainer" parent="Interface/Raiz/PainelCreditos"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -96.0
+offset_right = 128.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Interface/Raiz/PainelCreditos/Painel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Titulo" type="Label" parent="Interface/Raiz/PainelCreditos/Painel/Coluna"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
+text = "A LENDA DE GRIMALKIN"
+horizontal_alignment = 1
+
+[node name="Texto" type="Label" parent="Interface/Raiz/PainelCreditos/Painel/Coluna"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/line_spacing = -2
+text = "Maria Celeste Enciso Virto
+Disciplina de Jogos Digitais - UFPel
+
+Arte e música: pacotes do itch.io
+Meow Knight · Multi Platformer Tileset
+Seasonal Tilesets · Swamp Tileset
+Fonte m5x7: Daniel Linssen"
+horizontal_alignment = 1
+
+[node name="VoltarCreditos" type="Button" parent="Interface/Raiz/PainelCreditos/Painel/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"
+
+[node name="PainelOpcoes" parent="Interface/Raiz" instance=ExtResource("7_opcoes")]
+unique_name_in_owner = true
+layout_mode = 1

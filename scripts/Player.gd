@@ -16,6 +16,10 @@ enum PlayerState {
 # OPCIONAL: Area2D MAIOR, PRA DETECTAR GATINHOS TONTOS POR PERTO.
 # SEM ELA O ATAQUE FUNCIONA, MAS A CURA NÃO.
 @onready var area_interacao: Area2D = get_node_or_null("AreaInteracao")
+# A FORMA DE COLISÃO DO CORPO. É ELA QUE DIZ ONDE O GRIMALKIN ESTÁ DE VERDADE:
+# NA CENA Player.tscn O DESENHO E A COLISÃO ESTÃO 15 PX À DIREITA DA ORIGEM
+# DO NÓ, ENTÃO global_position NÃO É O CENTRO DO CORPO.
+@onready var corpo: CollisionShape2D = get_node_or_null("CollisionShape2D")
 
 const SPEED = 120
 const JUMP_VELOCITY = -300
@@ -44,6 +48,24 @@ const KNOCKBACK_X = 150.0
 const KNOCKBACK_Y = -140.0
 const TEMPO_INVULNERAVEL = 0.9
 
+## QUANTOS PIXELS À FRENTE DO CORPO O GOLPE ALCANÇA.
+## O DESLOCAMENTO FICA NO NÓ Hitbox (Area2D), NÃO NA FORMA FILHA DELE:
+## É O Hitbox QUE O SCRIPT ESPELHA QUANDO O GRIMALKIN VIRA. COM A Hitbox
+## NA POSIÇÃO 0, ESPELHAR NÃO MUDA NADA E O GOLPE SÓ ACERTA QUEM ESTÁ
+## ENCOSTADO NO CORPO -- INCLUSIVE ATRÁS DELE.
+@export var alcance_golpe: float = 12.0
+
+@export_group("Fim de jogo")
+## TELA MOSTRADA QUANDO A VIDA CHEGA A ZERO. DEIXE VAZIO PRA VOLTAR AO
+## COMPORTAMENTO ANTIGO: RECARREGAR A FASE DIRETO, SEM TELA.
+## preload E NÃO CAMINHO DIGITADO: SE O ARQUIVO SUMIR OU MUDAR DE NOME FORA
+## DO GODOT, O ERRO APARECE NA HORA EM VEZ DE A TELA SIMPLESMENTE NÃO ABRIR.
+@export var cena_game_over: PackedScene = preload("res://entidades/game_over.tscn")
+## DESMARCADO: CAIR NO ABISMO REINICIA O TRECHO DIRETO, SEM A TELA. É O QUE O
+## GDD DESCREVE ("O CONTATO ENCERRA A TENTATIVA ... SEM CUSTO DE VIDA").
+## MARCADO: A QUEDA TAMBÉM MOSTRA A TELA DE FIM DE JOGO.
+@export var game_over_na_queda: bool = false
+
 signal vida_mudou(atual: int, maximo: int)
 signal morreu
 ## A HUD ESCUTA ISSO PRA DESENHAR A BARRINHA DE CURA. VAI DE 0.0 A 1.0.
@@ -58,6 +80,9 @@ var _tempo_estado: float = 0.0
 var _duracao_estado: float = 0.0
 var _invulneravel: float = 0.0
 var _morto: bool = false
+# EVITA RECARREGAR A CENA DUAS VEZES. O death_state CHAMA _reiniciar() A CADA
+# PASSO DE FÍSICA DEPOIS DO TEMPO, E A TROCA DE CENA SÓ ACONTECE NO FIM DO QUADRO.
+var _reiniciando: bool = false
 
 var _alvo_cura: Node = null
 var _segurando: float = 0.0
@@ -67,6 +92,8 @@ func _ready() -> void:
 	if hitbox:
 		hitbox.monitoring = false
 		hitbox.body_entered.connect(_ao_acertar)
+		# COMEÇA OLHANDO PRA DIREITA, ENTÃO O GOLPE JÁ NASCE NA FRENTE.
+		_virar_hitbox(1)
 
 	go_to_idle_state()
 	vida_mudou.emit(vida, VIDA_MAXIMA)
@@ -138,9 +165,9 @@ func _processar_cura(delta: float) -> void:
 func _achar_tonto_perto() -> Node:
 	if area_interacao == null:
 		return null
-	for corpo in area_interacao.get_overlapping_bodies():
-		if corpo.has_method("esta_tonto") and corpo.esta_tonto():
-			return corpo
+	for c in area_interacao.get_overlapping_bodies():
+		if c.has_method("esta_tonto") and c.esta_tonto():
+			return c
 	return null
 
 
@@ -211,7 +238,10 @@ func go_to_hurt_state(origem_x: float):
 	_duracao_estado = _duracao_da_anim("hurt", HURT_FALLBACK)
 	_invulneravel = TEMPO_INVULNERAVEL
 
-	var dir := 1.0 if global_position.x > origem_x else -1.0
+	# COMPARA COM O CENTRO DO CORPO, NÃO COM global_position. COM A ORIGEM
+	# 15 PX À ESQUERDA DO DESENHO, UM ZUMBI ENCOSTANDO PELA ESQUERDA FICAVA
+	# "À DIREITA" DA ORIGEM E O GRIMALKIN ERA EMPURRADO PRA CIMA DELE.
+	var dir := 1.0 if centro_x() > origem_x else -1.0
 	velocity.x = dir * KNOCKBACK_X
 	velocity.y = KNOCKBACK_Y
 
@@ -245,12 +275,15 @@ func idle_state():
 		go_to_attack_state()
 		return
 
-	if velocity.x != 0:
-		go_to_walk_state()
-		return
-
+	# O PULO VEM ANTES DA TROCA PRA walk. NA ORDEM INVERSA, APERTAR DIREÇÃO
+	# E PULO NO MESMO QUADRO FAZIA O ESTADO VIRAR walk E SAIR COM return:
+	# NO QUADRO SEGUINTE O "just_pressed" JÁ TINHA PASSADO E O PULO SUMIA.
 	if Input.is_action_just_pressed("jump"):
 		go_to_jump_state()
+		return
+
+	if velocity.x != 0:
+		go_to_walk_state()
 		return
 
 
@@ -266,12 +299,14 @@ func walk_state():
 		go_to_attack_state()
 		return
 
-	if velocity.x == 0:
-		go_to_idle_state()
-		return
-
+	# MESMO MOTIVO DO idle_state: SOLTAR A DIREÇÃO E PULAR NO MESMO QUADRO
+	# NÃO PODE ENGOLIR O PULO.
 	if Input.is_action_just_pressed("jump"):
 		go_to_jump_state()
+		return
+
+	if velocity.x == 0:
+		go_to_idle_state()
 		return
 
 
@@ -341,7 +376,7 @@ func death_state(delta: float):
 	velocity.x = move_toward(velocity.x, 0, SPEED)
 	_tempo_estado += delta
 	if _tempo_estado >= _duracao_estado + ESPERA_APOS_MORTE:
-		_reiniciar()
+		_fim_da_vida()
 
 
 func _voltar_ao_normal():
@@ -380,6 +415,7 @@ func _morrer() -> void:
 	go_to_death_state()
 	morreu.emit()
 
+
 func matar() -> void:
 	if _morto:
 		return
@@ -387,20 +423,68 @@ func matar() -> void:
 	vida = 0
 	vida_mudou.emit(0, VIDA_MAXIMA)
 	morreu.emit()
-	call_deferred("_reiniciar")
+	if game_over_na_queda:
+		call_deferred("_fim_da_vida")
+	else:
+		call_deferred("_reiniciar")
+
+
+# ABRE A TELA DE FIM DE JOGO, OU RECARREGA DIRETO SE O CAMPO ESTIVER VAZIO.
+# QUEM CUIDA DE RECARREGAR A FASE A PARTIR DAÍ É O game_over.gd.
+func _fim_da_vida() -> void:
+	if _reiniciando:
+		return
+	if cena_game_over == null:
+		_reiniciar()
+		return
+	_reiniciando = true
+	var tela := cena_game_over.instantiate()
+	# FILHA DA CENA ATUAL E NÃO DO GRIMALKIN NEM DA RAIZ: QUANDO A FASE FOR
+	# RECARREGADA, A TELA É APAGADA JUNTO COM ELA.
+	get_tree().current_scene.add_child(tela)
+
 
 # POR ENQUANTO SÓ RECARREGA A CENA. QUANDO A TOCHA EXISTIR, AQUI ENTRA
 # O RESET DO SEGMENTO E O RESPAWN NO CHECKPOINT.
 func _reiniciar() -> void:
+	if _reiniciando:
+		return
+	_reiniciando = true
 	Estado.resetar_trecho()
 	get_tree().reload_current_scene()
 
 
-func _ao_acertar(corpo: Node) -> void:
-	if corpo == self:
+func _ao_acertar(alvo: Node) -> void:
+	if alvo == self:
 		return
-	if corpo.has_method("receber_dano"):
-		corpo.receber_dano(DANO_DO_GOLPE, global_position.x)
+	if alvo.has_method("receber_dano"):
+		# MANDA O CENTRO DO CORPO: É COM ELE QUE O ZUMBI DECIDE PRA QUAL LADO RECUAR.
+		alvo.receber_dano(DANO_DO_GOLPE, centro_x())
+
+
+# ──────────────────────────────────────────────── interface pública
+
+## X DO CENTRO DO CORPO NO MUNDO. USE ISTO, E NÃO global_position.x,
+## SEMPRE QUE PRECISAR SABER DE QUE LADO ALGO ESTÁ EM RELAÇÃO AO GRIMALKIN.
+func centro_x() -> float:
+	if corpo:
+		return corpo.global_position.x
+	return global_position.x
+
+
+## CHAMADO PELA CAIXA DE DIÁLOGO. PARAR SÓ O _physics_process DEIXAVA A
+## ANIMAÇÃO ANTERIOR RODANDO: QUEM APERTAVA E ANDANDO FICAVA ANDANDO NO
+## LUGAR A CONVERSA INTEIRA. O GOLPE TAMBÉM É DESLIGADO, SENÃO UMA Hitbox
+## LIGADA NO MEIO DO ATAQUE CONTINUARIA ACERTANDO DEPOIS DA CONVERSA.
+func congelar(sim: bool) -> void:
+	set_physics_process(not sim)
+	if not sim:
+		return
+	velocity = Vector2.ZERO
+	if hitbox:
+		hitbox.monitoring = false
+	if not _morto:
+		go_to_idle_state()
 
 
 # ──────────────────────────────────────────────── auxiliares
@@ -422,7 +506,7 @@ func move():
 
 func _virar_hitbox(dir: int) -> void:
 	if hitbox:
-		hitbox.position.x = absf(hitbox.position.x) * dir
+		hitbox.position.x = alcance_golpe * dir
 
 
 # LÊ A DURAÇÃO REAL DA ANIMAÇÃO EM VEZ DE CHUTAR UM NÚMERO.
@@ -435,6 +519,11 @@ func _duracao_da_anim(nome: String, plano_b: float) -> float:
 	var total := 0.0
 	for i in anim.sprite_frames.get_frame_count(nome):
 		total += anim.sprite_frames.get_frame_duration(nome, i) / fps
+	# O AnimatedSprite2D DO GRIMALKIN TEM Speed Scale 1.5. SEM ESTA DIVISÃO
+	# O ESTADO DURAVA 1,5 VEZ A ANIMAÇÃO, E A ANIMAÇÃO RECOMEÇAVA ANTES DO
+	# ESTADO ACABAR (O GOLPE "DUPLO", A MORTE QUE LEVANTA E MORRE DE NOVO).
+	if absf(anim.speed_scale) > 0.0:
+		total /= absf(anim.speed_scale)
 	return total if total > 0.0 else plano_b
 
 

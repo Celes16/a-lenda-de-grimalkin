@@ -25,6 +25,10 @@ var _velocidade_atual: float = 30.0
 # COMPLETARIA A PRIMEIRA FALA. COMPARAR O FRAME É MAIS CONFIÁVEL QUE UM
 # BOOLEANO, QUE DEPENDE DA ORDEM EM QUE OS NÓS SÃO PROCESSADOS.
 var _frame_de_abertura: int = -1
+# MESMA IDEIA NO FECHAMENTO: O E QUE FECHA A ÚLTIMA FALA NÃO PODE SER LIDO,
+# NO MESMO QUADRO, POR QUEM ABRE CONVERSA (A ÍRIS, OS GATOS DA FOGUEIRA),
+# SENÃO A CONVERSA FECHA E REABRE NA HORA.
+var _frame_de_fechamento: int = -1
 
 @onready var painel: Control = $Painel
 @onready var retrato: TextureRect = $Painel/Retrato
@@ -39,6 +43,12 @@ func _ready() -> void:
 	# NECESSÁRIO PRA NARRAÇÃO SAIR EM ITÁLICO. SEM ISSO AS TAGS [i]
 	# APARECERIAM COMO TEXTO LITERAL NA TELA.
 	texto.bbcode_enabled = true
+
+
+## true QUANDO NÃO HÁ CONVERSA ABERTA E NENHUMA ACABOU DE FECHAR NESTE QUADRO.
+## QUEM ABRE CONVERSA DEVE CHECAR ISTO ANTES DE CHAMAR iniciar().
+func esta_livre() -> bool:
+	return not _ativo and Engine.get_process_frames() != _frame_de_fechamento
 
 
 ## CHAMADO DE FORA PRA COMEÇAR UMA CONVERSA.
@@ -127,6 +137,7 @@ func _avancar() -> void:
 
 func _encerrar() -> void:
 	_ativo = false
+	_frame_de_fechamento = Engine.get_process_frames()
 	painel.visible = false
 	seta.visible = false
 	_congelar_jogador(false)
@@ -141,6 +152,13 @@ func _congelar_jogador(congelar: bool) -> void:
 	if nodes.is_empty():
 		return
 	var p = nodes[0]
+	# O Player.gd SABE SE CONGELAR SOZINHO: PARA A FÍSICA, ZERA A VELOCIDADE,
+	# VOLTA PRA ANIMAÇÃO idle E DESLIGA O GOLPE. SÓ PARAR A FÍSICA DAQUI DE
+	# FORA DEIXAVA O GRIMALKIN ANDANDO NO LUGAR DURANTE A CONVERSA.
+	if p.has_method("congelar"):
+		p.congelar(congelar)
+		return
+	# PLANO B PRA QUALQUER OUTRO NÓ NO GRUPO DO JOGADOR.
 	if congelar and "velocity" in p:
 		p.velocity = Vector2.ZERO
 	p.set_physics_process(not congelar)

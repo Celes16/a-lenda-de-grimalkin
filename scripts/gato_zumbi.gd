@@ -23,7 +23,8 @@ enum ZumbiState {
 
 @export_group("Identidade")
 ## ÚNICO EM TODO O JOGO. É O QUE DECIDE QUAL FALA ELE TEM NA FOGUEIRA.
-## NA FLORESTA: floresta_gato_01 ... floresta_gato_04
+## NA FLORESTA: floresta_gato_01 ... floresta_gato_05
+## SE FICAR VAZIO, VIRA "nome_da_cena/NomeDoNó" (EX.: "floresta/GatoZumbi3").
 @export var id: String = ""
 
 @export_group("Comportamento")
@@ -42,6 +43,7 @@ enum ZumbiState {
 @export var dano: int = 1
 ## JANELA EM QUE A CURA É POSSÍVEL. DEPOIS DISSO ELE SE LEVANTA.
 @export var tempo_tonto: float = 10.0
+@export var grupo_do_jogador: String = "Player"
 
 @export_group("Ao ser curado")
 ## CENA gato_salvo.tscn -- ele sai andando em direção ao portal.
@@ -49,9 +51,16 @@ enum ZumbiState {
 
 # USADO SÓ SE A ANIMAÇÃO hurt NÃO EXISTIR. SEM O PLANO B O ESTADO TRAVA.
 const HURT_FALLBACK = 0.25
-# EMPURRÃO PRA TRÁS AO LEVAR GOLPE. DÁ PESO AO ATAQUE E AFASTA O ZUMBI
-# O SUFICIENTE PRO GRIMALKIN NÃO TOMAR DANO POR ENCOSTAR NELE.
-const RECUO = 70.0
+# DISTÂNCIA, EM PIXELS, QUE ELE RECUA AO LEVAR GOLPE. DÁ PESO AO ATAQUE E
+# AFASTA O ZUMBI DO GRIMALKIN.
+const RECUO = 16.0
+# FREIO DO RECUO, EM PIXELS POR SEGUNDO AO QUADRADO. MULTIPLICADO POR delta,
+# O FREIO NÃO DEPENDE DO FPS. A VERSÃO ANTERIOR TIRAVA 90 DE VELOCIDADE POR
+# QUADRO E ZERAVA O RECUO NO PRIMEIRO QUADRO -- ELE ANDAVA MENOS DE 2 PX.
+const FREIO_RECUO = 400.0
+# PERSEGUINDO, ABAIXO DESTA DISTÂNCIA HORIZONTAL ELE PARA EM VEZ DE ESCOLHER
+# UM LADO. EVITA A DIREÇÃO VIRAR 0 QUANDO O GRIMALKIN ESTÁ BEM EM CIMA DELE.
+const ZONA_MORTA = 4.0
 
 signal ficou_tonto
 signal acordou
@@ -67,11 +76,19 @@ var _duracao_estado: float = 0.0
 var _jogador: Node2D = null
 
 
+func _enter_tree() -> void:
+	# GRUPO "zumbi" NO _enter_tree E NÃO NO _ready: O PORTAL CONTA OS ZUMBIS
+	# NO _ready DELE, E ELE VEM ANTES DOS ZUMBIS NA ÁRVORE. O GODOT CHAMA O
+	# _enter_tree DE TODA A CENA ANTES DE QUALQUER _ready, ENTÃO A CONTAGEM
+	# JÁ ENXERGA TODOS. O gato_salvo TAMBÉM USA ESTE GRUPO PRA SE ASSUSTAR.
+	add_to_group("zumbi")
+
+
 func _ready() -> void:
+	if id == "":
+		id = _id_automatico()
 	_origem_x = global_position.x
 	vida = vida_maxima
-	if hitbox:
-		hitbox.body_entered.connect(_ao_encostar)
 	go_to_walk_state()
 
 
@@ -88,6 +105,7 @@ func _physics_process(delta: float) -> void:
 			tonto_state(delta)
 
 	move_and_slide()
+	_dano_por_contato()
 
 
 # ──────────────────────────────────────────────── transições
@@ -97,12 +115,19 @@ func go_to_walk_state():
 	play("walk")
 
 
-func go_to_hurt_state():
+func go_to_hurt_state(origem_x: float):
 	status = ZumbiState.hurt
 	play("hurt")
 	_tempo_estado = 0.0
 	_duracao_estado = _duracao_da_anim("hurt", HURT_FALLBACK)
-	velocity.x = -direcao * RECUO
+	# RECUA PRA LONGE DE QUEM BATEU, NÃO PRA TRÁS DE ONDE ELE OLHA. GOLPE
+	# PELAS COSTAS EMPURRAVA O ZUMBI NA DIREÇÃO DO GRIMALKIN.
+	var dir := -float(direcao)
+	if not is_inf(origem_x):
+		dir = 1.0 if global_position.x >= origem_x else -1.0
+	# VELOCIDADE INICIAL QUE, COM O FREIO CONSTANTE, PERCORRE EXATAMENTE
+	# RECUO PIXELS ATÉ PARAR (v² = 2·a·d).
+	velocity.x = dir * sqrt(2.0 * FREIO_RECUO * RECUO)
 
 
 func go_to_tonto_state():
@@ -110,11 +135,6 @@ func go_to_tonto_state():
 	play("tonto")
 	_tempo_estado = 0.0
 	velocity.x = 0.0
-	# DESLIGA O DANO POR CONTATO: ENCOSTAR NUM GATO CAÍDO PRA CURAR
-	# NÃO PODE MACHUCAR O GRIMALKIN. SEM ISSO A CURA SERIA IMPOSSÍVEL
-	# SEM TOMAR DANO.
-	if hitbox:
-		hitbox.monitoring = false
 	ficou_tonto.emit()
 
 
@@ -124,7 +144,14 @@ func walk_state():
 	# PERSEGUIR E PATRULHAR COMPARTILHAM O ESTADO PORQUE USAM A MESMA
 	# ANIMAÇÃO. SÓ MUDA QUEM DECIDE A DIREÇÃO E A VELOCIDADE.
 	if persegue and _ve_jogador():
-		direcao = signi(int(_jogador.global_position.x - global_position.x))
+		var dx := _x_do_jogador() - global_position.x
+		# signi(int(dx)) DAVA 0 COM O JOGADOR A MENOS DE 1 PX NA HORIZONTAL.
+		# COM direcao = 0, virar() FAZ 0 * -1 = 0 E O ZUMBI CONGELAVA PRA
+		# SEMPRE, MESMO DEPOIS DE PERDER O JOGADOR DE VISTA.
+		if absf(dx) <= ZONA_MORTA:
+			velocity.x = 0.0
+			return
+		direcao = 1 if dx > 0.0 else -1
 		_atualizar_flip()
 		velocity.x = direcao * velocidade * 1.4   # CORRE MAIS QUE PATRULHA
 		return
@@ -135,14 +162,15 @@ func walk_state():
 	# DIREÇÃO, ELE VIRA TODO FRAME ENQUANTO ESTIVER ALÉM DO RAIO --
 	# UM PASSO NÃO BASTA PRA VOLTAR PRA DENTRO, E ELE TREME NO LUGAR.
 	var deslocamento := global_position.x - _origem_x
-	if absf(deslocamento) > raio_patrulha and signi(int(deslocamento)) == direcao:
+	var lado := 1 if deslocamento > 0.0 else -1
+	if absf(deslocamento) > raio_patrulha and lado == direcao:
 		virar()
 	elif is_on_wall():
 		virar()
 
 
 func hurt_state(delta: float):
-	velocity.x = move_toward(velocity.x, 0, velocidade * 2)
+	velocity.x = move_toward(velocity.x, 0.0, FREIO_RECUO * delta)
 	_tempo_estado += delta
 	if _tempo_estado >= _duracao_estado:
 		go_to_walk_state()
@@ -156,8 +184,6 @@ func tonto_state(delta: float):
 		# ACORDA FERIDO: UM GOLPE DERRUBA DE NOVO.
 		# O JOGADOR PERDEU TEMPO, NÃO PROGRESSO.
 		vida = 1
-		if hitbox:
-			hitbox.monitoring = true
 		acordou.emit()
 		go_to_walk_state()
 
@@ -175,7 +201,8 @@ func segundos_restantes() -> float:
 	return maxf(tempo_tonto - _tempo_estado, 0.0)
 
 
-func receber_dano(qtd: int, _vindo_de: float = 0.0) -> void:
+## origem_x É O X DE QUEM BATEU. SEM ELE (INF), RECUA PRA TRÁS DE ONDE OLHA.
+func receber_dano(qtd: int, origem_x: float = INF) -> void:
 	if status == ZumbiState.tonto:
 		return   # JÁ ESTÁ CAÍDO, NÃO HÁ O QUE BATER
 
@@ -183,7 +210,7 @@ func receber_dano(qtd: int, _vindo_de: float = 0.0) -> void:
 	if vida <= 0:
 		go_to_tonto_state()
 	else:
-		go_to_hurt_state()
+		go_to_hurt_state(origem_x)
 
 
 ## CHAMADO PELO GRIMALKIN DEPOIS DE SEGURAR E POR 3 SEGUNDOS.
@@ -209,15 +236,22 @@ func curar() -> void:
 
 # ──────────────────────────────────────────────── auxiliares
 
-func _ao_encostar(corpo: Node) -> void:
-	if status == ZumbiState.tonto:
+# DANO CHECADO TODO PASSO DE FÍSICA, COMO NOS ESPINHOS, EM VEZ DE body_entered.
+# O SINAL SÓ DISPARA NA ENTRADA: QUEM CONTINUASSE ENCOSTADO DEPOIS DA
+# INVULNERABILIDADE NÃO LEVAVA DANO NENHUM. A INVULNERABILIDADE DE 0,9 s DO
+# GRIMALKIN É O QUE IMPEDE ISSO DE TIRAR VIDA TODO QUADRO.
+# TAMBÉM NÃO HÁ MAIS monitoring LIGANDO E DESLIGANDO: O ESTADO tonto JÁ
+# BASTA PRA NÃO MACHUCAR QUEM VEM CURAR.
+func _dano_por_contato() -> void:
+	if hitbox == null or status == ZumbiState.tonto:
 		return
-	if corpo.has_method("receber_dano"):
-		corpo.receber_dano(dano, global_position.x)
+	for c in hitbox.get_overlapping_bodies():
+		if c.is_in_group(grupo_do_jogador) and c.has_method("receber_dano"):
+			c.receber_dano(dano, global_position.x)
 
 
 func _ve_jogador() -> bool:
-	var alvos := get_tree().get_nodes_in_group("Player")
+	var alvos := get_tree().get_nodes_in_group(grupo_do_jogador)
 	if alvos.is_empty():
 		return false
 
@@ -227,6 +261,13 @@ func _ve_jogador() -> bool:
 
 	_jogador = p
 	return true
+
+
+# PERSEGUE O CENTRO DO CORPO DO GRIMALKIN, NÃO A ORIGEM DO NÓ DELE.
+func _x_do_jogador() -> float:
+	if _jogador.has_method("centro_x"):
+		return _jogador.centro_x()
+	return _jogador.global_position.x
 
 
 func virar() -> void:
@@ -241,6 +282,15 @@ func _atualizar_flip() -> void:
 		hitbox.position.x = absf(hitbox.position.x) * direcao
 
 
+# NOME DA CENA + NOME DO NÓ. O GODOT NÃO DEIXA DOIS IRMÃOS COM O MESMO NOME,
+# ENTÃO ISSO É ÚNICO DENTRO DA CENA. RENOMEAR O NÓ MUDA O ID.
+func _id_automatico() -> String:
+	var cena := ""
+	if owner and owner.scene_file_path != "":
+		cena = owner.scene_file_path.get_file().get_basename()
+	return "%s/%s" % [cena, name]
+
+
 # LÊ A DURAÇÃO REAL DA ANIMAÇÃO EM VEZ DE CHUTAR UM NÚMERO.
 # SE VOCÊ TROCAR O FPS OU A QUANTIDADE DE QUADROS NO EDITOR,
 # O ESTADO SE AJUSTA SOZINHO.
@@ -253,6 +303,8 @@ func _duracao_da_anim(nome: String, plano_b: float) -> float:
 	var total := 0.0
 	for i in anim.sprite_frames.get_frame_count(nome):
 		total += anim.sprite_frames.get_frame_duration(nome, i) / fps
+	if absf(anim.speed_scale) > 0.0:
+		total /= absf(anim.speed_scale)
 	return total if total > 0.0 else plano_b
 
 

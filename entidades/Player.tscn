@@ -167,7 +167,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tg13l")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 10.0
 }, {
@@ -190,7 +190,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gtwul")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 5.0
 }, {
@@ -204,7 +204,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a0u6k")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hurt",
 "speed": 5.0
 }, {
@@ -310,7 +310,7 @@ z_index = 1
 position = Vector2(15, -13)
 scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_3av7l")
-animation = &"idle"
+animation = &"hurt"
 autoplay = "idle"
 speed_scale = 1.5
 

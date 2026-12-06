@@ -28,6 +28,13 @@ func _ready() -> void:
 	area.body_exited.connect(_ao_sair)
 	_montar_falas()
 
+	# A CONVERSA E A ENTREGA DAS POÇÕES FICAM GUARDADAS NO Estado, NÃO SÓ NESTE
+	# NÓ. QUANDO O GRIMALKIN CAI NO ABISMO DA ABERTURA, A CENA É RECARREGADA E
+	# ESTE NÓ NASCE DE NOVO COM AS VARIÁVEIS ZERADAS: SEM ISSO, CADA QUEDA
+	# SEGUIDA DE OUTRA CONVERSA DAVA MAIS DUAS POÇÕES.
+	_ja_conversou = Estado.falou_com_iris
+	_pocoes_entregues = Estado.falou_com_iris
+
 	# PROCURA A CAIXA PELO GRUPO. ASSIM NÃO DEPENDE DE ALGUÉM LEMBRAR
 	# DE ARRASTAR A REFERÊNCIA NO INSPETOR -- QUE SE PERDE TODA VEZ QUE
 	# A CENA É REORGANIZADA.
@@ -61,13 +68,13 @@ func _montar_falas() -> void:
 		 "texto": "Tenho."},
 
 		{"nome": "Íris", "retrato": retrato_iris,
-		 "texto": "Vellumiar era próspero, mesmo depois da pandemia, não sabiamos que o destino da vila se tornaria pior."},
+		 "texto": "Vellumiar era próspero, mesmo depois da pandemia. Não sabíamos que o destino da vila se tornaria pior."},
 
 		{"nome": "Íris", "retrato": retrato_iris,
-		 "texto": "A tragédia de laboratório veio, Vermis deixou todos como seus escravos, tudo culpa daqueles experimentos! a cidade poderia ter paz se não fosse por eles..."},
+		 "texto": "A tragédia do laboratório veio e Vermis deixou todos como seus escravos. Tudo culpa daqueles experimentos! A cidade poderia ter paz se não fosse por eles..."},
 
 		{"nome": "Íris", "retrato": retrato_iris,
-		 "texto": "Embora não sejam mais os mesmos, ataquem os desconhecidos e não se lembrem do próprio nome. Os gatos da vila, não morreram.."},
+		 "texto": "Embora não sejam mais os mesmos, ataquem os desconhecidos e não se lembrem do próprio nome, os gatos da vila não morreram."},
 
 		{"narracao": true, "retrato": retrato_grimalkin,
 		 "texto": "Grimalkin fecha a pata em volta do cinto. A capa pesa mais do que antes."},
@@ -89,7 +96,7 @@ func _montar_falas() -> void:
 		 "texto": "Por isso tem que ser eu, eu preciso testar essa cura."},
 
 		{"nome": "Íris", "retrato": retrato_iris,
-		 "texto": "Tome duas poções"},
+		 "texto": "Tome duas poções."},
 
 		{"narracao": true, "retrato": retrato_iris,
 		 "texto": "Ela põe os frascos na pata dele, um por um."},
@@ -105,14 +112,14 @@ func _montar_falas() -> void:
 		 "texto": "Largaram caixas pelo caminho. Escondidas no alto. Ninguém voltou pra buscar."},
 
 		{"nome": "Grimalkin", "retrato": retrato_grimalkin,
-		 "texto": "E esse é o plano! acredito que essas poções tenham a mesma fórmula que a minha"},
+		 "texto": "E esse é o plano! Acredito que essas poções tenham a mesma fórmula que a minha."},
 
 		# A PAUSA MAIS LONGA DA CENA, LOGO ANTES DA FRASE QUE DEFINE O JOGO.
 		{"narracao": true, "retrato": retrato_iris,
 		 "texto": "Íris olha para a trilha."},
 
 		{"nome": "Íris", "retrato": retrato_iris,
-		 "texto": "Tente salvar eles Grimalkin"},
+		 "texto": "Tente salvar eles, Grimalkin."},
 	]
 
 
@@ -158,4 +165,5 @@ func _ao_terminar() -> void:
 	# A GUARDA EVITA ENTREGAR DE NOVO SE A CONVERSA FOR REPETIDA.
 	if not _pocoes_entregues:
 		_pocoes_entregues = true
+		Estado.falou_com_iris = true
 		Estado.ganhar_pocoes(2)

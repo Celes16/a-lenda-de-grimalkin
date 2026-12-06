@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" uid="uid://eltcr8krm3yh" path="res://tiles/decoracao.tres" id="3_xwcet"]
 [ext_resource type="Texture2D" uid="uid://k3bmfnj6dual" path="res://sprites/Seasonal Tilesets/3 - Tropics/Tropics_entities (16 x 16).png" id="5_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://ds4dibt14u722" path="res://entidades/camera.tscn" id="6_xlg7c"]
-[ext_resource type="PackedScene" uid="uid://dn147ykjs1154" path="res://scene/floresta.tscn" id="8_ve786"]
 [ext_resource type="PackedScene" uid="uid://rhlx3dpwe8tn" path="res://entidades/level_end.tscn" id="9_17rxn"]
 [ext_resource type="Texture2D" uid="uid://bdn5sd1viuak1" path="res://sprites/Meow Knight/cara.png" id="10_0lu6w"]
 [ext_resource type="PackedScene" uid="uid://b0oskituuvne8" path="res://entidades/amiga.tscn" id="10_yq8tf"]
@@ -93,7 +92,7 @@ limit_right = 1114
 
 [node name="levelEnd" parent="." unique_id=2142423227 instance=ExtResource("9_17rxn")]
 position = Vector2(644, 167)
-proxima_cena = ExtResource("8_ve786")
+cena_seguinte = "uid://dn147ykjs1154"
 
 [node name="CollisionShape2D" parent="levelEnd" index="0" unique_id=1470676265]
 position = Vector2(596, -159)

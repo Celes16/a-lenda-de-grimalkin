@@ -1,0 +1,126 @@
+[gd_resource type="Theme" format=3 uid="uid://bukervu08spfe"]
+
+[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="1_fonte"]
+[ext_resource type="Texture2D" uid="uid://bfcjf1ptw2wrx" path="res://sprites/ui/pegador.png" id="2_pegador"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_foco"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.69, 0.24, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aba"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aba_ativa"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+draw_center = false
+border_width_bottom = 1
+border_color = Color(1, 0.69, 0.24, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_botao"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+bg_color = Color(0.09, 0.07, 0.12, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.31, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_botao_hover"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+bg_color = Color(0.16, 0.12, 0.2, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.69, 0.24, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_botao_pressionado"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.05, 0.04, 0.07, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.69, 0.24, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_separador"]
+color = Color(0.35, 0.31, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trilho_cheio"]
+content_margin_top = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 0.69, 0.24, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trilho"]
+content_margin_top = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.25, 0.22, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_painel"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.05, 0.09, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.31, 0.42, 1)
+
+[resource]
+default_font = ExtResource("1_fonte")
+default_font_size = 16
+Aba/base_type = &"Button"
+Aba/colors/font_color = Color(0.6, 0.57, 0.66, 1)
+Aba/colors/font_focus_color = Color(1, 0.69, 0.24, 1)
+Aba/colors/font_hover_color = Color(0.85, 0.82, 0.9, 1)
+Aba/colors/font_hover_pressed_color = Color(1, 0.69, 0.24, 1)
+Aba/colors/font_pressed_color = Color(1, 0.69, 0.24, 1)
+Aba/styles/focus = SubResource("StyleBoxFlat_foco")
+Aba/styles/hover = SubResource("StyleBoxEmpty_aba")
+Aba/styles/hover_pressed = SubResource("StyleBoxFlat_aba_ativa")
+Aba/styles/normal = SubResource("StyleBoxEmpty_aba")
+Aba/styles/pressed = SubResource("StyleBoxFlat_aba_ativa")
+Button/colors/font_color = Color(0.85, 0.82, 0.9, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.47, 0.55, 1)
+Button/colors/font_focus_color = Color(1, 0.69, 0.24, 1)
+Button/colors/font_hover_color = Color(1, 0.69, 0.24, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.69, 0.24, 1)
+Button/colors/font_pressed_color = Color(1, 0.69, 0.24, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_botao")
+Button/styles/focus = SubResource("StyleBoxFlat_foco")
+Button/styles/hover = SubResource("StyleBoxFlat_botao_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_botao")
+Button/styles/pressed = SubResource("StyleBoxFlat_botao_pressionado")
+HSeparator/constants/separation = 6
+HSeparator/styles/separator = SubResource("StyleBoxLine_separador")
+HSlider/icons/grabber = ExtResource("2_pegador")
+HSlider/icons/grabber_highlight = ExtResource("2_pegador")
+HSlider/styles/focus = SubResource("StyleBoxFlat_foco")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_trilho_cheio")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_trilho_cheio")
+HSlider/styles/slider = SubResource("StyleBoxFlat_trilho")
+Label/colors/font_color = Color(0.85, 0.82, 0.9, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 4
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_painel")

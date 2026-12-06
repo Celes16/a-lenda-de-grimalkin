@@ -1,14 +1,53 @@
 [gd_scene format=4 uid="uid://dan45ghl8im21"]
 
+[ext_resource type="Script" uid="uid://d31bk4rfbw7wj" path="res://scripts/acampamento.gd" id="1_0lj1y"]
 [ext_resource type="PackedScene" uid="uid://cg8b5eyhfn2in" path="res://entidades/parallax_2d.tscn" id="1_et1ad"]
 [ext_resource type="TileSet" uid="uid://p3fpylybpygg" path="res://entidades/tileset_floresta.tres" id="2_spj64"]
 [ext_resource type="PackedScene" uid="uid://cptl7ipf1hya3" path="res://entidades/gatinho_fogueira.tscn" id="3_h5mg3"]
+[ext_resource type="Texture2D" uid="uid://c0leikbunsowg" path="res://sprites/Meow Knight/6184e235-554e-44fa-bd73-dab2b7e89c5f.png" id="3_n651e"]
 [ext_resource type="PackedScene" uid="uid://c5a4b6s66xtfv" path="res://entidades/Player.tscn" id="4_3omv3"]
 [ext_resource type="PackedScene" uid="uid://ds4dibt14u722" path="res://entidades/camera.tscn" id="5_kx2la"]
 [ext_resource type="PackedScene" uid="uid://ymyrs4xqckbe" path="res://entidades/caixa_dialogo.tscn" id="6_c3tkh"]
+[ext_resource type="Texture2D" uid="uid://d18wkqas1cjmn" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Tree.png" id="6_juwsc"]
 [ext_resource type="PackedScene" uid="uid://dmfwhk6aoimu4" path="res://entidades/hud.tscn" id="7_lqvph"]
+[ext_resource type="Texture2D" uid="uid://xswr1lrvf5m0" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_TallGrass_1.png" id="7_sxs2w"]
+[ext_resource type="Texture2D" uid="uid://dntpmf1bpn3bs" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Bush.png" id="8_xu01s"]
+[ext_resource type="Texture2D" uid="uid://d10d4ypvi6syf" path="res://sprites/acampamento/cabana_1.png" id="9_p68f3"]
+[ext_resource type="Texture2D" uid="uid://cw5agqpjtwy47" path="res://sprites/acampamento/tronco.png" id="10_e56v8"]
+[ext_resource type="Texture2D" uid="uid://dm5v45u8jpwfu" path="res://sprites/acampamento/cabana_2.png" id="11_1djl0"]
+[ext_resource type="PackedScene" path="res://entidades/fogueira.tscn" id="12_5bki0"]
+[ext_resource type="PackedScene" uid="uid://rhlx3dpwe8tn" path="res://entidades/level_end.tscn" id="17_jb84x"]
+[ext_resource type="Script" uid="uid://i6qedp3kf3c3" path="res://musica_da_cena.gd" id="18_yc4o6"]
+[ext_resource type="AudioStream" uid="uid://b4vtupdta7a2o" path="res://audio/Loops/mp3/25. Tales by Firelight.mp3" id="19_oqmei"]
+
+[sub_resource type="Gradient" id="Gradient_alakq"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t42no"]
+gradient = SubResource("Gradient_alakq")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ly4fw"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3ertt"]
+gradient = SubResource("Gradient_ly4fw")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pds2k"]
+size = Vector2(8, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lqiuc"]
+size = Vector2(8, 240)
 
 [node name="Acampamento" type="Node2D" unique_id=1328339061]
+script = ExtResource("1_0lj1y")
+cena_gatinho = ExtResource("3_h5mg3")
+retrato_grimalkin = ExtResource("3_n651e")
 
 [node name="Parallax2D" parent="." unique_id=897196028 instance=ExtResource("1_et1ad")]
 scroll_scale = Vector2(0.3, 0.3)
@@ -16,23 +55,133 @@ scroll_offset = Vector2(-162, -11)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1699857560]
 position = Vector2(-162, -11)
-tile_map_data = PackedByteArray("AAAKAAwABAABAAAAAAALAAwABAABAAAAAAAMAAwABAABAAAAAAANAAwABAABAAAAAAAOAAwABAABAAAAAAAPAAwABAABAAAAAAAQAAwABAABAAAAAAARAAwABAABAAAAAAASAAwABAABAAAAAAATAAwABAABAAAAAAAUAAwABAABAAAAAAAVAAwABAABAAAAAAAWAAwABAABAAAAAAAXAAwABAABAAAAAAAYAAwABAABAAAAAAAZAAwABAABAAAAAAAaAAwABAABAAAAAAAbAAwABAABAAAAAAAJAAwABAAAAAAAAAAcAAwABAABAAAAAAAdAAwABAABAAAAAAAeAAwABAABAAAAAAAfAAwABAABAAAAAAAgAAwABAABAAAAAAAhAAwABAABAAAAAAAiAAwABAABAAAAAAAKAA0ABAABAAEAAAALAA0ABAABAAEAAAAMAA0ABAABAAEAAAANAA0ABAABAAEAAAAOAA0ABAABAAEAAAAPAA0ABAABAAEAAAAQAA0ABAABAAEAAAARAA0ABAABAAEAAAASAA0ABAABAAEAAAATAA0ABAABAAEAAAAUAA0ABAABAAEAAAAVAA0ABAABAAEAAAAWAA0ABAABAAEAAAAXAA0ABAABAAEAAAAYAA0ABAABAAEAAAAZAA0ABAABAAEAAAAaAA0ABAABAAEAAAAbAA0ABAABAAEAAAAcAA0ABAABAAEAAAAdAA0ABAABAAEAAAAeAA0ABAABAAEAAAAfAA0ABAABAAEAAAAgAA0ABAABAAEAAAAhAA0ABAABAAEAAAAiAA0ABAABAAEAAAAJAA0ABAABAAEAAAA=")
+tile_map_data = PackedByteArray("AAAKAAwABAABAAAAAAALAAwABAABAAAAAAAMAAwABAABAAAAAAANAAwABAABAAAAAAAOAAwABAABAAAAAAAPAAwABAABAAAAAAAQAAwABAABAAAAAAARAAwABAABAAAAAAASAAwABAABAAAAAAATAAwABAABAAAAAAAUAAwABAABAAAAAAAVAAwABAABAAAAAAAWAAwABAABAAAAAAAXAAwABAABAAAAAAAYAAwABAABAAAAAAAZAAwABAABAAAAAAAaAAwABAABAAAAAAAbAAwABAABAAAAAAAJAAwABAAAAAAAAAAcAAwABAABAAAAAAAdAAwABAABAAAAAAAeAAwABAABAAAAAAAfAAwABAABAAAAAAAgAAwABAABAAAAAAAhAAwABAABAAAAAAAiAAwABAABAAAAAAAKAA0ABAABAAEAAAALAA0ABAABAAEAAAAMAA0ABAABAAEAAAANAA0ABAABAAEAAAAOAA0ABAABAAEAAAAPAA0ABAABAAEAAAAQAA0ABAABAAEAAAARAA0ABAABAAEAAAASAA0ABAABAAEAAAATAA0ABAABAAEAAAAUAA0ABAABAAEAAAAVAA0ABAABAAEAAAAWAA0ABAABAAEAAAAXAA0ABAABAAEAAAAYAA0ABAABAAEAAAAZAA0ABAABAAEAAAAaAA0ABAABAAEAAAAbAA0ABAABAAEAAAAcAA0ABAABAAEAAAAdAA0ABAABAAEAAAAeAA0ABAABAAEAAAAfAA0ABAABAAEAAAAgAA0ABAABAAEAAAAhAA0ABAABAAEAAAAiAA0ABAABAAEAAAAJAA0ABAABAAEAAAAjAAwABAABAAAAAAAjAA0ABAABAAEAAAAkAAwABAABAAAAAAAkAA0ABAABAAEAAAAlAAwABAABAAAAAAAlAA0ABAABAAEAAAAmAAwABAABAAAAAAAmAA0ABAABAAEAAAAnAAwABAABAAAAAAAnAA0ABAABAAEAAAAoAAwABAABAAAAAAAoAA0ABAABAAEAAAApAAwABAABAAAAAAApAA0ABAABAAEAAAAqAAwABAABAAAAAAAqAA0ABAABAAEAAAArAAwABAABAAAAAAArAA0ABAABAAEAAAAsAAwABAACAAAAAAAsAA0ABAACAAEAAAA=")
 tile_set = ExtResource("2_spj64")
 
-[node name="Fogo" type="AnimatedSprite2D" parent="." unique_id=17330090]
+[node name="Cenario" type="Node2D" parent="." unique_id=1655178189]
+
+[node name="Arvore1" type="Sprite2D" parent="Cenario" unique_id=1776137114]
+position = Vector2(128, 181)
+texture = ExtResource("6_juwsc")
+centered = false
+offset = Vector2(-32, -80)
+
+[node name="Arvore2" type="Sprite2D" parent="Cenario" unique_id=17478014]
+position = Vector2(372, 181)
+texture = ExtResource("6_juwsc")
+centered = false
+offset = Vector2(-32, -80)
+
+[node name="Mato1" type="Sprite2D" parent="Cenario" unique_id=1556683773]
+position = Vector2(92, 181)
+texture = ExtResource("7_sxs2w")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Moita1" type="Sprite2D" parent="Cenario" unique_id=1515381395]
+position = Vector2(196, 181)
+texture = ExtResource("8_xu01s")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Mato2" type="Sprite2D" parent="Cenario" unique_id=1957333497]
+position = Vector2(344, 181)
+texture = ExtResource("7_sxs2w")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Moita2" type="Sprite2D" parent="Cenario" unique_id=1235534399]
+position = Vector2(470, 181)
+texture = ExtResource("8_xu01s")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Mato3" type="Sprite2D" parent="Cenario" unique_id=1731509381]
+position = Vector2(508, 181)
+texture = ExtResource("7_sxs2w")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Cabana1" type="Sprite2D" parent="Cenario" unique_id=1687656752]
+position = Vector2(52, 181)
+texture = ExtResource("9_p68f3")
+centered = false
+offset = Vector2(-24, -40)
+
+[node name="LuzJanela1" type="PointLight2D" parent="Cenario" unique_id=1000470241]
+position = Vector2(61.5, 166)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.7
+texture = SubResource("GradientTexture2D_t42no")
+
+[node name="Tronco" type="Sprite2D" parent="Cenario" unique_id=1583373235]
+position = Vector2(160, 181)
+texture = ExtResource("10_e56v8")
+centered = false
+offset = Vector2(-11, -8)
+
+[node name="Cabana2" type="Sprite2D" parent="Cenario" unique_id=1942196637]
+position = Vector2(420, 181)
+texture = ExtResource("11_1djl0")
+centered = false
+offset = Vector2(-20, -36)
+
+[node name="LuzJanela2" type="PointLight2D" parent="Cenario" unique_id=251171762]
+position = Vector2(411.5, 168)
+color = Color(1, 0.78, 0.45, 1)
+energy = 0.7
+texture = SubResource("GradientTexture2D_3ertt")
+
+[node name="Fogueira" parent="." unique_id=509469417 instance=ExtResource("12_5bki0")]
+position = Vector2(270, 181)
 
 [node name="Turma" type="Node2D" parent="." unique_id=2141595954]
 
-[node name="GatinhoFogueira" parent="Turma" unique_id=255275404 instance=ExtResource("3_h5mg3")]
-position = Vector2(72, 170.99998)
-scale = Vector2(0.08, 0.08)
+[node name="Assento1" type="Marker2D" parent="Turma" unique_id=2019604707]
+position = Vector2(246, 181)
+
+[node name="Assento2" type="Marker2D" parent="Turma" unique_id=656860812]
+position = Vector2(294, 181)
+
+[node name="Assento3" type="Marker2D" parent="Turma" unique_id=230226910]
+position = Vector2(224, 181)
+
+[node name="Assento4" type="Marker2D" parent="Turma" unique_id=588882315]
+position = Vector2(316, 181)
+
+[node name="Assento5" type="Marker2D" parent="Turma" unique_id=1592280286]
+position = Vector2(202, 181)
 
 [node name="Player" parent="." unique_id=135050333 instance=ExtResource("4_3omv3")]
 position = Vector2(12, 179)
 
 [node name="Camera" parent="Player" unique_id=1589397678 instance=ExtResource("5_kx2la")]
+limit_left = -18
+limit_right = 558
 suavidade_avanco = 1.0
 
 [node name="CaixaDialogo" parent="." unique_id=2001154201 instance=ExtResource("6_c3tkh")]
 
 [node name="HUD" parent="." unique_id=493431410 instance=ExtResource("7_lqvph")]
+
+[node name="Noite" type="CanvasModulate" parent="." unique_id=80704594]
+color = Color(0.55, 0.58, 0.78, 1)
+
+[node name="ParedeEsquerda" type="StaticBody2D" parent="." unique_id=1157034716]
+position = Vector2(-22, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeEsquerda" unique_id=1914043560]
+shape = SubResource("RectangleShape2D_pds2k")
+
+[node name="ParedeDireita" type="StaticBody2D" parent="." unique_id=394242364]
+position = Vector2(562, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeDireita" unique_id=563646251]
+shape = SubResource("RectangleShape2D_lqiuc")
+
+[node name="Saida" parent="." unique_id=2142423227 instance=ExtResource("17_jb84x")]
+position = Vector2(542, 171)
+
+[node name="MusicaDaCena" type="Node" parent="." unique_id=1136356872]
+script = ExtResource("18_yc4o6")
+faixa = ExtResource("19_oqmei")

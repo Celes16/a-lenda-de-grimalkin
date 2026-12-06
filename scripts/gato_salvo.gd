@@ -10,9 +10,12 @@ extends CharacterBody2D
 # CENA:
 #   GatoSalvo (CharacterBody2D)
 #   ├── AnimatedSprite2D    <- paleta quente, o gato já curado
-#   ├── CollisionShape2D    <- CapsuleShape2D, só pro chão
-#   └── Sensor (Area2D)     <- CircleShape2D raio 50, sente zumbi por perto
-#       └── CollisionShape2D
+#   └── CollisionShape2D    <- CapsuleShape2D, só pro chão
+#
+# O NÓ Sensor (Area2D) NÃO É MAIS USADO E PODE SER APAGADO. O RAIO DELE ERA
+# 25 DENTRO DE UM NÓ COM ESCALA 0.3, OU SEJA, 7,5 PX NA TELA: O GATINHO SÓ SE
+# ASSUSTAVA COM O ZUMBI JÁ EM CIMA DELE. AGORA A DISTÂNCIA É MEDIDA EM PIXELS
+# DE VERDADE (raio_susto), SEM DEPENDER DA ESCALA DA CENA.
 
 enum Fase { andando, assustado, chegou }
 
@@ -36,7 +39,9 @@ enum Fase { andando, assustado, chegou }
 @export var tempo_recuperando: float = 1.0
 
 @export_group("Escolta")
-## O GATINHO RECUA ESTE TANTO AO SE ASSUSTAR. É O QUE DÁ PESO À
+## DISTÂNCIA, EM PIXELS NA TELA, EM QUE UM ZUMBI EM PÉ ASSUSTA O GATINHO.
+@export var raio_susto: float = 40.0
+## QUANTOS PIXELS O GATINHO RECUA AO SE ASSUSTAR. É O QUE DÁ PESO À
 ## ESCOLTA: DEIXAR UM ZUMBI CHEGAR PERTO CUSTA CAMINHO ANDADO.
 @export var recuo: float = 90.0
 ## SE ELE NÃO CHEGAR EM TANTOS SEGUNDOS, CONTA COMO SALVO E SOME.
@@ -63,9 +68,12 @@ signal se_perdeu(id: String)
 # INTERVALO MÍNIMO ENTRE DOIS PULOS. SEM ISSO ELE PULA TODO FRAME
 # ENCOSTADO NA PAREDE E FICA TREMENDO NO AR.
 const ESPERA_ENTRE_PULOS := 0.4
+# FREIO DO RECUO, EM PIXELS POR SEGUNDO AO QUADRADO. A VERSÃO ANTERIOR
+# TIRAVA 100 DE VELOCIDADE POR QUADRO E ZERAVA O RECUO DE 90 NO PRIMEIRO
+# QUADRO -- O GATINHO ANDAVA 1 OU 2 PX PRA TRÁS.
+const FREIO_RECUO := 400.0
 
 var fase: Fase = Fase.andando
-var gravidade: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 var _destino: Node2D = null
 var _tempo: float = 0.0
@@ -73,7 +81,6 @@ var _vivendo: float = 0.0
 var _desde_pulo: float = 0.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
-@onready var sensor: Area2D = $Sensor
 
 
 func _ready() -> void:
@@ -121,7 +128,7 @@ func _andando() -> void:
 		_chegar()
 		return
 
-	var dir := signi(int(dx))
+	var dir := 1 if dx > 0.0 else -1
 	velocity.x = dir * velocidade
 	anim.flip_h = dir < 0
 	_tocar(anim_andar)
@@ -137,7 +144,7 @@ func _assustado(delta: float) -> void:
 	_tocar(anim_assustado)
 
 	# O RECUO VAI PERDENDO FORÇA EM VEZ DE PARAR DE UMA VEZ.
-	velocity.x = move_toward(velocity.x, 0.0, velocidade * 2.0 * delta * 60.0)
+	velocity.x = move_toward(velocity.x, 0.0, FREIO_RECUO * delta)
 
 	# SÓ COMEÇA A CONTAR DEPOIS QUE NÃO HÁ MAIS ZUMBI POR PERTO.
 	# ENQUANTO HOUVER, ELE FICA ALI -- É O GRIMALKIN QUE PRECISA RESOLVER.
@@ -164,8 +171,10 @@ func _assustar(zumbi: Node2D) -> void:
 
 	# EMPURRA PRA LONGE DO ZUMBI. ISSO FAZ O GATINHO PERDER CAMINHO
 	# ANDADO -- É O CUSTO DE DEIXAR UM ZUMBI CHEGAR PERTO DELE.
+	# A VELOCIDADE INICIAL SAI DA DISTÂNCIA: COM O FREIO CONSTANTE, ELE
+	# PERCORRE EXATAMENTE recuo PIXELS ATÉ PARAR (v² = 2·a·d).
 	var dir := 1.0 if global_position.x > zumbi.global_position.x else -1.0
-	velocity.x = dir * recuo
+	velocity.x = dir * sqrt(2.0 * FREIO_RECUO * recuo)
 	velocity.y = -80.0
 	anim.flip_h = dir < 0
 
@@ -183,13 +192,20 @@ func _chegar() -> void:
 
 # ──────────────────────────────────────────────── auxiliares
 
-# DEVOLVE O ZUMBI MAIS PRÓXIMO QUE ESTEJA EM PÉ, OU null.
+# DEVOLVE O ZUMBI EM PÉ MAIS PRÓXIMO DENTRO DE raio_susto, OU null.
+# USA O GRUPO "zumbi", QUE O PRÓPRIO gato_zumbi.gd PREENCHE.
 func _zumbi_por_perto() -> Node2D:
-	for corpo in sensor.get_overlapping_bodies():
+	var mais_perto: Node2D = null
+	var menor := raio_susto
+	for z in get_tree().get_nodes_in_group("zumbi"):
 		# ZUMBI TONTO NÃO ASSUSTA NINGUÉM: ELE ESTÁ CAÍDO NO CHÃO.
-		if corpo.has_method("esta_tonto") and not corpo.esta_tonto():
-			return corpo
-	return null
+		if z.has_method("esta_tonto") and z.esta_tonto():
+			continue
+		var d := global_position.distance_to(z.global_position)
+		if d <= menor:
+			menor = d
+			mais_perto = z
+	return mais_perto
 
 
 func _achar_portal() -> void:

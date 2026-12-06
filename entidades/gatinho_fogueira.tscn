@@ -1,33 +1,33 @@
 [gd_scene format=3 uid="uid://cptl7ipf1hya3"]
 
-[ext_resource type="Texture2D" uid="uid://d3x22ulhh37v6" path="res://sprites/zombie cats/gatosalvo.png" id="1_4co0n"]
+[ext_resource type="Script" path="res://scripts/gatinho_fogueira.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="2_fonte"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mwye4"]
-atlas = ExtResource("1_4co0n")
-region = Rect2(1211, 600, 265, 256)
+[sub_resource type="CircleShape2D" id="CircleShape2D_conversa"]
+radius = 14.0
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mwye4")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[node name="GatinhoFogueira" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
+[node name="Corpo" type="AnimatedSprite2D" parent="."]
+centered = false
+offset = Vector2(-8, -19)
 
-[node name="GatinhoFogueira" type="Area2D" unique_id=255275404]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("CircleShape2D_conversa")
 
-[node name="gatosentado" type="AnimatedSprite2D" parent="." unique_id=242122082]
-sprite_frames = SubResource("SpriteFrames_g4v7s")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1624536402]
-shape = SubResource("CapsuleShape2D_yf5fn")
-
-[node name="indicador" type="Label" parent="." unique_id=1419116008]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Indicador" type="Label" parent="."]
+offset_left = -8.0
+offset_top = -36.0
+offset_right = 8.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_fonte")
+theme_override_font_sizes/font_size = 16
 text = "E"
+horizontal_alignment = 1
