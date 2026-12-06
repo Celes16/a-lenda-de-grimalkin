@@ -4,7 +4,6 @@
 /tiles/
 /fontes/
 /audio/
-*.uid
 .gitattributes
 .editorconfig
 /sprites/
