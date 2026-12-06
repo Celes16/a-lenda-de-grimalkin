@@ -380,10 +380,19 @@ func _morrer() -> void:
 	go_to_death_state()
 	morreu.emit()
 
+func matar() -> void:
+	if _morto:
+		return
+	_morto = true
+	vida = 0
+	vida_mudou.emit(0, VIDA_MAXIMA)
+	morreu.emit()
+	call_deferred("_reiniciar")
 
 # POR ENQUANTO SÓ RECARREGA A CENA. QUANDO A TOCHA EXISTIR, AQUI ENTRA
 # O RESET DO SEGMENTO E O RESPAWN NO CHECKPOINT.
 func _reiniciar() -> void:
+	Estado.resetar_trecho()
 	get_tree().reload_current_scene()
 
 

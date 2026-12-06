@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://klyyjgb7nqr8" path="res://entidades/plataforma_movel.tscn" id="13_ho8jk"]
 [ext_resource type="Script" uid="uid://i6qedp3kf3c3" path="res://musica_da_cena.gd" id="20_papky"]
 [ext_resource type="AudioStream" uid="uid://byxq4yuckhaxp" path="res://audio/Loops/mp3/11.floresta.mp3" id="21_jdutl"]
+[ext_resource type="PackedScene" uid="uid://b4o0myg0uink4" path="res://entidades/zona_morte.tscn" id="22_jdutl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yorot"]
 texture = ExtResource("5_vhhyr")
@@ -234,3 +235,6 @@ position = Vector2(861, 90)
 [node name="Node" type="Node" parent="." unique_id=513790871]
 script = ExtResource("20_papky")
 faixa = ExtResource("21_jdutl")
+
+[node name="ZonaMorte" parent="." unique_id=463142282 instance=ExtResource("22_jdutl")]
+position = Vector2(-229, 272)

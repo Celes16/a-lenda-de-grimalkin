@@ -103,6 +103,36 @@ func total_deixados() -> int:
 		soma += n
 	return soma
 
+# ──────────────────────────────────────────────── retomada do trecho
+
+var _inicio_do_trecho: Dictionary = {}
+
+func marcar_inicio_do_trecho() -> void:
+	# duplicate() E NÃO A REFERÊNCIA DIRETA: Dictionary E Array SÃO PASSADOS
+	# POR REFERÊNCIA EM GDSCRIPT. SEM A CÓPIA, ABRIR UM BAÚ DEPOIS DO
+	# INSTANTÂNEO ALTERARIA O PRÓPRIO INSTANTÂNEO.
+	_inicio_do_trecho = {
+		"pocoes": pocoes,
+		"baus": baus.duplicate(),
+		"salvos_ids": salvos_ids.duplicate(),
+	}
+
+func resetar_trecho() -> void:
+	# CENA SEM PORTAL (ABERTURA, ACAMPAMENTO): NÃO HÁ TRECHO A RESTAURAR.
+	if _inicio_do_trecho.is_empty():
+		return
+
+	pocoes = _inicio_do_trecho["pocoes"]
+	baus = _inicio_do_trecho["baus"].duplicate()
+	# assign() COPIA O CONTEÚDO SEM DEPENDER DA CHECAGEM DE TIPO EM TEMPO
+	# DE EXECUÇÃO -- salvos_ids É Array[String] E O DICIONÁRIO GUARDA Variant.
+	salvos_ids.assign(_inicio_do_trecho["salvos_ids"])
+
+	gatinhos_no_portal = 0
+
+
+	pocoes_mudaram.emit(pocoes)
+	gatinhos_mudaram.emit(gatinhos_no_portal, total_do_trecho)
 
 # ──────────────────────────────────────────────── reinício
 
@@ -114,4 +144,5 @@ func resetar() -> void:
 	deixados.clear()
 	gatinhos_no_portal = 0
 	total_do_trecho = 0
+	_inicio_do_trecho.clear()
 	pocoes_mudaram.emit(pocoes)

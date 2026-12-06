@@ -27,6 +27,7 @@ var _atravessando: bool = false
 func _ready() -> void:
 	add_to_group("portal")
 	Estado.total_do_trecho = gatinhos_do_trecho
+	Estado.marcar_inicio_do_trecho()
 	aviso.visible = false
 	body_entered.connect(func(c): if c.is_in_group(grupo_do_jogador): _jogador_perto = true)
 	body_exited.connect(func(c): if c.is_in_group(grupo_do_jogador): _jogador_perto = false)
