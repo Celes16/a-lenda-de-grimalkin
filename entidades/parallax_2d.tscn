@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cg8b5eyhfn2in"]
+
+[ext_resource type="Texture2D" uid="uid://cvs6xkq8rl3wo" path="res://sprites/Background_0.png" id="1_vak8p"]
+[ext_resource type="Texture2D" uid="uid://oofnbav7bhcr" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Background/GrassLand_Cloud_2.png" id="2_v4e1c"]
+
+[node name="Parallax2D" type="Parallax2D" unique_id=897196028]
+scroll_scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=270063886]
+z_index = -2
+position = Vector2(401.66302, 150)
+scale = Vector2(1.5316846, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2121494626]
+z_index = -4
+position = Vector2(402.99997, 131)
+scale = Vector2(0.78125, 0.8918269)
+texture = ExtResource("1_vak8p")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1248229933]
+position = Vector2(177, 83)
+texture = ExtResource("2_v4e1c")
+
+[node name="Sprite2D7" type="Sprite2D" parent="." unique_id=1975676703]
+position = Vector2(862, 65)
+texture = ExtResource("2_v4e1c")
+
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=423072961]
+position = Vector2(666, 96)
+texture = ExtResource("2_v4e1c")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=1881863938]
+z_index = -1
+position = Vector2(266, 101)
+texture = ExtResource("2_v4e1c")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=781170604]
+position = Vector2(484, 74)
+texture = ExtResource("2_v4e1c")

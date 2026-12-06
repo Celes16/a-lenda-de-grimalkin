@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://klyyjgb7nqr8"]
+
+[ext_resource type="Script" uid="uid://dbh0xonpe0kwl" path="res://scripts/plataforma_movel.gd" id="1_gbsfk"]
+[ext_resource type="Texture2D" uid="uid://6q8f8g04nnm7" path="res://sprites/Trap/Moving Platfrom_H.png" id="2_ake74"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(20, 10)
+
+[node name="PlataformaMovel" type="AnimatableBody2D" unique_id=596642549]
+collision_mask = 0
+script = ExtResource("1_gbsfk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1853430600]
+texture = ExtResource("2_ake74")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=190059200]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_g4v7s")

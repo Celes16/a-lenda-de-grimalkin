@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://djktiamdryq2k"]
+
+[ext_resource type="Script" uid="uid://b73fecx34kq7g" path="res://scripts/portal.gd" id="1_1fpxi"]
+[ext_resource type="Texture2D" uid="uid://sf4hqxq36l3j" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Entry_2.png" id="2_rs4ci"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1k28"]
+atlas = ExtResource("2_rs4ci")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1k28")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(24, 40)
+
+[node name="Portal" type="Area2D" unique_id=1421950144]
+script = ExtResource("1_1fpxi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=45350758]
+position = Vector2(0, -14)
+scale = Vector2(1.6875, 1.53125)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055239448]
+position = Vector2(2, -9)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Aviso" type="Label" parent="." unique_id=638784842]
+visible = false
+light_mask = 2
+visibility_layer = 0
+offset_left = -9.0
+offset_top = -21.0
+offset_right = 11.0
+offset_bottom = 2.0

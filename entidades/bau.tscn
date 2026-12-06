@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bqnewle775u7d"]
+
+[ext_resource type="Script" uid="uid://bk7kkbf2o1emm" path="res://scripts/bau.gd" id="1_beiic"]
+[ext_resource type="Texture2D" uid="uid://u8q1xs522mss" path="res://sprites/OBJETOS/bdc1f7dc-1c8d-48e9-ac17-f6c7b8e45686.png" id="2_0dgo7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3av7l"]
+
+[node name="Bau" type="Area2D" unique_id=590525955]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_beiic")
+quantidade = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=825976841]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_0dgo7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1797475827]
+shape = SubResource("RectangleShape2D_3av7l")
+
+[node name="Indicador" type="Label" parent="." unique_id=1156921844]
+offset_top = -24.0
+offset_right = 40.0
+offset_bottom = -1.0
+text = "e"

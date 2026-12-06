@@ -1,0 +1,11 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/tiles/
+/fontes/
+/audio/
+*.uid
+.gitattributes
+.editorconfig
+/sprites/
+/jogo/

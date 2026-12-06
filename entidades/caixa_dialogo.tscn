@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://ymyrs4xqckbe"]
+
+[ext_resource type="Script" uid="uid://b2gjks60hhpca" path="res://scripts/caixa_dialogo.gd" id="1_ee10s"]
+[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="2_xwu0k"]
+
+[sub_resource type="Theme" id="Theme_iib8x"]
+default_font = ExtResource("2_xwu0k")
+
+[sub_resource type="Theme" id="Theme_cboa2"]
+default_font = ExtResource("2_xwu0k")
+
+[sub_resource type="Theme" id="Theme_66a4f"]
+default_font = ExtResource("2_xwu0k")
+
+[node name="CaixaDialogo" type="CanvasLayer" unique_id=2001154201]
+script = ExtResource("1_ee10s")
+
+[node name="Painel" type="Panel" parent="." unique_id=1142673539]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Retrato" type="TextureRect" parent="Painel" unique_id=540161824]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 54.0
+offset_bottom = 54.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Painel" unique_id=152186115]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 4.0
+offset_right = 212.0
+offset_bottom = 27.0
+theme = SubResource("Theme_iib8x")
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+
+[node name="Texto" type="RichTextLabel" parent="Painel" unique_id=890571878]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 20.0
+offset_right = 262.0
+offset_bottom = 58.0
+theme = SubResource("Theme_cboa2")
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/normal_font_size = 12
+scroll_active = false
+autowrap_mode = 2
+
+[node name="Seta" type="Label" parent="Painel" unique_id=301593227]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 47.0
+offset_right = 281.0
+offset_bottom = 70.0
+theme = SubResource("Theme_66a4f")
+theme_override_font_sizes/font_size = 12
+text = "▼"

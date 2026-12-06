@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bknro4rrp76s1"]
+
+[ext_resource type="Script" uid="uid://byilk56d8sh0x" path="res://scripts/plataforma_cai.gd" id="1_5ia65"]
+[ext_resource type="Texture2D" uid="uid://cx83rb45bd8b6" path="res://sprites/Trap/Moving Platfrom_D.png" id="2_862f5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(48, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(48, 7)
+
+[node name="PlataformaCai" type="AnimatableBody2D" unique_id=650149149]
+collision_mask = 0
+script = ExtResource("1_5ia65")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1262531372]
+texture = ExtResource("2_862f5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1788565092]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Detector" type="Area2D" parent="." unique_id=28247653]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=1668919940]
+shape = SubResource("RectangleShape2D_yf5fn")

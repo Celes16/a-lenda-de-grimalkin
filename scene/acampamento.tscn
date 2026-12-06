@@ -1,0 +1,38 @@
+[gd_scene format=4 uid="uid://dan45ghl8im21"]
+
+[ext_resource type="PackedScene" uid="uid://cg8b5eyhfn2in" path="res://entidades/parallax_2d.tscn" id="1_et1ad"]
+[ext_resource type="TileSet" uid="uid://p3fpylybpygg" path="res://entidades/tileset_floresta.tres" id="2_spj64"]
+[ext_resource type="PackedScene" uid="uid://cptl7ipf1hya3" path="res://entidades/gatinho_fogueira.tscn" id="3_h5mg3"]
+[ext_resource type="PackedScene" uid="uid://c5a4b6s66xtfv" path="res://entidades/Player.tscn" id="4_3omv3"]
+[ext_resource type="PackedScene" uid="uid://ds4dibt14u722" path="res://entidades/camera.tscn" id="5_kx2la"]
+[ext_resource type="PackedScene" uid="uid://ymyrs4xqckbe" path="res://entidades/caixa_dialogo.tscn" id="6_c3tkh"]
+[ext_resource type="PackedScene" uid="uid://dmfwhk6aoimu4" path="res://entidades/hud.tscn" id="7_lqvph"]
+
+[node name="Acampamento" type="Node2D" unique_id=1328339061]
+
+[node name="Parallax2D" parent="." unique_id=897196028 instance=ExtResource("1_et1ad")]
+scroll_scale = Vector2(0.3, 0.3)
+scroll_offset = Vector2(-162, -11)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1699857560]
+position = Vector2(-162, -11)
+tile_map_data = PackedByteArray("AAAKAAwABAABAAAAAAALAAwABAABAAAAAAAMAAwABAABAAAAAAANAAwABAABAAAAAAAOAAwABAABAAAAAAAPAAwABAABAAAAAAAQAAwABAABAAAAAAARAAwABAABAAAAAAASAAwABAABAAAAAAATAAwABAABAAAAAAAUAAwABAABAAAAAAAVAAwABAABAAAAAAAWAAwABAABAAAAAAAXAAwABAABAAAAAAAYAAwABAABAAAAAAAZAAwABAABAAAAAAAaAAwABAABAAAAAAAbAAwABAABAAAAAAAJAAwABAAAAAAAAAAcAAwABAABAAAAAAAdAAwABAABAAAAAAAeAAwABAABAAAAAAAfAAwABAABAAAAAAAgAAwABAABAAAAAAAhAAwABAABAAAAAAAiAAwABAABAAAAAAAKAA0ABAABAAEAAAALAA0ABAABAAEAAAAMAA0ABAABAAEAAAANAA0ABAABAAEAAAAOAA0ABAABAAEAAAAPAA0ABAABAAEAAAAQAA0ABAABAAEAAAARAA0ABAABAAEAAAASAA0ABAABAAEAAAATAA0ABAABAAEAAAAUAA0ABAABAAEAAAAVAA0ABAABAAEAAAAWAA0ABAABAAEAAAAXAA0ABAABAAEAAAAYAA0ABAABAAEAAAAZAA0ABAABAAEAAAAaAA0ABAABAAEAAAAbAA0ABAABAAEAAAAcAA0ABAABAAEAAAAdAA0ABAABAAEAAAAeAA0ABAABAAEAAAAfAA0ABAABAAEAAAAgAA0ABAABAAEAAAAhAA0ABAABAAEAAAAiAA0ABAABAAEAAAAJAA0ABAABAAEAAAA=")
+tile_set = ExtResource("2_spj64")
+
+[node name="Fogo" type="AnimatedSprite2D" parent="." unique_id=17330090]
+
+[node name="Turma" type="Node2D" parent="." unique_id=2141595954]
+
+[node name="GatinhoFogueira" parent="Turma" unique_id=255275404 instance=ExtResource("3_h5mg3")]
+position = Vector2(72, 170.99998)
+scale = Vector2(0.08, 0.08)
+
+[node name="Player" parent="." unique_id=135050333 instance=ExtResource("4_3omv3")]
+position = Vector2(12, 179)
+
+[node name="Camera" parent="Player" unique_id=1589397678 instance=ExtResource("5_kx2la")]
+suavidade_avanco = 1.0
+
+[node name="CaixaDialogo" parent="." unique_id=2001154201 instance=ExtResource("6_c3tkh")]
+
+[node name="HUD" parent="." unique_id=493431410 instance=ExtResource("7_lqvph")]

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b0oskituuvne8"]
+
+[ext_resource type="Script" uid="uid://m8waf25dwk13" path="res://scripts/amiga.gd" id="1_pw8c1"]
+[ext_resource type="Texture2D" uid="uid://bdp8vpmi16c7c" path="res://sprites/Meow Knight/0f4f8bb0-5931-404e-8d59-1a7e130e94ef (1).png" id="2_pw8c1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plkvl"]
+atlas = ExtResource("2_pw8c1")
+region = Rect2(0, 0, 300, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3av7l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plkvl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4oo8r"]
+radius = 250.0
+
+[node name="Amiga" type="Node2D" unique_id=822401111]
+script = ExtResource("1_pw8c1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1409101688]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_3av7l")
+
+[node name="AreaDialogo" type="Area2D" parent="." unique_id=1183911665]
+collision_layer = 0
+collision_mask = 4294967294
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDialogo" unique_id=1093672917]
+position = Vector2(-10, 3)
+shape = SubResource("CircleShape2D_4oo8r")
+
+[node name="Indicador" type="Label" parent="." unique_id=143788049]
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = -17.0
+text = "e"

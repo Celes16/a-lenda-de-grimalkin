@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://rhlx3dpwe8tn"]
+
+[ext_resource type="Script" uid="uid://cvbmaw8rxvk8n" path="res://scripts/level_end.gd" id="1_y6h5g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3av7l"]
+
+[node name="levelEnd" type="Area2D" unique_id=2142423227]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_y6h5g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1470676265]
+shape = SubResource("RectangleShape2D_3av7l")
+debug_color = Color(0.8279168, 0.34091237, 0.52965045, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

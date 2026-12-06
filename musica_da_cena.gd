@@ -1,0 +1,10 @@
+extends Node
+
+# VAI NUM NÓ FILHO DE CADA CENA DE NÍVEL.
+# O ARQUIVO É ARRASTADO PARA O CAMPO NO INSPETOR EM VEZ DE TER O CAMINHO DIGITADO:
+# NÃO EXISTE NOME PARA ERRAR, E RENOMEAR O MP3 DEPOIS NÃO QUEBRA A REFERÊNCIA.
+@export var faixa: AudioStream
+
+
+func _ready() -> void:
+	Musica.tocar(faixa)
