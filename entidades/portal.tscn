@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://djktiamdryq2k"]
 
 [ext_resource type="Script" uid="uid://b73fecx34kq7g" path="res://scripts/portal.gd" id="1_1fpxi"]
+[ext_resource type="PackedScene" uid="uid://dan45ghl8im21" path="res://scene/acampamento.tscn" id="2_n1k28"]
 [ext_resource type="Texture2D" uid="uid://sf4hqxq36l3j" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Entry_2.png" id="2_rs4ci"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n1k28"]
@@ -22,7 +23,10 @@ animations = [{
 size = Vector2(24, 40)
 
 [node name="Portal" type="Area2D" unique_id=1421950144]
+collision_layer = 8
+collision_mask = 2
 script = ExtResource("1_1fpxi")
+proxima_cena = ExtResource("2_n1k28")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=45350758]
 position = Vector2(0, -14)
