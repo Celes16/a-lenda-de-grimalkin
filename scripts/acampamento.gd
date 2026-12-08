@@ -2,7 +2,7 @@ extends Node2D
 # ACAMPAMENTO DA FOGUEIRA: FASE DE DESCANSO ENTRE DOIS RESGATES.
 #
 # SEM INIMIGOS, SEM BAÚS, SEM ARMADILHAS E SEM PORTAL COM CONTAGEM. A VIDA DO
-# GRIMALKIN VOLTA AO MÁXIMO SÓ POR A CENA SER NOVA (O Player NASCE COM 10).
+# GRIMALKIN VOLTA AO MÁXIMO SÓ POR A CENA SER NOVA (O Player NASCE COM A VIDA CHEIA).
 #
 # OS GATOS QUE APARECEM SÃO OS DE Estado.salvos_ids, NA ORDEM EM QUE FORAM
 # SALVOS. CADA UM OCUPA UM ASSENTO (Marker2D FILHO DE Turma) E CONVERSA COM
@@ -16,6 +16,7 @@ extends Node2D
 #   - TECLA R: SORTEIA QUAIS GATOS ENTRAM, MANTENDO A QUANTIDADE. É O QUE
 #     PERMITE TESTAR, POR EXEMPLO, O CINZA SEM O PÊSSEGO.
 #   O JOGO EXPORTADO IGNORA TUDO ISSO.
+#   NADA APARECE NA TELA: A QUANTIDADE EM USO SAI SÓ NO PAINEL SAÍDA DO EDITOR.
 
 @export_group("Gatinhos")
 ## CENA entidades/gatinho_fogueira.tscn.
@@ -47,7 +48,9 @@ func _ready() -> void:
 		var n := _debug_por_tecla if _debug_por_tecla >= 0 else debug_quantidade
 		if n >= 0:
 			_simular_resgate(n)
-		_mostrar_aviso_debug()
+		# NO PAINEL SAÍDA, E NÃO NA TELA: ASSIM A CENA FICA IGUAL À DO JOGO DE
+		# VERDADE MESMO DURANTE OS TESTES.
+		print("Acampamento (debug): %d gatos. Teclas 0-5 trocam a quantidade, R sorteia." % Estado.salvos_ids.size())
 
 	_posicionar_gatos()
 
@@ -188,17 +191,3 @@ func _simular_resgate(n: int) -> void:
 	Estado.deixados.clear()
 	Estado.deixados.append(total - n)
 
-
-func _mostrar_aviso_debug() -> void:
-	var camada := CanvasLayer.new()
-	camada.layer = 20
-	var rotulo := Label.new()
-	rotulo.text = "DEBUG: %d gatos  (0-5 quantidade, R sorteia)" % Estado.salvos_ids.size()
-	rotulo.position = Vector2(4, 194)
-	rotulo.add_theme_font_override("font", load("res://fontes/m5x7.ttf"))
-	rotulo.add_theme_font_size_override("font_size", 16)
-	rotulo.add_theme_color_override("font_color", Color(1, 0.69, 0.24))
-	rotulo.add_theme_color_override("font_outline_color", Color.BLACK)
-	rotulo.add_theme_constant_override("outline_size", 4)
-	camada.add_child(rotulo)
-	add_child(camada)

@@ -22,6 +22,12 @@ extends Camera2D
 ## SOZINHOS. É O QUE IMPEDE A CÂMERA DE MOSTRAR A ÁREA PRETA FORA DO NÍVEL.
 ## DEIXE VAZIO SE PREFERIR PREENCHER Limit NO INSPETOR NA MÃO.
 @export var tilemap: TileMapLayer
+## DESMARCADO: A CÂMERA SOBE O QUANTO O JOGADOR SUBIR. O TileMapLayer SÓ
+## CONHECE OS TILES, E NA FLORESTA AS PLATAFORMAS QUE CAEM, A PLATAFORMA
+## MÓVEL E O ÚLTIMO BAÚ FICAM ACIMA DO TILE MAIS ALTO: COM O TOPO PRESO NO
+## TILE, O GRIMALKIN SUMIA PELA PARTE DE CIMA DA TELA AO SUBIR NELES.
+## MARQUE SÓ EM FASE ONDE NADA FICA ACIMA DOS TILES.
+@export var limitar_topo: bool = false
 
 var target: Node2D
 
@@ -87,9 +93,10 @@ func _ajustar_limites() -> void:
 	var canto_inf_dir := tilemap.to_global(tilemap.map_to_local(rect.end) - meio_tile)
 
 	limit_left = int(canto_sup_esq.x)
-	limit_top = int(canto_sup_esq.y)
 	limit_right = int(canto_inf_dir.x)
 	limit_bottom = int(canto_inf_dir.y)
+	if limitar_topo:
+		limit_top = int(canto_sup_esq.y)
 
 
 func get_target():

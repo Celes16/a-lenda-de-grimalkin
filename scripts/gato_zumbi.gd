@@ -39,7 +39,7 @@ enum ZumbiState {
 
 @export_group("Combate")
 ## QUANTOS GOLPES AGUENTA ANTES DE CAIR TONTO.
-@export var vida_maxima: int = 6
+@export var vida_maxima: int = 5
 @export var dano: int = 1
 ## JANELA EM QUE A CURA É POSSÍVEL. DEPOIS DISSO ELE SE LEVANTA.
 @export var tempo_tonto: float = 10.0

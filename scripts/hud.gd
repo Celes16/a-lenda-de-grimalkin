@@ -1,14 +1,18 @@
 extends CanvasLayer
-# HUD DO CANTO SUPERIOR: CONTADOR DE POÇÕES + BARRA DE CURA.
+# HUD DO CANTO SUPERIOR: VIDA, CONTADOR DE POÇÕES E BARRA DE CURA.
 #
 # CENA:
 #   HUD (CanvasLayer)
-#   ├── IconePocao (TextureRect)
-#   ├── Quantidade (Label)
-#   └── BarraCura (ProgressBar)
+#   ├── Contador (HBoxContainer)
+#   │   ├── IconePocao (TextureRect)
+#   │   └── Quantidade (Label)
+#   ├── BarraCura (ProgressBar)
+#   └── BarraVida (Control, scripts/barra_vida.gd)
 
 @onready var quantidade: Label = $Contador/Quantidade
 @onready var barra_cura: ProgressBar = $BarraCura
+# get_node_or_null: UMA HUD SEM BARRA DE VIDA AINDA FUNCIONA, SÓ NÃO MOSTRA A VIDA.
+@onready var barra_vida: Control = get_node_or_null("BarraVida")
 
 ## QUANTO TEMPO O CONTADOR FICA DESTACADO DEPOIS DE MUDAR.
 const TEMPO_DESTAQUE = 0.4
@@ -43,6 +47,14 @@ func _ligar_no_jogador() -> void:
 	var p = jogadores[0]
 	if p.has_signal("progresso_cura"):
 		p.progresso_cura.connect(_atualizar_cura)
+	if p.has_signal("vida_mudou"):
+		p.vida_mudou.connect(_atualizar_vida)
+
+	# O Player EMITE vida_mudou NO _ready DELE, QUE RODA ANTES DESTE PORQUE
+	# ELE VEM ANTES DA HUD NA ÁRVORE. QUANDO A HUD SE LIGA, ESSE PRIMEIRO
+	# SINAL JÁ PASSOU, ENTÃO O VALOR INICIAL É LIDO DIRETO DO JOGADOR.
+	if barra_vida and "vida" in p:
+		barra_vida.definir(p.vida, p.VIDA_MAXIMA, false)
 
 
 func _process(delta: float) -> void:
@@ -60,6 +72,11 @@ func _atualizar_pocoes(valor: int) -> void:
 	# NÃO ESTÁ OLHANDO.
 	quantidade.modulate = COR_DESTAQUE
 	_destaque = TEMPO_DESTAQUE
+
+
+func _atualizar_vida(atual: int, maximo: int) -> void:
+	if barra_vida:
+		barra_vida.definir(atual, maximo)
 
 
 func _atualizar_cura(valor: float) -> void:

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dmfwhk6aoimu4"]
 
-[ext_resource type="Script" uid="uid://bx16wutrp0c1v" path="res://scripts/hud.gd" id="1_top3h"]
-[ext_resource type="Texture2D" uid="uid://cd4uhv53ik8xq" path="res://sprites/OBJETOS/001a003a-a035-44c5-9147-0be4b13e31be.png" id="2_aw7ek"]
-[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="3_rfsxd"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_top3h"]
+[ext_resource type="Texture2D" path="res://sprites/OBJETOS/001a003a-a035-44c5-9147-0be4b13e31be.png" id="2_aw7ek"]
+[ext_resource type="FontFile" path="res://fontes/m5x7.ttf" id="3_rfsxd"]
+[ext_resource type="Script" path="res://scripts/barra_vida.gd" id="4_b84hp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b84hp"]
 bg_color = Color(0, 0, 0, 0.9490196)
@@ -27,9 +28,9 @@ stretch_mode = 5
 
 [node name="Quantidade" type="Label" parent="Contador" unique_id=1130449910]
 layout_mode = 2
-theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("3_rfsxd")
 theme_override_font_sizes/font_size = 22
+theme_override_constants/outline_size = 3
 text = "x2"
 
 [node name="BarraCura" type="ProgressBar" parent="." unique_id=1327387626]
@@ -41,3 +42,13 @@ offset_bottom = 194.0
 theme_override_styles/background = SubResource("StyleBoxFlat_b84hp")
 theme_override_styles/fill = SubResource("StyleBoxFlat_rfsxd")
 show_percentage = false
+
+[node name="BarraVida" type="Control" parent="." unique_id=1985024370]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 9.0
+offset_right = 24.0
+offset_bottom = 9.0
+mouse_filter = 2
+script = ExtResource("4_b84hp")
