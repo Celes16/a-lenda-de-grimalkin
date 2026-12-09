@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/robo.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://sprites/vermis/robo.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://entidades/laser.tscn" id="3_laser"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1"]
+atlas = ExtResource("2_tex")
+region = Rect2(22, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2"]
+atlas = ExtResource("2_tex")
+region = Rect2(44, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3"]
+atlas = ExtResource("2_tex")
+region = Rect2(66, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4"]
+atlas = ExtResource("2_tex")
+region = Rect2(88, 0, 22, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1")
+}],
+"loop": true,
+"name": &"parado",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3")
+}],
+"loop": true,
+"name": &"carregando",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4")
+}],
+"loop": false,
+"name": &"atirando",
+"speed": 5.0
+}]
+
+[node name="Robo" type="Node2D"]
+script = ExtResource("1_script")
+cena_laser = ExtResource("3_laser")
+
+[node name="Corpo" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_r")
+animation = &"parado"
+centered = false
+offset = Vector2(-11, -24)
+
+[node name="Cano" type="Marker2D" parent="."]
+position = Vector2(10, -10)
+
+[node name="Mira" type="Line2D" parent="."]
+visible = false
+width = 1.0
+default_color = Color(1, 0.25, 0.3, 0.6)

@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/laser.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://sprites/vermis/laser.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 12, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1"]
+atlas = ExtResource("2_tex")
+region = Rect2(12, 0, 12, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1")
+}],
+"loop": true,
+"name": &"brilhando",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feixe"]
+size = Vector2(10, 3)
+
+[node name="Laser" type="Area2D"]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_l")
+animation = &"brilhando"
+autoplay = "brilhando"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_feixe")

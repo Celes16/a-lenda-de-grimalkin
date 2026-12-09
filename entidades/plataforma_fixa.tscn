@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://qln8ax0kn5fq" path="res://sprites/Trap/Moving Platfrom_C.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_topo"]
+size = Vector2(48, 6)
+
+[node name="PlataformaFixa" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_topo")
+one_way_collision = true

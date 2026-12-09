@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dmfwhk6aoimu4"]
 
-[ext_resource type="Script" path="res://scripts/hud.gd" id="1_top3h"]
-[ext_resource type="Texture2D" path="res://sprites/OBJETOS/001a003a-a035-44c5-9147-0be4b13e31be.png" id="2_aw7ek"]
-[ext_resource type="FontFile" path="res://fontes/m5x7.ttf" id="3_rfsxd"]
-[ext_resource type="Script" path="res://scripts/barra_vida.gd" id="4_b84hp"]
+[ext_resource type="Script" uid="uid://bx16wutrp0c1v" path="res://scripts/hud.gd" id="1_top3h"]
+[ext_resource type="Texture2D" path="res://sprites/ui/icone_pocao.png" id="2_aw7ek"]
+[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="3_rfsxd"]
+[ext_resource type="Script" uid="uid://bv5d5gbjdp57c" path="res://scripts/barra_vida.gd" id="4_b84hp"]
+[ext_resource type="Texture2D" path="res://sprites/ui/icone_lata.png" id="5_lata"]
+[ext_resource type="Texture2D" path="res://sprites/ui/icone_escudo.png" id="6_escudo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b84hp"]
 bg_color = Color(0, 0, 0, 0.9490196)
@@ -14,24 +16,118 @@ bg_color = Color(1, 0.6901961, 0.23137255, 1)
 [node name="HUD" type="CanvasLayer" unique_id=493431410]
 script = ExtResource("1_top3h")
 
-[node name="Contador" type="HBoxContainer" parent="." unique_id=709160535]
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_constants/separation = -22
+[node name="Contador" type="Control" parent="." unique_id=709160535]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 13.0
+offset_right = 30.0
+offset_bottom = 22.0
+mouse_filter = 2
 
 [node name="IconePocao" type="TextureRect" parent="Contador" unique_id=1216395962]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
+layout_mode = 0
+offset_right = 7.0
+offset_bottom = 9.0
+mouse_filter = 2
 texture = ExtResource("2_aw7ek")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Quantidade" type="Label" parent="Contador" unique_id=1130449910]
-layout_mode = 2
+layout_mode = 0
+offset_left = 9.0
+offset_top = -3.0
+offset_right = 29.0
+offset_bottom = 13.0
 theme_override_fonts/font = ExtResource("3_rfsxd")
-theme_override_font_sizes/font_size = 22
-theme_override_constants/outline_size = 3
-text = "x2"
+theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 2
+text = "x0"
+
+[node name="ContadorSalmao" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 34.0
+offset_top = 13.0
+offset_right = 62.0
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="Icone" type="TextureRect" parent="ContadorSalmao"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 9.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("5_lata")
+
+[node name="Quantidade" type="Label" parent="ContadorSalmao"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -3.0
+offset_right = 31.0
+offset_bottom = 13.0
+theme_override_fonts/font = ExtResource("3_rfsxd")
+theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 2
+text = "x0"
+
+[node name="Tecla" type="Label" parent="ContadorSalmao"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 4.0
+offset_right = 11.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_rfsxd")
+theme_override_font_sizes/font_size = 16
+text = "?"
+horizontal_alignment = 1
+
+[node name="ContadorEscudo" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 13.0
+offset_right = 92.0
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="Icone" type="TextureRect" parent="ContadorEscudo"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 9.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("6_escudo")
+
+[node name="Quantidade" type="Label" parent="ContadorEscudo"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -3.0
+offset_right = 31.0
+offset_bottom = 13.0
+theme_override_fonts/font = ExtResource("3_rfsxd")
+theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 2
+text = "x4"
+
+[node name="Tecla" type="Label" parent="ContadorEscudo"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 4.0
+offset_right = 11.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_rfsxd")
+theme_override_font_sizes/font_size = 16
+text = "?"
+horizontal_alignment = 1
 
 [node name="BarraCura" type="ProgressBar" parent="." unique_id=1327387626]
 custom_minimum_size = Vector2(40, 4)
@@ -46,9 +142,11 @@ show_percentage = false
 [node name="BarraVida" type="Control" parent="." unique_id=1985024370]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 24.0
-offset_top = 9.0
-offset_right = 24.0
-offset_bottom = 9.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 6.0
+offset_bottom = 5.0
 mouse_filter = 2
 script = ExtResource("4_b84hp")
+tamanho_segmento = Vector2i(7, 5)
+espaco = 1

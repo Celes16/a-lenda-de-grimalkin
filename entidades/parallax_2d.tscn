@@ -5,6 +5,8 @@
 
 [node name="Parallax2D" type="Parallax2D" unique_id=897196028]
 scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(600, 0)
+repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=270063886]
 z_index = -2

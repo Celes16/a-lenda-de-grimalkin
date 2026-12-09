@@ -68,11 +68,21 @@ const TEMPO_INVULNERAVEL = 0.9
 ## MARCADO: A QUEDA TAMBÉM MOSTRA A TELA DE FIM DE JOGO.
 @export var game_over_na_queda: bool = false
 
+@export_group("Habilidades")
+## BOLHA CRIADA AO APERTAR K. preload PELO MESMO MOTIVO DA TELA DE FIM DE JOGO.
+@export var cena_escudo: PackedScene = preload("res://entidades/escudo.tscn")
+
 signal vida_mudou(atual: int, maximo: int)
 signal morreu
 ## A HUD ESCUTA ISSO PRA DESENHAR A BARRINHA DE CURA. VAI DE 0.0 A 1.0.
 signal progresso_cura(valor: float)
 signal gatinho_curado
+## A HUD ESCUTA ISSO PRA PISCAR O CONTADOR EM VERMELHO QUANDO A TECLA NÃO FAZ
+## NADA: "salmao" (SEM LATA OU VIDA CHEIA) OU "escudo" (SEM CARGA OU JÁ ATIVO).
+## SEM RETORNO NENHUM, O JOGADOR ACHARIA QUE A TECLA ESTÁ QUEBRADA.
+signal acao_negada(qual: String)
+signal comeu_salmao
+signal escudo_ativado
 
 var status: PlayerState
 var jumps_left: int = MAX_JUMPS
@@ -88,6 +98,10 @@ var _reiniciando: bool = false
 
 var _alvo_cura: Node = null
 var _segurando: float = 0.0
+
+# A BOLHA ATIVA, OU null. ELA SE APAGA SOZINHA NO FIM, E is_instance_valid()
+# DIZ SE AINDA EXISTE.
+var _escudo: Node2D = null
 
 
 func _ready() -> void:
@@ -112,6 +126,16 @@ func _physics_process(delta: float) -> void:
 	# PORQUE move_and_slide() DESTE FRAME AINDA NÃO RODOU.
 	if is_on_floor() and velocity.y >= 0:
 		jumps_left = MAX_JUMPS
+
+	# AS DUAS HABILIDADES VALEM EM QUALQUER ESTADO, ATÉ NO AR E LEVANDO DANO:
+	# É JUSTAMENTE NO MEIO DO APERTO QUE O JOGADOR PRECISA DELAS. FICAM AQUI,
+	# E NÃO NO _process, PORQUE A CAIXA DE DIÁLOGO DESLIGA O _physics_process:
+	# ASSIM AS TECLAS NÃO FUNCIONAM NO MEIO DE UMA CONVERSA.
+	if not _morto:
+		if Input.is_action_just_pressed("comer_salmao"):
+			comer_salmao()
+		if Input.is_action_just_pressed("escudo"):
+			ativar_escudo()
 
 	match status:
 		PlayerState.idle:
@@ -395,6 +419,10 @@ func _voltar_ao_normal():
 func receber_dano(dano: int, origem_x: float = global_position.x) -> void:
 	if _morto or _invulneravel > 0.0:
 		return
+	# DENTRO DA BOLHA NADA MACHUCA: ZUMBI, DRONE, LASER E ESPINHO. CAIR NO
+	# ABISMO CONTINUA MATANDO, PORQUE A ZONA DE MORTE CHAMA matar(), NÃO ISTO.
+	if protegido():
+		return
 
 	vida -= dano
 	vida_mudou.emit(maxi(vida, 0), VIDA_MAXIMA)
@@ -465,6 +493,53 @@ func _ao_acertar(alvo: Node) -> void:
 
 
 # ──────────────────────────────────────────────── interface pública
+
+# ──────────────────────────────────────────────── salmão e escudo
+
+## TECLA I. DEVOLVE Estado.CURA_DA_LATA PONTOS DE VIDA.
+## COM A VIDA CHEIA A LATA NÃO É GASTA: NUM JOGO COM SÓ TRÊS LATAS, PERDER
+## UMA POR APERTAR A TECLA SEM QUERER SERIA PUNIÇÃO DEMAIS.
+func comer_salmao() -> void:
+	if vida >= VIDA_MAXIMA or not Estado.usar_lata():
+		acao_negada.emit("salmao")
+		return
+	vida = mini(vida + Estado.CURA_DA_LATA, VIDA_MAXIMA)
+	vida_mudou.emit(vida, VIDA_MAXIMA)
+	comeu_salmao.emit()
+	# CLARÃO VERDE RÁPIDO NO GRIMALKIN. É O AVISO DE QUE A CURA ENTROU,
+	# NO LUGAR ONDE O JOGADOR ESTÁ OLHANDO.
+	var t := create_tween()
+	anim.modulate = Color(0.6, 1.6, 0.8)
+	t.tween_property(anim, "modulate", Color.WHITE, 0.35)
+
+
+## TECLA K. CRIA A BOLHA EM VOLTA DO GRIMALKIN.
+## COM UMA BOLHA JÁ ATIVA A TECLA NÃO FAZ NADA: DUAS BOLHAS JUNTAS GASTARIAM
+## UMA CARGA SEM PROTEGER NADA A MAIS.
+func ativar_escudo() -> void:
+	if protegido() or cena_escudo == null or not Estado.gastar_escudo():
+		acao_negada.emit("escudo")
+		return
+	_escudo = cena_escudo.instantiate()
+	_escudo.alvo = self
+	# FILHA DA CENA E NÃO DO GRIMALKIN: COMO FILHA DELE, A BOLHA VIRARIA JUNTO
+	# COM O flip E HERDARIA O DESLOCAMENTO DE 15 PX DA ORIGEM. ELA MESMA SEGUE
+	# O CENTRO DO CORPO A CADA QUADRO.
+	get_tree().current_scene.add_child(_escudo)
+	escudo_ativado.emit()
+
+
+## true ENQUANTO A BOLHA EXISTE.
+func protegido() -> bool:
+	return _escudo != null and is_instance_valid(_escudo)
+
+
+## CENTRO DO CORPO NO MUNDO (X E Y). A BOLHA E OS ROBÔS USAM ISTO.
+func centro() -> Vector2:
+	if corpo:
+		return corpo.global_position
+	return global_position
+
 
 ## X DO CENTRO DO CORPO NO MUNDO. USE ISTO, E NÃO global_position.x,
 ## SEMPRE QUE PRECISAR SABER DE QUE LADO ALGO ESTÁ EM RELAÇÃO AO GRIMALKIN.

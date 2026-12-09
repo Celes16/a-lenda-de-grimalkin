@@ -9,7 +9,8 @@ extends Area2D
 #   GatinhoFogueira (Area2D)      <- camada 0, máscara 2 (só sente o jogador)
 #   ├── Corpo (AnimatedSprite2D)  <- montado pelo script a partir da folha
 #   ├── CollisionShape2D          <- alcance da conversa
-#   └── Indicador (Label)         <- o "E" em cima da cabeça
+#   └── Indicador (Label)         <- o "E" em cima da cabeça, ou "!" no gato
+#                                    que tem o presente pra entregar
 
 @export var grupo_do_jogador: String = "Player"
 
@@ -17,6 +18,9 @@ extends Area2D
 var personagem: Dictionary = {}
 ## JÁ CONVERSOU UMA VEZ NESTA VISITA AO ACAMPAMENTO.
 var conversou: bool = false
+## true NO GATO QUE AINDA TEM O AMULETO PRA ENTREGAR. ELE MOSTRA UM "!" MESMO
+## COM O GRIMALKIN LONGE: É O QUE DIZ AO JOGADOR COM QUEM ELE PRECISA FALAR.
+var destaque: bool = false
 
 var _jogador_perto: bool = false
 
@@ -69,8 +73,12 @@ func jogador_perto() -> bool:
 	return _jogador_perto
 
 
-func mostrar_indicador(sim: bool) -> void:
-	indicador.visible = sim
+## sim: MOSTRA O "E". pode_destacar: FALSE ENQUANTO HÁ CONVERSA ABERTA, PRA
+## O "!" NÃO FICAR ACESO ATRÁS DA CAIXA DE DIÁLOGO.
+func mostrar_indicador(sim: bool, pode_destacar: bool = true) -> void:
+	# PERTO, O "E" DE SEMPRE (A TECLA DA CONVERSA). LONGE, O "!" DO PRESENTE.
+	indicador.visible = sim or (destaque and pode_destacar)
+	indicador.text = "E" if sim else "!"
 
 
 func _ao_entrar(c: Node) -> void:

@@ -1,0 +1,215 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" uid="uid://cvs6xkq8rl3wo" path="res://sprites/Background_0.png" id="1_dnn6w"]
+[ext_resource type="Texture2D" uid="uid://nchlq83hqkj1" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Background/GrassLand_Cloud_1.png" id="2_kxpt4"]
+[ext_resource type="TileSet" uid="uid://p3fpylybpygg" path="res://entidades/tileset_floresta.tres" id="3_n6i0n"]
+[ext_resource type="PackedScene" path="res://entidades/plataforma_fixa.tscn" id="4_lktwc"]
+[ext_resource type="PackedScene" path="res://entidades/plataforma_mecanica.tscn" id="5_lxp3q"]
+[ext_resource type="PackedScene" path="res://entidades/drone.tscn" id="6_euvkk"]
+[ext_resource type="PackedScene" path="res://entidades/robo.tscn" id="7_50qlq"]
+[ext_resource type="PackedScene" uid="uid://b4o0myg0uink4" path="res://entidades/zona_morte.tscn" id="8_nchlm"]
+[ext_resource type="PackedScene" uid="uid://rhlx3dpwe8tn" path="res://entidades/level_end.tscn" id="9_x0hc4"]
+[ext_resource type="PackedScene" uid="uid://c5a4b6s66xtfv" path="res://entidades/Player.tscn" id="10_fb5lt"]
+[ext_resource type="PackedScene" uid="uid://ds4dibt14u722" path="res://entidades/camera.tscn" id="11_01wi5"]
+[ext_resource type="PackedScene" uid="uid://dmfwhk6aoimu4" path="res://entidades/hud.tscn" id="12_216bt"]
+[ext_resource type="Script" uid="uid://i6qedp3kf3c3" path="res://musica_da_cena.gd" id="13_gwpd5"]
+[ext_resource type="AudioStream" uid="uid://tivx4glcx2ec" path="res://audio/Loops/mp3/12. March of Iron.mp3" id="14_vj423"]
+[ext_resource type="Texture2D" uid="uid://dntpmf1bpn3bs" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Bush.png" id="15_n6i0n"]
+[ext_resource type="Texture2D" uid="uid://d18wkqas1cjmn" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Tree.png" id="16_lktwc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lxp3q"]
+size = Vector2(16, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_euvkk"]
+size = Vector2(16, 600)
+
+[node name="Parkour" type="Node2D" unique_id=1550792559]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=43727064]
+z_index = -4
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(768, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1489948588]
+z_index = -3
+position = Vector2(382, 14)
+texture = ExtResource("1_dnn6w")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Parallax2D" unique_id=2128914354]
+z_index = -3
+position = Vector2(188.00002, -98)
+scale = Vector2(1.3012152, 1)
+
+[node name="Sprite2D3" type="Sprite2D" parent="Parallax2D" unique_id=807307691]
+z_index = -3
+position = Vector2(81, 37.249996)
+scale = Vector2(1.6249998, 2.5937505)
+texture = ExtResource("2_kxpt4")
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=204465897]
+tile_map_data = PackedByteArray("AAAAAAsABAABAAAAAAAAAAwABAABAAEAAAAAAA0ABAABAAEAAAAAAA4ABAABAAEAAAABAAsABAABAAAAAAABAAwABAABAAEAAAABAA0ABAABAAEAAAABAA4ABAABAAEAAAACAAsABAABAAAAAAACAAwABAABAAEAAAACAA0ABAABAAEAAAACAA4ABAABAAEAAAADAAsABAABAAAAAAADAAwABAABAAEAAAADAA0ABAABAAEAAAADAA4ABAABAAEAAAAEAAsABAABAAAAAAAEAAwABAABAAEAAAAEAA0ABAABAAEAAAAEAA4ABAABAAEAAAAFAAsABAABAAAAAAAFAAwABAABAAEAAAAFAA0ABAABAAEAAAAFAA4ABAABAAEAAAAGAAsABAABAAAAAAAGAAwABAABAAEAAAAGAA0ABAABAAEAAAAGAA4ABAABAAEAAAAHAAsABAABAAAAAAAHAAwABAABAAEAAAAHAA0ABAABAAEAAAAHAA4ABAABAAEAAAAIAAsABAABAAAAAAAIAAwABAABAAEAAAAIAA0ABAABAAEAAAAIAA4ABAABAAEAAAAJAAsABAABAAAAAAAJAAwABAABAAEAAAAJAA0ABAABAAEAAAAJAA4ABAABAAEAAAAKAAsABAABAAAAAAAKAAwABAABAAEAAAAKAA0ABAABAAEAAAAKAA4ABAABAAEAAAALAAsABAABAAAAAAALAAwABAABAAEAAAALAA0ABAABAAEAAAALAA4ABAABAAEAAAAMAAsABAABAAAAAAAMAAwABAABAAEAAAAMAA0ABAABAAEAAAAMAA4ABAABAAEAAAANAAsABAABAAAAAAANAAwABAABAAEAAAANAA0ABAABAAEAAAANAA4ABAABAAEAAAAOAAsABAABAAAAAAAOAAwABAABAAEAAAAOAA0ABAABAAEAAAAOAA4ABAABAAEAAAAPAAsABAACAAAAAAAPAAwABAACAAEAAAAPAA0ABAACAAEAAAAPAA4ABAACAAEAAAB2AAsABAAAAAAAAAB2AAwABAAAAAEAAAB2AA0ABAAAAAEAAAB2AA4ABAAAAAEAAAB3AAsABAABAAAAAAB3AAwABAABAAEAAAB3AA0ABAABAAEAAAB3AA4ABAABAAEAAAB4AAsABAABAAAAAAB4AAwABAABAAEAAAB4AA0ABAABAAEAAAB4AA4ABAABAAEAAAB5AAsABAABAAAAAAB5AAwABAABAAEAAAB5AA0ABAABAAEAAAB5AA4ABAABAAEAAAB6AAsABAABAAAAAAB6AAwABAABAAEAAAB6AA0ABAABAAEAAAB6AA4ABAABAAEAAAB7AAsABAABAAAAAAB7AAwABAABAAEAAAB7AA0ABAABAAEAAAB7AA4ABAABAAEAAAB8AAsABAABAAAAAAB8AAwABAABAAEAAAB8AA0ABAABAAEAAAB8AA4ABAABAAEAAAB9AAsABAABAAAAAAB9AAwABAABAAEAAAB9AA0ABAABAAEAAAB9AA4ABAABAAEAAAB+AAsABAABAAAAAAB+AAwABAABAAEAAAB+AA0ABAABAAEAAAB+AA4ABAABAAEAAAB/AAsABAABAAAAAAB/AAwABAABAAEAAAB/AA0ABAABAAEAAAB/AA4ABAABAAEAAACAAAsABAABAAAAAACAAAwABAABAAEAAACAAA0ABAABAAEAAACAAA4ABAABAAEAAACBAAsABAABAAAAAACBAAwABAABAAEAAACBAA0ABAABAAEAAACBAA4ABAABAAEAAACCAAsABAABAAAAAACCAAwABAABAAEAAACCAA0ABAABAAEAAACCAA4ABAABAAEAAACDAAsABAABAAAAAACDAAwABAABAAEAAACDAA0ABAABAAEAAACDAA4ABAABAAEAAACEAAsABAABAAAAAACEAAwABAABAAEAAACEAA0ABAABAAEAAACEAA4ABAABAAEAAACFAAsABAABAAAAAACFAAwABAABAAEAAACFAA0ABAABAAEAAACFAA4ABAABAAEAAACGAAsABAABAAAAAACGAAwABAABAAEAAACGAA0ABAABAAEAAACGAA4ABAABAAEAAADo/wsABAABAAAAAADo/wwABAABAAEAAADo/w0ABAABAAEAAADo/w4ABAABAAEAAADp/wsABAABAAAAAADp/wwABAABAAEAAADp/w0ABAABAAEAAADp/w4ABAABAAEAAADq/wsABAABAAAAAADq/wwABAABAAEAAADq/w0ABAABAAEAAADq/w4ABAABAAEAAADr/wsABAABAAAAAADr/wwABAABAAEAAADr/w0ABAABAAEAAADr/w4ABAABAAEAAADs/wsABAABAAAAAADs/wwABAABAAEAAADs/w0ABAABAAEAAADs/w4ABAABAAEAAADt/wsABAABAAAAAADt/wwABAABAAEAAADt/w0ABAABAAEAAADt/w4ABAABAAEAAADu/wsABAABAAAAAADu/wwABAABAAEAAADu/w0ABAABAAEAAADu/w4ABAABAAEAAADv/wsABAABAAAAAADv/wwABAABAAEAAADv/w0ABAABAAEAAADv/w4ABAABAAEAAADw/wsABAABAAAAAADw/wwABAABAAEAAADw/w0ABAABAAEAAADw/w4ABAABAAEAAADx/wsABAABAAAAAADx/wwABAABAAEAAADx/w0ABAABAAEAAADx/w4ABAABAAEAAADy/wsABAABAAAAAADy/wwABAABAAEAAADy/w0ABAABAAEAAADy/w4ABAABAAEAAADz/wsABAABAAAAAADz/wwABAABAAEAAADz/w0ABAABAAEAAADz/w4ABAABAAEAAAD0/wsABAABAAAAAAD0/wwABAABAAEAAAD0/w0ABAABAAEAAAD0/w4ABAABAAEAAAD1/wsABAABAAAAAAD1/wwABAABAAEAAAD1/w0ABAABAAEAAAD1/w4ABAABAAEAAAD2/wsABAABAAAAAAD2/wwABAABAAEAAAD2/w0ABAABAAEAAAD2/w4ABAABAAEAAAD3/wsABAABAAAAAAD3/wwABAABAAEAAAD3/w0ABAABAAEAAAD3/w4ABAABAAEAAAD4/wsABAABAAAAAAD4/wwABAABAAEAAAD4/w0ABAABAAEAAAD4/w4ABAABAAEAAAD5/wsABAABAAAAAAD5/wwABAABAAEAAAD5/w0ABAABAAEAAAD5/w4ABAABAAEAAAD6/wsABAABAAAAAAD6/wwABAABAAEAAAD6/w0ABAABAAEAAAD6/w4ABAABAAEAAAD7/wsABAABAAAAAAD7/wwABAABAAEAAAD7/w0ABAABAAEAAAD7/w4ABAABAAEAAAD8/wsABAABAAAAAAD8/wwABAABAAEAAAD8/w0ABAABAAEAAAD8/w4ABAABAAEAAAD9/wsABAABAAAAAAD9/wwABAABAAEAAAD9/w0ABAABAAEAAAD9/w4ABAABAAEAAAD+/wsABAABAAAAAAD+/wwABAABAAEAAAD+/w0ABAABAAEAAAD+/w4ABAABAAEAAAD//wsABAABAAAAAAD//wwABAABAAEAAAD//w0ABAABAAEAAAD//w4ABAABAAEAAACHAAsABAABAAAAAACHAAwABAABAAEAAACHAA0ABAABAAEAAACHAA4ABAABAAEAAACIAAsABAABAAAAAACIAAwABAABAAEAAACIAA0ABAABAAEAAACIAA4ABAABAAEAAACJAAsABAABAAAAAACJAAwABAABAAEAAACJAA0ABAABAAEAAACJAA4ABAABAAEAAACKAAsABAABAAAAAACKAAwABAABAAEAAACKAA0ABAABAAEAAACKAA4ABAABAAEAAACLAAsABAABAAAAAACLAAwABAABAAEAAACLAA0ABAABAAEAAACLAA4ABAABAAEAAACMAAsABAABAAAAAACMAAwABAABAAEAAACMAA0ABAABAAEAAACMAA4ABAABAAEAAACNAAsABAABAAAAAACNAAwABAABAAEAAACNAA0ABAABAAEAAACNAA4ABAABAAEAAACOAAsABAABAAAAAACOAAwABAABAAEAAACOAA0ABAABAAEAAACOAA4ABAABAAEAAACPAAsABAABAAAAAACPAAwABAABAAEAAACPAA0ABAABAAEAAACPAA4ABAABAAEAAACQAAsABAABAAAAAACQAAwABAABAAEAAACQAA0ABAABAAEAAACQAA4ABAABAAEAAACRAAsABAABAAAAAACRAAwABAABAAEAAACRAA0ABAABAAEAAACRAA4ABAABAAEAAACSAAsABAABAAAAAACSAAwABAABAAEAAACSAA0ABAABAAEAAACSAA4ABAABAAEAAACTAAsABAABAAAAAACTAAwABAABAAEAAACTAA0ABAABAAEAAACTAA4ABAABAAEAAACUAAsABAABAAAAAACUAAwABAABAAEAAACUAA0ABAABAAEAAACUAA4ABAABAAEAAACVAAsABAABAAAAAACVAAwABAABAAEAAACVAA0ABAABAAEAAACVAA4ABAABAAEAAACWAAsABAABAAAAAACWAAwABAABAAEAAACWAA0ABAABAAEAAACWAA4ABAABAAEAAACXAAsABAABAAAAAACXAAwABAABAAEAAACXAA0ABAABAAEAAACXAA4ABAABAAEAAACYAAsABAABAAAAAACYAAwABAABAAEAAACYAA0ABAABAAEAAACYAA4ABAABAAEAAACZAAsABAABAAAAAACZAAwABAABAAEAAACZAA0ABAABAAEAAACZAA4ABAABAAEAAACaAAsABAABAAAAAACaAAwABAABAAEAAACaAA0ABAABAAEAAACaAA4ABAABAAEAAACbAAsABAABAAAAAACbAAwABAABAAEAAACbAA0ABAABAAEAAACbAA4ABAABAAEAAACcAAsABAABAAAAAACcAAwABAABAAEAAACcAA0ABAABAAEAAACcAA4ABAABAAEAAACdAAsABAABAAAAAACdAAwABAABAAEAAACdAA0ABAABAAEAAACdAA4ABAABAAEAAACeAAsABAABAAAAAACeAAwABAABAAEAAACeAA0ABAABAAEAAACeAA4ABAABAAEAAAA=")
+tile_set = ExtResource("3_n6i0n")
+
+[node name="Percurso" type="Node2D" parent="." unique_id=295708572]
+
+[node name="P01_Fixa" parent="Percurso" unique_id=367657022 instance=ExtResource("4_lktwc")]
+position = Vector2(300, 164)
+
+[node name="P02_Fixa" parent="Percurso" unique_id=1675701436 instance=ExtResource("4_lktwc")]
+position = Vector2(370, 146)
+
+[node name="P03_Horizontal" parent="Percurso" unique_id=117291090 instance=ExtResource("5_lxp3q")]
+position = Vector2(440, 138)
+deslocamento = Vector2(72, 0)
+pausa_nas_pontas = 0.6
+
+[node name="P04_Fixa" parent="Percurso" unique_id=1092103453 instance=ExtResource("4_lktwc")]
+position = Vector2(600, 138)
+
+[node name="P05_Fixa" parent="Percurso" unique_id=1033416815 instance=ExtResource("4_lktwc")]
+position = Vector2(702, 138)
+
+[node name="P06_Vertical" parent="Percurso" unique_id=77484924 instance=ExtResource("5_lxp3q")]
+position = Vector2(782, 150)
+deslocamento = Vector2(0, -64)
+velocidade = 36.0
+pausa_nas_pontas = 0.7
+
+[node name="P07_Fixa" parent="Percurso" unique_id=1983124372 instance=ExtResource("4_lktwc")]
+position = Vector2(862, 84)
+
+[node name="P08_Diagonal" parent="Percurso" unique_id=60616914 instance=ExtResource("5_lxp3q")]
+position = Vector2(940, 100)
+deslocamento = Vector2(80, 40)
+velocidade = 38.0
+pausa_nas_pontas = 0.6
+
+[node name="P09_Fixa" parent="Percurso" unique_id=121600673 instance=ExtResource("4_lktwc")]
+position = Vector2(1100, 140)
+
+[node name="P10_Fixa" parent="Percurso" unique_id=1111310259 instance=ExtResource("4_lktwc")]
+position = Vector2(1224, 140)
+
+[node name="P11_Horizontal" parent="Percurso" unique_id=1050382110 instance=ExtResource("5_lxp3q")]
+position = Vector2(1290, 124)
+deslocamento = Vector2(110, 0)
+velocidade = 46.0
+
+[node name="P12_Fixa" parent="Percurso" unique_id=1516630868 instance=ExtResource("4_lktwc")]
+position = Vector2(1484, 112)
+
+[node name="P13_Vertical" parent="Percurso" unique_id=1805366598 instance=ExtResource("5_lxp3q")]
+position = Vector2(1560, 140)
+deslocamento = Vector2(0, -60)
+velocidade = 34.0
+pausa_nas_pontas = 0.6
+
+[node name="P14_Vertical" parent="Percurso" unique_id=941484781 instance=ExtResource("5_lxp3q")]
+position = Vector2(1630, 80)
+deslocamento = Vector2(0, 60)
+velocidade = 34.0
+pausa_nas_pontas = 0.6
+
+[node name="P15_Fixa" parent="Percurso" unique_id=2033033675 instance=ExtResource("4_lktwc")]
+position = Vector2(1712, 100)
+
+[node name="P16_Diagonal" parent="Percurso" unique_id=1676146075 instance=ExtResource("5_lxp3q")]
+position = Vector2(1790, 110)
+deslocamento = Vector2(70, -50)
+velocidade = 36.0
+pausa_nas_pontas = 0.6
+
+[node name="Apoios" type="Node2D" parent="." unique_id=442190986]
+
+[node name="ApoioRobo1" parent="Apoios" unique_id=876585073 instance=ExtResource("4_lktwc")]
+position = Vector2(1060, 70)
+
+[node name="ApoioRobo2" parent="Apoios" unique_id=833219697 instance=ExtResource("4_lktwc")]
+position = Vector2(1764, 44)
+
+[node name="Inimigos" type="Node2D" parent="." unique_id=1259348683]
+
+[node name="Drone1" parent="Inimigos" unique_id=1387594621 instance=ExtResource("6_euvkk")]
+position = Vector2(650, 112)
+amplitude = 30.0
+
+[node name="Drone2" parent="Inimigos" unique_id=2011910157 instance=ExtResource("6_euvkk")]
+position = Vector2(1162, 112)
+amplitude = 32.0
+periodo = 2.2
+
+[node name="Drone3" parent="Inimigos" unique_id=1614031872 instance=ExtResource("6_euvkk")]
+position = Vector2(1440, 100)
+amplitude = 24.0
+periodo = 2.0
+fase = 0.5
+
+[node name="Robo1" parent="Inimigos" unique_id=1933981235 instance=ExtResource("7_50qlq")]
+position = Vector2(1060, 66)
+
+[node name="Robo2" parent="Inimigos" unique_id=292329901 instance=ExtResource("7_50qlq")]
+position = Vector2(1764, 40)
+
+[node name="ZonaMorte" parent="." unique_id=463142282 instance=ExtResource("8_nchlm")]
+position = Vector2(0, 260)
+
+[node name="ZonaMorte2" parent="." unique_id=1107443892 instance=ExtResource("8_nchlm")]
+position = Vector2(1500, 260)
+
+[node name="Saida" parent="." unique_id=2142423227 instance=ExtResource("9_x0hc4")]
+position = Vector2(2120, 166)
+cena_seguinte = "res://scene/floresta2.tscn"
+
+[node name="Player" parent="." unique_id=135050333 instance=ExtResource("10_fb5lt")]
+position = Vector2(24, 168)
+
+[node name="Camera" parent="." unique_id=1589397678 instance=ExtResource("11_01wi5")]
+position = Vector2(144, 104)
+limit_left = -64
+limit_right = 2224
+limit_bottom = 224
+
+[node name="HUD" parent="." unique_id=493431410 instance=ExtResource("12_216bt")]
+
+[node name="MusicaDaCena" type="Node" parent="." unique_id=132051736]
+script = ExtResource("13_gwpd5")
+faixa = ExtResource("14_vj423")
+
+[node name="BarreiraEsquerda" type="StaticBody2D" parent="." unique_id=1894074436]
+position = Vector2(-8, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreiraEsquerda" unique_id=1439612521]
+shape = SubResource("RectangleShape2D_lxp3q")
+
+[node name="BarreiraDireita" type="StaticBody2D" parent="." unique_id=1453583236]
+position = Vector2(2168, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreiraDireita" unique_id=1985649626]
+shape = SubResource("RectangleShape2D_euvkk")
+
+[node name="AlemDasBordas" type="Node2D" parent="." unique_id=1687464472]
+z_index = -1
+
+[node name="Bush1" type="Sprite2D" parent="AlemDasBordas" unique_id=1034186612]
+position = Vector2(-24, 176)
+texture = ExtResource("15_n6i0n")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Tree2" type="Sprite2D" parent="AlemDasBordas" unique_id=42335730]
+position = Vector2(-70, 176)
+texture = ExtResource("16_lktwc")
+centered = false
+offset = Vector2(-32, -80)
+
+[node name="Bush3" type="Sprite2D" parent="AlemDasBordas" unique_id=1291531170]
+position = Vector2(2172, 176)
+texture = ExtResource("15_n6i0n")
+centered = false
+offset = Vector2(-8, -16)
+
+[node name="Tree4" type="Sprite2D" parent="AlemDasBordas" unique_id=1460913657]
+position = Vector2(2220, 176)
+texture = ExtResource("16_lktwc")
+centered = false
+offset = Vector2(-32, -80)

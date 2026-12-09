@@ -75,6 +75,21 @@ func _atualizar_avanco(delta: float) -> void:
 	# O lerp FAZ A CÂMERA DESLIZAR ATÉ A NOVA POSIÇÃO EM VEZ DE SALTAR
 	# QUANDO O JOGADOR TROCA DE DIREÇÃO.
 	offset.x = lerp(offset.x, alvo_x, delta * suavidade_avanco)
+	_prender_avanco_nos_limites()
+
+
+# NO GODOT 4 O offset DO Camera2D É SOMADO DEPOIS DOS LIMITES: ANDANDO PRA
+# BORDA DA FASE, O AVANÇO DE 24 PX EMPURRAVA A TELA PRA ALÉM DO limit_right E
+# MOSTRAVA O FIM DO CENÁRIO. AQUI O AVANÇO É CORTADO PRA TELA NUNCA PASSAR
+# DOS LIMITES.
+func _prender_avanco_nos_limites() -> void:
+	var meia := get_viewport_rect().size.x * 0.5 / zoom.x
+	# CENTRO DA TELA SEM O AVANÇO (get_screen_center_position JÁ INCLUI O offset).
+	var centro := get_screen_center_position().x - offset.x
+	var minimo := float(limit_left) + meia - centro
+	var maximo := float(limit_right) - meia - centro
+	if minimo <= maximo:
+		offset.x = clampf(offset.x, minimo, maximo)
 
 
 func _ajustar_limites() -> void:

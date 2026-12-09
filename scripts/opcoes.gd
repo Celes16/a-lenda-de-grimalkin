@@ -20,6 +20,8 @@ const ACOES := [
 	["jump", "Pular"],
 	["attack", "Atacar"],
 	["interagir", "Interagir/curar"],
+	["comer_salmao", "Comer salmão"],
+	["escudo", "Escudo"],
 ]
 # A FONTE m5x7 NÃO TEM SETAS (←→), ENTÃO AS TECLAS ESPECIAIS VIRAM PALAVRAS.
 const NOMES_TECLAS := {

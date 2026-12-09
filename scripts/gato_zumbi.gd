@@ -1,39 +1,58 @@
 extends CharacterBody2D
 
 # GATO CONTROLADO PELO SORO DO VERMIS.
-# TRÊS ESTADOS SÓ: walk, hurt, tonto.
+#
+# ESTADOS: walk (ANDA, PATRULHA OU PERSEGUE), hurt (APANHOU), tonto (CAÍDO,
+# ESPERANDO A CURA) E repelido (EMPURRADO PELA BOLHA DO ESCUDO).
 #
 # A MESMA CENA SERVE PROS DOIS COMPORTAMENTOS -- MARQUE "persegue" NO
-# INSPETOR PRA VIRAR INIMIGO DE CHÃO. PERSEGUIR USA A MESMA ANIMAÇÃO DE
-# ANDAR, POR ISSO NÃO PRECISA DE UM ESTADO PRÓPRIO.
+# INSPETOR PRA ELE IR ATRÁS DO GRIMALKIN QUANDO O VÊ.
 #
-# REGRA DE LEVEL DESIGN: NUNCA PONHA UM PERSEGUIDOR EM PLATAFORMA
-# FLUTUANTE. ELE CAI, OU TRAVA NA BEIRADA TREMENDO.
+# NAVEGAÇÃO: ANTES DE CADA PASSO ELE TESTA O CAMINHO À FRENTE (test_move).
+#   - DEGRAU DE ATÉ UM TILE: SOBE PULANDO, COMO O GATINHO CURADO;
+#   - PAREDE MAIS ALTA OU BEIRADA FUNDA: PATRULHANDO, VIRA E PASSA A
+#     PATRULHAR DESTE LADO DO OBSTÁCULO; PERSEGUINDO, PARA E ENCARA O
+#     GRIMALKIN, SEM FICAR EMPURRANDO A PAREDE.
+# A VERSÃO ANTERIOR USAVA is_on_wall(), QUE É O RESULTADO DO QUADRO PASSADO:
+# ELE VIRAVA MAS A VELOCIDADE DAQUELE QUADRO JÁ TINHA SIDO DEFINIDA PRO LADO
+# DA PAREDE, BATIA DE NOVO E VIRAVA DE NOVO -- A TREMIDA NOS CANTOS. E QUANDO
+# SAÍA DO TERRITÓRIO (PERSEGUINDO, OU EMPURRADO) COM UM DEGRAU NO CAMINHO DE
+# VOLTA, A REGRA DO TERRITÓRIO E A DA PAREDE O VIRAVAM UMA CONTRA A OUTRA.
+#
+# APARÊNCIA: A FOLHA DO PERSONAGEM QUE ELE VAI VIRAR AO SER CURADO
+# (FalasFogueira, CAMPO "folha_zumbi"), MONTADA NO _ready. QUADROS DE 20 x 20:
+#   LINHA 0: walk (4)   LINHA 1: hurt (2)   LINHA 2: tonto (4)   LINHA 3: parado (2)
 
 enum ZumbiState {
 	walk,
 	hurt,
-	tonto
+	tonto,
+	repelido,
 }
+
+# NAVEGAÇÃO: O QUE HÁ NO CAMINHO, UM PASSO À FRENTE.
+enum Caminho { livre, degrau, bloqueado }
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 # Area2D QUE CAUSA DANO POR CONTATO. OPCIONAL: SEM ELA O ZUMBI
 # É INOFENSIVO, MAS O RESTO FUNCIONA.
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
+@onready var forma: CollisionShape2D = $CollisionShape2D
 
 @export_group("Identidade")
-## ÚNICO EM TODO O JOGO. É O QUE DECIDE QUAL FALA ELE TEM NA FOGUEIRA.
-## NA FLORESTA: floresta_gato_01 ... floresta_gato_05
-## SE FICAR VAZIO, VIRA "nome_da_cena/NomeDoNó" (EX.: "floresta/GatoZumbi3").
+## ÚNICO EM TODO O JOGO. DECIDE QUAL PERSONAGEM ELE VIRA AO SER CURADO, A
+## APARÊNCIA DELE COMO ZUMBI E A FALA NA FOGUEIRA.
+## FLORESTA 1: floresta_gato_01 ... 05. FLORESTA 2: floresta2_gato_01 ... 04.
+## VAZIO OU DESCONHECIDO: APARÊNCIA GENÉRICA, E O PERSONAGEM É ESCOLHIDO NA HORA
+## DA CURA (O PRIMEIRO AINDA LIVRE).
 @export var id: String = ""
 
 @export_group("Comportamento")
-## DESMARCADO: SÓ PATRULHA, NUNCA SAI DO BLOCO. USE EM PLATAFORMA.
-## MARCADO: PERSEGUE O GRIMALKIN. USE EM TRECHO PLANO, GUARDANDO BAÚ.
+## DESMARCADO: SÓ PATRULHA. MARCADO: PERSEGUE O GRIMALKIN QUANDO O VÊ.
 @export var persegue: bool = false
 @export var velocidade: float = 45.0
-## QUANTOS PIXELS PRA CADA LADO DO PONTO ONDE ELE NASCEU.
-## DEIXE MENOR QUE A PLATAFORMA, SENÃO ELE ANDA ATÉ A BORDA E CAI.
+## QUANTOS PIXELS PRA CADA LADO DO PONTO ONDE ELE NASCEU. PAREDES, BEIRADAS E
+## DEGRAUS ALTOS ENCURTAM ESSE TERRITÓRIO SOZINHOS.
 @export var raio_patrulha: float = 60.0
 @export var alcance_visao: float = 160.0
 
@@ -49,18 +68,44 @@ enum ZumbiState {
 ## CENA gato_salvo.tscn -- ele sai andando em direção ao portal.
 @export var cena_gato_salvo: PackedScene
 
+const QUADRO := 20
+const FOLHA_GENERICA := "res://sprites/zumbis/generico_zumbi.png"
+# NOME, LINHA NA FOLHA, QUADROS, QUADROS POR SEGUNDO, REPETE
+const ANIMACOES := [
+	["walk", 0, 4, 6.0, true],
+	["hurt", 1, 2, 10.0, false],
+	["tonto", 2, 4, 6.0, true],
+	["parado", 3, 2, 3.0, true],
+]
+
 # USADO SÓ SE A ANIMAÇÃO hurt NÃO EXISTIR. SEM O PLANO B O ESTADO TRAVA.
 const HURT_FALLBACK = 0.25
-# DISTÂNCIA, EM PIXELS, QUE ELE RECUA AO LEVAR GOLPE. DÁ PESO AO ATAQUE E
-# AFASTA O ZUMBI DO GRIMALKIN.
+# DISTÂNCIA, EM PIXELS, QUE ELE RECUA AO LEVAR GOLPE.
 const RECUO = 16.0
-# FREIO DO RECUO, EM PIXELS POR SEGUNDO AO QUADRADO. MULTIPLICADO POR delta,
-# O FREIO NÃO DEPENDE DO FPS. A VERSÃO ANTERIOR TIRAVA 90 DE VELOCIDADE POR
-# QUADRO E ZERAVA O RECUO NO PRIMEIRO QUADRO -- ELE ANDAVA MENOS DE 2 PX.
+# FREIO DO RECUO, EM PIXELS POR SEGUNDO AO QUADRADO (MULTIPLICADO POR delta).
 const FREIO_RECUO = 400.0
 # PERSEGUINDO, ABAIXO DESTA DISTÂNCIA HORIZONTAL ELE PARA EM VEZ DE ESCOLHER
-# UM LADO. EVITA A DIREÇÃO VIRAR 0 QUANDO O GRIMALKIN ESTÁ BEM EM CIMA DELE.
-const ZONA_MORTA = 4.0
+# UM LADO. COM O GRIMALKIN BEM EM CIMA DELE, A DIREÇÃO TROCARIA TODO QUADRO.
+const ZONA_MORTA = 6.0
+
+# MAIOR DEGRAU QUE ELE SOBE PULANDO. UM TILE TEM 16 PX.
+const ALTURA_DEGRAU := 18.0
+# IMPULSO DO PULO DO DEGRAU: SOBE ~30 PX COM A GRAVIDADE PADRÃO (980).
+const PULO := -245.0
+const ESPERA_ENTRE_PULOS := 0.4
+# PATRULHANDO, NÃO DESCE MAIS QUE UM DEGRAU: NUNCA CAI DE PLATAFORMA.
+const QUEDA_PATRULHA := 18.0
+# PERSEGUINDO, DESCE ATÉ TRÊS TILES ATRÁS DO GRIMALKIN. MAIS FUNDO QUE ISSO
+# (UM ABISMO), PARA NA BEIRADA.
+const QUEDA_PERSEGUICAO := 50.0
+# FOLGA ALÉM DA BORDA DO CORPO NO TESTE DO CAMINHO. MAIOR QUE A MARGEM DE
+# SEGURANÇA DA FÍSICA (0,08 PX), MENOR QUE UM PASSO VISÍVEL.
+const PASSO_TESTE := 2.0
+
+# EMPURRADO PELA BOLHA: VELOCIDADE PRA FORA E QUANTO TEMPO SEM SER EMPURRADO
+# ATÉ ELE VOLTAR A ANDAR.
+const VELOCIDADE_REPELIDO := 110.0
+const FIM_REPELIDO := 0.2
 
 signal ficou_tonto
 signal acordou
@@ -74,6 +119,8 @@ var _origem_x: float
 var _tempo_estado: float = 0.0
 var _duracao_estado: float = 0.0
 var _jogador: Node2D = null
+var _desde_pulo: float = 1.0
+var _meia_largura: float = 6.0
 
 
 func _enter_tree() -> void:
@@ -87,6 +134,9 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if id == "":
 		id = _id_automatico()
+	_montar_aparencia()
+	if forma and forma.shape is CapsuleShape2D:
+		_meia_largura = (forma.shape as CapsuleShape2D).radius
 	_origem_x = global_position.x
 	vida = vida_maxima
 	go_to_walk_state()
@@ -95,6 +145,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	_desde_pulo += delta
 
 	match status:
 		ZumbiState.walk:
@@ -103,6 +154,8 @@ func _physics_process(delta: float) -> void:
 			hurt_state(delta)
 		ZumbiState.tonto:
 			tonto_state(delta)
+		ZumbiState.repelido:
+			repelido_state(delta)
 
 	move_and_slide()
 	_dano_por_contato()
@@ -120,8 +173,7 @@ func go_to_hurt_state(origem_x: float):
 	play("hurt")
 	_tempo_estado = 0.0
 	_duracao_estado = _duracao_da_anim("hurt", HURT_FALLBACK)
-	# RECUA PRA LONGE DE QUEM BATEU, NÃO PRA TRÁS DE ONDE ELE OLHA. GOLPE
-	# PELAS COSTAS EMPURRAVA O ZUMBI NA DIREÇÃO DO GRIMALKIN.
+	# RECUA PRA LONGE DE QUEM BATEU, NÃO PRA TRÁS DE ONDE ELE OLHA.
 	var dir := -float(direcao)
 	if not is_inf(origem_x):
 		dir = 1.0 if global_position.x >= origem_x else -1.0
@@ -141,32 +193,68 @@ func go_to_tonto_state():
 # ──────────────────────────────────────────────── estados
 
 func walk_state():
-	# PERSEGUIR E PATRULHAR COMPARTILHAM O ESTADO PORQUE USAM A MESMA
-	# ANIMAÇÃO. SÓ MUDA QUEM DECIDE A DIREÇÃO E A VELOCIDADE.
 	if persegue and _ve_jogador():
-		var dx := _x_do_jogador() - global_position.x
-		# signi(int(dx)) DAVA 0 COM O JOGADOR A MENOS DE 1 PX NA HORIZONTAL.
-		# COM direcao = 0, virar() FAZ 0 * -1 = 0 E O ZUMBI CONGELAVA PRA
-		# SEMPRE, MESMO DEPOIS DE PERDER O JOGADOR DE VISTA.
-		if absf(dx) <= ZONA_MORTA:
-			velocity.x = 0.0
+		_perseguir()
+	else:
+		_patrulhar()
+
+
+func _patrulhar() -> void:
+	# 1) FORA DO TERRITÓRIO E INDO PRA MAIS LONGE: VOLTA.
+	var desloc := global_position.x - _origem_x
+	if absf(desloc) > raio_patrulha and signf(desloc) == float(direcao):
+		virar()
+
+	# 2) OBSTÁCULO À FRENTE: VIRA, E O TERRITÓRIO PASSA A TERMINAR AQUI.
+	var c := _caminho(direcao, QUEDA_PATRULHA)
+	if c == Caminho.bloqueado:
+		var outro := _caminho(-direcao, QUEDA_PATRULHA)
+		if outro == Caminho.bloqueado:
+			# PRESO DOS DOIS LADOS: FICA PARADO SEM VIRAR. VIRAR A CADA QUADRO
+			# FARIA O DESENHO PISCAR DE UM LADO PRO OUTRO.
+			_parar()
 			return
-		direcao = 1 if dx > 0.0 else -1
-		_atualizar_flip()
-		velocity.x = direcao * velocidade * 1.4   # CORRE MAIS QUE PATRULHA
+		# O CENTRO DO TERRITÓRIO VAI PRA LONGE DO OBSTÁCULO, COM ELE NA BEIRA:
+		# SEM ISSO, FORA DO TERRITÓRIO, A REGRA 1 O VIRARIA DE VOLTA PRO
+		# OBSTÁCULO NO QUADRO SEGUINTE.
+		_origem_x = global_position.x - direcao * raio_patrulha
+		virar()
+		c = outro
+
+	_andar(c, velocidade)
+
+
+func _perseguir() -> void:
+	var dx := _x_do_jogador() - global_position.x
+	if absf(dx) <= ZONA_MORTA:
+		_parar()
 		return
+	var dir := 1 if dx > 0.0 else -1
+	if dir != direcao:
+		direcao = dir
+		_atualizar_flip()
 
-	velocity.x = direcao * velocidade
+	var c := _caminho(direcao, QUEDA_PERSEGUICAO)
+	if c == Caminho.bloqueado:
+		# O GRIMALKIN ESTÁ ATRÁS DE UMA PAREDE ALTA OU DO OUTRO LADO DE UM
+		# ABISMO: PARA E ENCARA. EMPURRAR A PAREDE COM A ANIMAÇÃO DE ANDAR
+		# PARECIA DEFEITO.
+		_parar()
+		return
+	_andar(c, velocidade * 1.4)   # CORRE MAIS QUE PATRULHA
 
-	# SÓ VIRA SE ESTIVER INDO PRA FORA DO TERRITÓRIO. SEM A CHECAGEM DE
-	# DIREÇÃO, ELE VIRA TODO FRAME ENQUANTO ESTIVER ALÉM DO RAIO --
-	# UM PASSO NÃO BASTA PRA VOLTAR PRA DENTRO, E ELE TREME NO LUGAR.
-	var deslocamento := global_position.x - _origem_x
-	var lado := 1 if deslocamento > 0.0 else -1
-	if absf(deslocamento) > raio_patrulha and lado == direcao:
-		virar()
-	elif is_on_wall():
-		virar()
+
+func _andar(c: Caminho, vel: float) -> void:
+	if c == Caminho.degrau and is_on_floor() and _desde_pulo >= ESPERA_ENTRE_PULOS:
+		velocity.y = PULO
+		_desde_pulo = 0.0
+	velocity.x = direcao * vel
+	play("walk")
+
+
+func _parar() -> void:
+	velocity.x = 0.0
+	play("parado")
 
 
 func hurt_state(delta: float):
@@ -186,6 +274,16 @@ func tonto_state(delta: float):
 		vida = 1
 		acordou.emit()
 		go_to_walk_state()
+
+
+func repelido_state(delta: float):
+	# A BOLHA CHAMA repelir() TODO QUADRO EM QUE ELE ESTÁ DENTRO DELA. QUANDO
+	# ELA PARA DE CHAMAR (ELE SAIU, OU ELA ACABOU), ELE FREIA E VOLTA A ANDAR.
+	_tempo_estado += delta
+	if _tempo_estado >= FIM_REPELIDO:
+		velocity.x = move_toward(velocity.x, 0.0, FREIO_RECUO * delta)
+		if is_zero_approx(velocity.x):
+			go_to_walk_state()
 
 
 # ──────────────────────────────────────────────── interface pública
@@ -213,6 +311,26 @@ func receber_dano(qtd: int, origem_x: float = INF) -> void:
 		go_to_hurt_state(origem_x)
 
 
+## CHAMADO PELA BOLHA DO ESCUDO A CADA QUADRO EM QUE ESTE ZUMBI ESTÁ DENTRO
+## DELA. SÓ AFASTA: NÃO TIRA VIDA, NÃO TOCA A ANIMAÇÃO DE DANO E, ENQUANTO ESTÁ
+## SENDO EMPURRADO, NÃO MACHUCA NEM ASSUSTA NINGUÉM. ELE RECUA DE FRENTE PRA
+## BOLHA, COM A POSE PARADA, COMO QUEM É EMPURRADO SEM CONSEGUIR AVANÇAR.
+## A VERSÃO ANTERIOR USAVA O ESTADO hurt, E A ANIMAÇÃO DE DANO FAZIA PARECER
+## QUE A BOLHA ESTAVA BATENDO NOS GATOS.
+func repelir(centro_x: float) -> void:
+	if status == ZumbiState.tonto:
+		return
+	var dir := 1 if global_position.x >= centro_x else -1
+	status = ZumbiState.repelido
+	_tempo_estado = 0.0
+	velocity.x = dir * VELOCIDADE_REPELIDO
+	# OLHA PRA BOLHA (O LADO OPOSTO AO QUE ESTÁ INDO).
+	if direcao != -dir:
+		direcao = -dir
+		_atualizar_flip()
+	play("parado")
+
+
 ## CHAMADO PELO GRIMALKIN DEPOIS DE SEGURAR E POR 3 SEGUNDOS.
 func curar() -> void:
 	if status != ZumbiState.tonto:
@@ -228,8 +346,7 @@ func curar() -> void:
 		var personagem := FalasFogueira.para_zumbi(id, get_tree())
 		if "id" in g:
 			# O ID QUE VIAJA ATÉ A FOGUEIRA É O DO PERSONAGEM. ASSIM O GATO QUE
-			# APARECE LÁ É O MESMO QUE O JOGADOR VIU SER CURADO, MESMO COM O
-			# ID AUTOMÁTICO DO ZUMBI ("floresta/GatoZumbi3").
+			# APARECE LÁ É O MESMO QUE O JOGADOR VIU SER CURADO.
 			g.id = personagem.get("id", id)
 		if "personagem" in g:
 			g.personagem = personagem
@@ -240,16 +357,46 @@ func curar() -> void:
 	queue_free()
 
 
+# ──────────────────────────────────────────────── navegação
+
+# O QUE HÁ UM PASSO À FRENTE, NA DIREÇÃO dir. queda_max: A MAIOR DESCIDA
+# ACEITA ANTES DE CONSIDERAR A BEIRADA UM OBSTÁCULO.
+# test_move() SIMULA O MOVIMENTO SEM MEXER NO CORPO: A RESPOSTA É SOBRE ESTE
+# QUADRO, NÃO SOBRE O ANTERIOR, COMO A DE is_on_wall().
+func _caminho(dir: int, queda_max: float) -> Caminho:
+	# NO AR NÃO HÁ O QUE DECIDIR: ELE TERMINA O PULO OU A QUEDA.
+	if not is_on_floor():
+		return Caminho.livre
+	# O TESTE ALCANÇA MEIO CORPO À FRENTE. COM UM ALCANCE DE SÓ 2 PX, UMA PAREDE
+	# A 3 PX PASSAVA DESPERCEBIDA, O TESTE DE BEIRADA LOGO ABAIXO COMEÇAVA DE
+	# DENTRO DELA E RESPONDIA "TEM CHÃO" -- NUM BURACO ESTREITO ELE ANDAVA E
+	# VIRAVA SEM PARAR.
+	var passo := Vector2(dir * (_meia_largura + PASSO_TESTE), 0.0)
+
+	if test_move(global_transform, passo):
+		# PAREDE. SE HÁ ESPAÇO ACIMA E O CAMINHO ESTÁ LIVRE UM DEGRAU MAIS ALTO,
+		# É UM DEGRAU: SOBE PULANDO.
+		var subir := Vector2(0.0, -ALTURA_DEGRAU)
+		if not test_move(global_transform, subir) \
+				and not test_move(global_transform.translated(subir), passo):
+			return Caminho.degrau
+		return Caminho.bloqueado
+
+	# BEIRADA: TESTA A DESCIDA A PARTIR DO PONTO ONDE A FRENTE DO CORPO VAI
+	# ESTAR. SEM CHÃO ATÉ queda_max, É BEIRADA FUNDA DEMAIS.
+	if not test_move(global_transform.translated(passo), Vector2(0.0, queda_max)):
+		return Caminho.bloqueado
+	return Caminho.livre
+
+
 # ──────────────────────────────────────────────── auxiliares
 
 # DANO CHECADO TODO PASSO DE FÍSICA, COMO NOS ESPINHOS, EM VEZ DE body_entered.
 # O SINAL SÓ DISPARA NA ENTRADA: QUEM CONTINUASSE ENCOSTADO DEPOIS DA
-# INVULNERABILIDADE NÃO LEVAVA DANO NENHUM. A INVULNERABILIDADE DE 0,9 s DO
-# GRIMALKIN É O QUE IMPEDE ISSO DE TIRAR VIDA TODO QUADRO.
-# TAMBÉM NÃO HÁ MAIS monitoring LIGANDO E DESLIGANDO: O ESTADO tonto JÁ
-# BASTA PRA NÃO MACHUCAR QUEM VEM CURAR.
+# INVULNERABILIDADE NÃO LEVAVA DANO NENHUM. TONTO OU EMPURRADO PELA BOLHA,
+# ELE NÃO MACHUCA.
 func _dano_por_contato() -> void:
-	if hitbox == null or status == ZumbiState.tonto:
+	if hitbox == null or status == ZumbiState.tonto or status == ZumbiState.repelido:
 		return
 	for c in hitbox.get_overlapping_bodies():
 		if c.is_in_group(grupo_do_jogador) and c.has_method("receber_dano"):
@@ -282,10 +429,39 @@ func virar() -> void:
 
 
 func _atualizar_flip() -> void:
+	# O DESENHO OLHA PRA DIREITA.
 	anim.flip_h = direcao < 0
 	# A ÁREA DE DANO ACOMPANHA O LADO PRA ONDE ELE OLHA.
 	if hitbox:
 		hitbox.position.x = absf(hitbox.position.x) * direcao
+
+
+# A FOLHA DO PERSONAGEM DESTE ID, OU A GENÉRICA. SEM FOLHA NENHUMA (ARQUIVO
+# APAGADO), FICAM AS ANIMAÇÕES QUE ESTIVEREM NA CENA.
+func _montar_aparencia() -> void:
+	var p := FalasFogueira.personagem_por_id(id)
+	var caminho: String = p.get("folha_zumbi", FOLHA_GENERICA)
+	if not ResourceLoader.exists(caminho):
+		return
+	anim.sprite_frames = montar_quadros(load(caminho))
+
+
+## MONTA AS QUATRO ANIMAÇÕES A PARTIR DE UMA FOLHA. static PRA PODER SER USADA
+## FORA DAQUI (A PRÉVIA NA CENA gato_zumbi.tscn FOI MONTADA COM ELA).
+static func montar_quadros(folha: Texture2D) -> SpriteFrames:
+	var quadros := SpriteFrames.new()
+	quadros.remove_animation(&"default")
+	for a in ANIMACOES:
+		var nome: StringName = a[0]
+		quadros.add_animation(nome)
+		quadros.set_animation_speed(nome, a[3])
+		quadros.set_animation_loop(nome, a[4])
+		for i in a[2]:
+			var t := AtlasTexture.new()
+			t.atlas = folha
+			t.region = Rect2(i * QUADRO, a[1] * QUADRO, QUADRO, QUADRO)
+			quadros.add_frame(nome, t)
+	return quadros
 
 
 # NOME DA CENA + NOME DO NÓ. O GODOT NÃO DEIXA DOIS IRMÃOS COM O MESMO NOME,
@@ -298,8 +474,6 @@ func _id_automatico() -> String:
 
 
 # LÊ A DURAÇÃO REAL DA ANIMAÇÃO EM VEZ DE CHUTAR UM NÚMERO.
-# SE VOCÊ TROCAR O FPS OU A QUANTIDADE DE QUADROS NO EDITOR,
-# O ESTADO SE AJUSTA SOZINHO.
 func _duracao_da_anim(nome: String, plano_b: float) -> float:
 	if anim.sprite_frames == null or not anim.sprite_frames.has_animation(nome):
 		return plano_b

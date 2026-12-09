@@ -6,8 +6,9 @@ extends CharacterBody2D
 # SCRIPT MONTA AS ANIMAÇÕES DAQUELE PERSONAGEM: O GATO QUE ANDA ATÉ O PORTAL
 # É O MESMO QUE APARECE SENTADO NA FOGUEIRA.
 #
-# O DESAFIO É ESCOLTAR: ZUMBI PERTO FAZ O GATINHO SE ENCOLHER E RECUAR,
-# PERDENDO CAMINHO ANDADO. ELE NUNCA SE PERDE -- A POÇÃO JÁ FOI GASTA,
+# O DESAFIO É ESCOLTAR: ZUMBI PERTO OU LASER DE ROBÔ FAZ O GATINHO SE
+# ENCOLHER E RECUAR, PERDENDO CAMINHO ANDADO. DENTRO DA BOLHA DO ESCUDO
+# (TECLA K) ELE NÃO SE ASSUSTA COM NADA. ELE NUNCA SE PERDE -- A POÇÃO JÁ FOI GASTA,
 # ENTÃO O CUSTO É TEMPO E PROGRESSO, NÃO PREJUÍZO IRRECUPERÁVEL.
 #
 # CENA:
@@ -68,6 +69,10 @@ var personagem: Dictionary = {}
 ## QUANTOS PIXELS O GATINHO RECUA AO SE ASSUSTAR. É O QUE DÁ PESO À
 ## ESCOLTA: DEIXAR UM ZUMBI CHEGAR PERTO CUSTA CAMINHO ANDADO.
 @export var recuo: float = 90.0
+## RECUO QUANDO UM LASER ACERTA. MENOR QUE O DO ZUMBI: O ROBÔ ATIRA DE NOVO A
+## CADA DOIS SEGUNDOS, E COM 90 PX POR TIRO O GATO VOLTARIA MAIS DO QUE ANDA,
+## MESMO COM O GRIMALKIN AO LADO DELE.
+@export var recuo_laser: float = 40.0
 ## SE ELE NÃO CHEGAR EM TANTOS SEGUNDOS, CONTA COMO SALVO E SOME.
 ## É A REDE CONTRA BLOCO MAL POSICIONADO -- O RELÓGIO PAUSA ENQUANTO
 ## ELE ESTÁ ASSUSTADO, SENÃO ELA ANULARIA O DESAFIO DA ESCOLTA.
@@ -182,7 +187,7 @@ func _surgindo(delta: float) -> void:
 func _andando() -> void:
 	var zumbi := _zumbi_por_perto()
 	if zumbi != null:
-		_assustar(zumbi)
+		_assustar(zumbi.global_position.x, recuo)
 		return
 
 	if _destino == null or not is_instance_valid(_destino):
@@ -224,7 +229,24 @@ func _assustado(delta: float) -> void:
 		fase = Fase.andando
 
 
-func _assustar(zumbi: Node2D) -> void:
+## CHAMADO PELO laser.gd QUANDO O TIRO ACERTA ESTE GATINHO.
+func atingido_por_laser(origem_x: float) -> void:
+	if fase == Fase.chegou:
+		return
+	# UM SEGUNDO LASER COM ELE JÁ ENCOLHIDO REINICIA O SUSTO E O EMPURRA DE NOVO.
+	if fase == Fase.assustado:
+		fase = Fase.andando
+	# O TIRO SEMPRE EMPURRA PRA TRÁS, PRA LONGE DO PORTAL. EMPURRAR PRA LONGE DO
+	# PONTO DE IMPACTO DAVA UM LADO QUASE ALEATÓRIO (O LASER ACERTA PRATICAMENTE
+	# EM CIMA DO GATO), E METADE DOS TIROS JOGAVA O GATO PRA FRENTE: NO TESTE,
+	# QUATRO ACERTOS ATRASARAM A TRAVESSIA EM MENOS DE DOIS SEGUNDOS.
+	if _destino != null and is_instance_valid(_destino):
+		origem_x = global_position.x + signf(_destino.global_position.x - global_position.x)
+	_assustar(origem_x, recuo_laser)
+
+
+# origem_x: DE ONDE VEIO O SUSTO. distancia: QUANTOS PIXELS ELE RECUA.
+func _assustar(origem_x: float, distancia: float) -> void:
 	if pode_ser_perdido:
 		se_perdeu.emit(id)
 		queue_free()
@@ -236,12 +258,12 @@ func _assustar(zumbi: Node2D) -> void:
 	fase = Fase.assustado
 	_tempo = 0.0
 
-	# EMPURRA PRA LONGE DO ZUMBI. ISSO FAZ O GATINHO PERDER CAMINHO
-	# ANDADO -- É O CUSTO DE DEIXAR UM ZUMBI CHEGAR PERTO DELE.
+	# EMPURRA PRA LONGE DO ZUMBI OU DO LASER. ISSO FAZ O GATINHO PERDER
+	# CAMINHO ANDADO -- É O CUSTO DE DEIXAR O PERIGO CHEGAR PERTO DELE.
 	# A VELOCIDADE INICIAL SAI DA DISTÂNCIA: COM O FREIO CONSTANTE, ELE
-	# PERCORRE EXATAMENTE recuo PIXELS ATÉ PARAR (v² = 2·a·d).
-	var dir := 1.0 if global_position.x > zumbi.global_position.x else -1.0
-	velocity.x = dir * sqrt(2.0 * FREIO_RECUO * recuo)
+	# PERCORRE EXATAMENTE distancia PIXELS ATÉ PARAR (v² = 2·a·d).
+	var dir := 1.0 if global_position.x > origem_x else -1.0
+	velocity.x = dir * sqrt(2.0 * FREIO_RECUO * distancia)
 	velocity.y = -80.0
 	anim.flip_h = dir < 0
 
@@ -262,6 +284,11 @@ func _chegar() -> void:
 # DEVOLVE O ZUMBI EM PÉ MAIS PRÓXIMO DENTRO DE raio_susto, OU null.
 # USA O GRUPO "zumbi", QUE O PRÓPRIO gato_zumbi.gd PREENCHE.
 func _zumbi_por_perto() -> Node2D:
+	# DENTRO DA BOLHA NENHUM ZUMBI ASSUSTA. A BOLHA EMPURRA OS ZUMBIS ATÉ A
+	# BORDA DELA, E UM GATO PERTO DA BORDA FICARIA A MENOS DE raio_susto DE UM
+	# ZUMBI QUE ESTÁ DO LADO DE FORA.
+	if Escudo.protege(get_tree(), global_position):
+		return null
 	var mais_perto: Node2D = null
 	var menor := raio_susto
 	for z in get_tree().get_nodes_in_group("zumbi"):

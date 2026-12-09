@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lata_salmao.gd" id="1_lata"]
+[ext_resource type="Texture2D" path="res://sprites/itens/lata_salmao.png" id="2_tex"]
+[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="3_fonte"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lata"]
+size = Vector2(14, 14)
+
+[node name="LataSalmao" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_lata")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_lata")
+
+[node name="Aviso" type="Label" parent="."]
+visible = false
+offset_left = -20.0
+offset_top = -22.0
+offset_right = 20.0
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(1, 0.45, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_fonte")
+theme_override_font_sizes/font_size = 16
+text = "cheio"
+horizontal_alignment = 1

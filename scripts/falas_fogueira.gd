@@ -7,7 +7,10 @@ extends RefCounted
 #   nome    -> O QUE APARECE NA CAIXA DE DIÁLOGO
 #   sprite  -> FOLHA COM DOIS QUADROS DE 16 PX: OLHOS ABERTOS E PISCANDO
 #   folha_curado -> AS ANIMAÇÕES DELE NA FLORESTA, DEPOIS DA CURA (gato_salvo.gd)
+#   folha_zumbi  -> AS ANIMAÇÕES DELE ANTES DA CURA, COMO ZUMBI (gato_zumbi.gd)
 #   falas   -> A PRIMEIRA CONVERSA
+#   falas_reencontro -> A PRIMEIRA CONVERSA NO SEGUNDO ACAMPAMENTO (SÓ QUEM JÁ
+#                       ESTEVE NO PRIMEIRO; SEM ELA, VALE "falas")
 #   repetir -> O QUE ELE DIZ QUANDO O JOGADOR VOLTA A FALAR COM ELE
 #
 # CADA LINHA PODE TER CONDIÇÕES. LINHA SEM CONDIÇÃO APARECE SEMPRE.
@@ -30,6 +33,7 @@ const PERSONAGENS: Array = [
 		"nome": "Tomil",
 		"sprite": "res://sprites/acampamento/gatos/tomil.png",
 		"folha_curado": "res://sprites/acampamento/gatos/tomil_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/tomil_zumbi.png",
 		"falas": [
 			{"quem": "narracao", "texto": "Tomil cheira a própria pata, depois cheira de novo."},
 			{"texto": "Esse gosto na boca é de erva-prata. Eu plantava isso."},
@@ -43,6 +47,12 @@ const PERSONAGENS: Array = [
 			{"se_faltam": "nenhum", "texto": "Contei quem está em volta do fogo. Ninguém da floresta ficou para trás."},
 			{"texto": "Se encontrar mais baús dos alquimistas, abra todos. Cada frasco é um de nós."},
 		],
+		"falas_reencontro": [
+			{"quem": "narracao", "texto": "Tomil plantou erva-prata num caixote, perto do fogo."},
+			{"texto": "Voltei a plantar. Pouca coisa, mas já dá cheiro."},
+			{"se_presente": "floresta2_gato_04", "texto": "A Salva trouxe peixe. Fazia tempo que eu não comia nada que não viesse de lata."},
+			{"texto": "Cada um que você traz conta um pedaço do que o rato fez. Juntando tudo, já dá para entender o plano dele."},
+		],
 		"repetir": [
 			{"texto": "Ainda sinto o gosto da erva. Acho que é bom sinal."},
 		],
@@ -52,6 +62,7 @@ const PERSONAGENS: Array = [
 		"nome": "Pêssego",
 		"sprite": "res://sprites/acampamento/gatos/pessego.png",
 		"folha_curado": "res://sprites/acampamento/gatos/pessego_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/pessego_zumbi.png",
 		"falas": [
 			{"se_presente": "floresta_gato_03", "quem": "narracao", "texto": "Pêssego não tira os olhos do irmão, do outro lado do fogo."},
 			{"se_presente": "floresta_gato_03", "texto": "O Cinza está aqui. Eu vi ele antes de ver você."},
@@ -64,6 +75,11 @@ const PERSONAGENS: Array = [
 			{"texto": "Levamos os pães até o portão. Os guardas deram uma caneca para cada um, de agradecimento."},
 			{"texto": "Foi a última coisa que eu lembro direito."},
 		],
+		"falas_reencontro": [
+			{"se_presente": "floresta_gato_03", "texto": "O Cinza e eu fizemos pão na pedra da fogueira. Ficou torto, mas é pão."},
+			{"se_ausente": "floresta_gato_03", "texto": "O Cinza ainda não apareceu. Mas cada gato novo que chega me dá mais esperança."},
+			{"texto": "Guardei um pedaço para você. Coma antes de subir."},
+		],
 		"repetir": [
 			{"se_presente": "floresta_gato_03", "texto": "Amanhã a gente faz pão de novo. Nem que seja na pedra da fogueira."},
 			{"se_ausente": "floresta_gato_03", "texto": "Se encontrar o Cinza, diga que eu estou esperando."},
@@ -74,6 +90,7 @@ const PERSONAGENS: Array = [
 		"nome": "Cinza",
 		"sprite": "res://sprites/acampamento/gatos/cinza.png",
 		"folha_curado": "res://sprites/acampamento/gatos/cinza_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/cinza_zumbi.png",
 		"falas": [
 			{"se_presente": "floresta_gato_02", "quem": "narracao", "texto": "Cinza aponta para o irmão com o queixo."},
 			{"se_presente": "floresta_gato_02", "texto": "O Pêssego fala por nós dois. Mas tem uma coisa que só eu vi."},
@@ -87,6 +104,11 @@ const PERSONAGENS: Array = [
 			{"texto": "No dia seguinte ninguém da corte brigava. Também não falavam. Ficavam de pé, olhando para o portão."},
 			{"texto": "Uma semana depois, o mesmo caldeirão desceu para a vila."},
 		],
+		"falas_reencontro": [
+			{"se_presente": "floresta_gato_02", "texto": "Meu irmão não parou de falar desde que você foi embora. Agora fala de você."},
+			{"se_ausente": "floresta_gato_02", "texto": "Fiquei acordado esperando. O Pêssego ainda não veio."},
+			{"texto": "Os guardas da corte foram os primeiros a beber. Se ainda estiverem no portão, vão estar no seu caminho."},
+		],
 		"repetir": [
 			{"se_presente": "floresta_gato_02", "texto": "Fique perto do fogo. A noite na floresta é longa."},
 			{"se_ausente": "floresta_gato_02", "texto": "Se encontrar meu irmão, traga ele. Eu espero acordado."},
@@ -97,6 +119,7 @@ const PERSONAGENS: Array = [
 		"nome": "Bardo",
 		"sprite": "res://sprites/acampamento/gatos/bardo.png",
 		"folha_curado": "res://sprites/acampamento/gatos/bardo_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/bardo_zumbi.png",
 		"falas": [
 			{"quem": "narracao", "texto": "Bardo segura um alaúde sem cordas."},
 			{"texto": "Eu tocava nas festas do castelo. As últimas não eram festas. Eram brigas com música no fundo."},
@@ -110,6 +133,11 @@ const PERSONAGENS: Array = [
 			{"se_faltam": "um", "texto": "Quando o último chegar, eu toco de novo."},
 			{"se_faltam": "nenhum", "texto": "Hoje eu tocaria, se tivesse cordas. Estão todos aqui."},
 		],
+		"falas_reencontro": [
+			{"quem": "narracao", "texto": "O alaúde do Bardo tem duas cordas agora."},
+			{"se_presente": "floresta2_gato_01", "texto": "A Malva me deu o fio. Disse que foi o último que não virou máquina."},
+			{"texto": "Duas cordas não fazem uma música inteira. Mas fazem um começo."},
+		],
 		"repetir": [
 			{"texto": "Se achar cordas pelo caminho, eu aceito."},
 		],
@@ -119,6 +147,7 @@ const PERSONAGENS: Array = [
 		"nome": "Junco",
 		"sprite": "res://sprites/acampamento/gatos/junco.png",
 		"folha_curado": "res://sprites/acampamento/gatos/junco_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/junco_zumbi.png",
 		"falas": [
 			{"texto": "Eu cuidava do poço da praça. Tirava a água, trocava a corda, contava os baldes."},
 			{"texto": "Depois que a corte ficou quieta, carroças do castelo começaram a trazer barris para o poço."},
@@ -129,11 +158,211 @@ const PERSONAGENS: Array = [
 			{"texto": "Quem ainda não tinha bebido era atacado por quem já tinha. Em poucos dias não sobrou ninguém para atacar."},
 			{"texto": "Quando chegar ao castelo, procure os barris. Se o rato ainda faz o Sossego, ainda manda descer."},
 		],
+		"falas_reencontro": [
+			{"texto": "Contei os barris que subiram a serra. Eram mais do que a vila inteira bebeu."},
+			{"quem": "grimalkin", "texto": "Então ele está fazendo mais."},
+			{"texto": "Ou guardando. De um jeito ou de outro, os barris estão no castelo."},
+		],
 		"repetir": [
 			{"texto": "Não beba a água da floresta. Não sei até onde ela chegou."},
 		],
 	},
+	# ── FLORESTA 2 (DEPOIS DO PARKOUR). AINDA NÃO APARECEM EM NENHUMA FOGUEIRA:
+	# O ACAMPAMENTO QUE EXISTE HOJE VEM ANTES DESTA FLORESTA. AS FALAS JÁ FICAM
+	# PRONTAS PRA PRÓXIMA PARADA DE DESCANSO.
+	{
+		"id": "floresta2_gato_01",
+		"nome": "Malva",
+		"sprite": "res://sprites/acampamento/gatos/malva.png",
+		"folha_curado": "res://sprites/acampamento/gatos/malva_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/malva_zumbi.png",
+		"falas": [
+			{"quem": "narracao", "texto": "Malva puxa um fio solto da própria manga e enrola no dedo."},
+			{"texto": "Eu tecia as lonas das carroças da vila. As que levaram os barris para o poço."},
+			{"texto": "Depois o rato mandou trocar a lã por fio de cobre. Meu tear não parava nem de noite."},
+			{"quem": "grimalkin", "texto": "Fio de cobre para quê?"},
+			{"texto": "Para as máquinas. Vi a primeira subir do moinho velho, zumbindo, com uma luz vermelha embaixo."},
+			{"texto": "Quem trabalhava no tear já tinha bebido. Ninguém reclamava. Ninguém parava."},
+			{"texto": "Se as máquinas têm o meu fio, eu queria pelo menos saber desfazer o nó."},
+		],
+		"repetir": [
+			{"texto": "Ainda sinto o cobre nas unhas."},
+		],
+	},
+	{
+		"id": "floresta2_gato_02",
+		"nome": "Brasa",
+		"sprite": "res://sprites/acampamento/gatos/brasa.png",
+		"folha_curado": "res://sprites/acampamento/gatos/brasa_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/brasa_zumbi.png",
+		"falas": [
+			{"texto": "Eu era a ferreira da estrada do castelo. Ferradura, dobradiça, prego."},
+			{"texto": "Um dia chegaram os sinos da torre numa carroça, para derreter. Ordem do rato."},
+			{"texto": "Virou chapa. A chapa virou robô. Eu batia o martelo e não conseguia parar."},
+			{"quem": "grimalkin", "texto": "Os robôs atiravam nos gatos que eu levava até o portal."},
+			{"texto": "Eles miram em quem anda sozinho. Foi para isso que o rato fez eles: vigiar quem foge."},
+			{"texto": "Se você estiver do lado, a mira vai para você. Eles sempre escolhem o maior."},
+			{"se_faltam": "varios", "texto": "Faltam {faltam} pelo caminho. Não deixe nenhum andar sozinho na frente das chapas."},
+			{"se_faltam": "um", "texto": "Falta um pelo caminho. Não deixe ele andar sozinho na frente das chapas."},
+		],
+		"repetir": [
+			{"texto": "O som do sino derretendo. É disso que eu lembro quando fecho os olhos."},
+		],
+	},
+	{
+		"id": "floresta2_gato_03",
+		"nome": "Fuligem",
+		"sprite": "res://sprites/acampamento/gatos/fuligem.png",
+		"folha_curado": "res://sprites/acampamento/gatos/fuligem_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/fuligem_zumbi.png",
+		"falas": [
+			{"quem": "narracao", "texto": "Fuligem limpa o focinho com a pata e só espalha mais preto."},
+			{"texto": "Eu limpava chaminé. Do telhado dá para ver a vila inteira e o castelo lá em cima."},
+			{"texto": "Toda noite tinha uma janela acesa na torre do castelo. Verde. Nunca apagava."},
+			{"texto": "Depois que a vila bebeu, as carroças começaram a subir a serra cheias de latas."},
+			{"quem": "grimalkin", "texto": "Latas de salmão."},
+			{"texto": "Isso. Subiam cheias e desciam com gatos. Gatos do soro, olhando para a frente."},
+			{"texto": "A janela verde fica no último andar. Se for subir, vá por fora. Por dentro ele vê você chegando."},
+		],
+		"repetir": [
+			{"texto": "Do telhado eu via tudo. Agora eu só queria ver o céu limpo de novo."},
+		],
+	},
+	{
+		"id": "floresta2_gato_04",
+		"nome": "Salva",
+		"sprite": "res://sprites/acampamento/gatos/salva.png",
+		"folha_curado": "res://sprites/acampamento/gatos/salva_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/salva_zumbi.png",
+		"falas": [
+			{"texto": "Você estava comendo do meu salmão, não estava? Eu senti o cheiro."},
+			{"quem": "grimalkin", "texto": "Achei as latas pela floresta."},
+			{"texto": "Eu pescava no rio da serra. O rato comprou o rio inteiro numa estação."},
+			{"texto": "O soro dá uma fome que não passa. E quem bebeu só aceita uma coisa: salmão."},
+			{"texto": "Então ele enlatou tudo. Com a lata na mão, os gatos do soro vão aonde ele manda."},
+			{"texto": "Fico feliz que pelo menos algumas foram parar na sua boca."},
+			{"se_faltam": "nenhum", "texto": "Ninguém ficou para trás. Hoje eu pescaria para todo mundo."},
+		],
+		"repetir": [
+			{"texto": "Se sobrar uma lata, guarde. A próxima subida é longa."},
+		],
+	},
 ]
+
+
+# ──────────────────────────────────────────────── ajuda das fogueiras
+#
+# UM DOS GATOS DA FOGUEIRA ENSINA AS DUAS TECLAS NOVAS E ENTREGA O AMULETO
+# DO ESCUDO. QUEM FAZ ISSO É O PRIMEIRO PRESENTE DESTA ORDEM; TOMIL VEM
+# PRIMEIRO PORQUE É O ERVEIRO E CONHECIA OS ALQUIMISTAS.
+# PLACEHOLDERS: {I} E {K} VIRAM A TECLA DE CADA AÇÃO (LIDA DO MAPA DE
+# ENTRADA), E {nome} VIRA O NOME DE QUEM ESTÁ FALANDO.
+const ORDEM_MENTOR := [
+	"floresta_gato_01", "floresta_gato_05", "floresta_gato_04",
+	"floresta_gato_02", "floresta_gato_03",
+]
+
+## FALAS DO PRESENTE, DITAS PELO MENTOR DEPOIS DAS FALAS NORMAIS DELE.
+const PRESENTE := [
+	{"texto": "Antes de você ir. Depois da serra, a trilha é das máquinas do rato: drones e robôs que atiram luz."},
+	{"texto": "Os gatos do soro que vigiam a próxima floresta comem salmão de lata. Sempre sobra alguma pelo caminho."},
+	{"texto": "Se estiver ferido, aperte {I} e coma uma. Só não dá para carregar mais de três."},
+	{"quem": "narracao", "texto": "{nome} empurra um amuleto de vidro para perto do Grimalkin. Dentro dele, uma luz verde-água se mexe devagar."},
+	{"texto": "Era dos alquimistas. Aperte {K} e ele abre uma bolha em volta de você."},
+	{"texto": "A luz dos robôs não atravessa, e os gatos do soro não chegam perto."},
+	{"texto": "Quem estiver junto de você fica protegido também. A luz dá para quatro bolhas, e cada uma dura pouco."},
+	{"quem": "grimalkin", "texto": "Vou guardar para quando estiver levando alguém até o portal."},
+]
+
+## O QUE O MENTOR DIZ NAS CONVERSAS SEGUINTES, DEPOIS DO "repetir" DELE.
+const LEMBRETE := [
+	{"texto": "Salmão no {I}, bolha no {K}. E fique perto de quem estiver levando."},
+]
+
+## SEM NENHUM GATO NA FOGUEIRA NÃO HÁ QUEM ENSINE: O GRIMALKIN ENCONTRA O
+## AMULETO E UM BILHETE DOS ALQUIMISTAS AO CHEGAR PERTO DO FOGO.
+const PRESENTE_SEM_GATOS := [
+	{"quem": "narracao", "texto": "Ao lado da fogueira há um amuleto de vidro e uma lata de salmão vazia, com um bilhete preso embaixo."},
+	{"quem": "narracao", "texto": "\"Os gatos do soro da próxima floresta comem salmão de lata, e sempre sobra alguma pelo caminho. Aperte {I} para comer uma. Não dá para levar mais de três.\""},
+	{"quem": "narracao", "texto": "\"O amuleto abre uma bolha que segura a luz dos robôs e afasta os gatos do soro. Aperte {K}. Protege quem estiver perto. A luz dá para quatro vezes.\""},
+	{"quem": "narracao", "texto": "\"Os alquimistas.\""},
+	{"quem": "grimalkin", "texto": "Quatro vezes. Vou guardar para quem precisar."},
+]
+
+## O GRIMALKIN TENTOU SAIR SEM O AMULETO.
+const CHAMADO := [
+	{"texto": "Grimalkin, espere! Venha aqui antes de partir."},
+]
+const CHAMADO_SEM_GATOS := [
+	{"quem": "narracao", "texto": "Uma luz verde-água pisca perto da fogueira."},
+]
+
+
+# ──────────────────────────────────────────────── segundo acampamento
+#
+# REENCONTRO ANTES DO CASTELO: TODOS OS GATOS SALVOS NAS DUAS FLORESTAS. UM
+# DELES AVISA DO CASTELO E OUTRO ENCHE DE NOVO O AMULETO E DÁ TRÊS LATAS.
+# OS GATOS DA PRIMEIRA FLORESTA, QUE JÁ CONVERSARAM NA PRIMEIRA FOGUEIRA,
+# USAM "falas_reencontro". OS DA FLORESTA 2 FALAM PELA PRIMEIRA VEZ AQUI.
+
+## QUEM AVISA DO CASTELO: O FULIGEM VEM PRIMEIRO PORQUE FOI ELE QUE VIU A
+## JANELA VERDE DO TELHADO.
+const ORDEM_AVISO := [
+	"floresta2_gato_03", "floresta_gato_03", "floresta_gato_05", "floresta2_gato_02",
+	"floresta_gato_04", "floresta2_gato_01", "floresta_gato_02", "floresta_gato_01", "floresta2_gato_04",
+]
+## QUEM DÁ OS ITENS: A SALVA VEM PRIMEIRO PORQUE AS LATAS SÃO DO RIO DELA.
+const ORDEM_MENTOR_2 := [
+	"floresta2_gato_04", "floresta_gato_01", "floresta_gato_05", "floresta_gato_04",
+	"floresta_gato_02", "floresta_gato_03", "floresta2_gato_01", "floresta2_gato_02", "floresta2_gato_03",
+]
+
+const AVISO_CASTELO := [
+	{"texto": "Grimalkin. Daqui já dá para ver o castelo."},
+	{"quem": "narracao", "texto": "{nome} aponta para a serra. No alto da torre, a janela verde continua acesa."},
+	{"texto": "Tome cuidado lá em cima. O castelo pode ser bem perigoso."},
+	{"texto": "Os corredores estão cheios de gatos do soro, e as máquinas do rato vigiam as escadas."},
+	{"texto": "Se o caldeirão ainda existe, está perto daquela janela."},
+	{"quem": "grimalkin", "texto": "Vou tomar cuidado. E vou trazer o resto de vocês."},
+]
+
+const PRESENTE_2 := [
+	{"texto": "Antes de subir, pegue isto de volta."},
+	{"quem": "narracao", "texto": "{nome} encosta o amuleto do Grimalkin nas brasas. A luz verde-água volta a encher o vidro."},
+	{"texto": "Quatro bolhas de novo. Aperte {K} quando precisar."},
+	{"texto": "E três latas de salmão. Aperte {I} para comer uma quando estiver ferido."},
+	{"quem": "grimalkin", "texto": "Obrigado. Vou precisar."},
+]
+
+const LEMBRETE_2 := [
+	{"texto": "Salmão no {I}, bolha no {K}. E volte inteiro."},
+]
+
+## NINGUÉM SALVO NAS DUAS FLORESTAS: O ACAMPAMENTO ESTÁ VAZIO.
+const SEM_GATOS_2 := [
+	{"quem": "narracao", "texto": "O acampamento está vazio. Perto do fogo há três latas de salmão e um bilhete."},
+	{"quem": "narracao", "texto": "\"O amuleto se enche de novo nas brasas. Daqui se vê o castelo: tome cuidado, ele é bem mais perigoso que a floresta. Os alquimistas.\""},
+	{"quem": "narracao", "texto": "O Grimalkin encosta o amuleto no fogo. A luz verde-água volta a encher o vidro."},
+	{"quem": "grimalkin", "texto": "Salmão no {I}, bolha no {K}. Vou tomar cuidado."},
+]
+
+
+## TUDO O QUE MUDA DE UMA FOGUEIRA PRA OUTRA. visita 1: DEPOIS DA FLORESTA.
+## visita 2: REENCONTRO ANTES DO CASTELO.
+static func roteiro(visita: int) -> Dictionary:
+	if visita == 2:
+		return {
+			"falas": "falas_reencontro", "presente": PRESENTE_2, "lembrete": LEMBRETE_2,
+			"sem_gatos": SEM_GATOS_2, "ordem_presente": ORDEM_MENTOR_2,
+			"aviso": AVISO_CASTELO, "ordem_aviso": ORDEM_AVISO,
+			"escudos": 4, "latas": 3,
+		}
+	return {
+		"falas": "falas", "presente": PRESENTE, "lembrete": LEMBRETE,
+		"sem_gatos": PRESENTE_SEM_GATOS, "ordem_presente": ORDEM_MENTOR,
+		"aviso": [], "ordem_aviso": [],
+		"escudos": Estado.ESCUDOS_DO_PRESENTE, "latas": 0,
+	}
 
 const EXTENSO := ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"]
 
@@ -168,6 +397,16 @@ static func resolver(ids: Array) -> Array:
 				break
 
 	return resultado.filter(func(p): return p != null)
+
+
+## O PERSONAGEM COM ESTE ID EXATO, OU {} SE NÃO HOUVER. O ZUMBI USA ISTO NO
+## _ready PRA ESCOLHER A APARÊNCIA: SÓ UM ID CONHECIDO JÁ SABE QUEM ELE É ANTES
+## DA CURA.
+static func personagem_por_id(id: String) -> Dictionary:
+	for p in PERSONAGENS:
+		if p["id"] == id:
+			return p
+	return {}
 
 
 ## CHAMADO PELO ZUMBI NA HORA DA CURA: DECIDE QUAL PERSONAGEM ELE VIRA.
