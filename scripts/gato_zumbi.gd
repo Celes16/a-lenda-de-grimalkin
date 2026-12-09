@@ -223,12 +223,18 @@ func curar() -> void:
 	# queue_free() LOGO ABAIXO.
 	if cena_gato_salvo:
 		var g := cena_gato_salvo.instantiate()
+		# O PERSONAGEM É DECIDIDO AGORA, ANTES DO add_child: O _ready DO
+		# GATO CURADO JÁ PRECISA DELE PRA MONTAR AS ANIMAÇÕES DESTE PERSONAGEM.
+		var personagem := FalasFogueira.para_zumbi(id, get_tree())
+		if "id" in g:
+			# O ID QUE VIAJA ATÉ A FOGUEIRA É O DO PERSONAGEM. ASSIM O GATO QUE
+			# APARECE LÁ É O MESMO QUE O JOGADOR VIU SER CURADO, MESMO COM O
+			# ID AUTOMÁTICO DO ZUMBI ("floresta/GatoZumbi3").
+			g.id = personagem.get("id", id)
+		if "personagem" in g:
+			g.personagem = personagem
 		get_parent().add_child(g)
 		g.global_position = global_position
-		# O ID VIAJA COM ELE ATÉ A FOGUEIRA: É O QUE DECIDE QUAL FALA
-		# ESTE GATINHO VAI TER LÁ.
-		if "id" in g:
-			g.id = id
 
 	foi_curado.emit(id)
 	queue_free()

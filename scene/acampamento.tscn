@@ -48,6 +48,7 @@ size = Vector2(8, 240)
 script = ExtResource("1_0lj1y")
 cena_gatinho = ExtResource("3_h5mg3")
 retrato_grimalkin = ExtResource("3_n651e")
+debug_quantidade = 5
 
 [node name="Parallax2D" parent="." unique_id=897196028 instance=ExtResource("1_et1ad")]
 scroll_scale = Vector2(0.3, 0.3)

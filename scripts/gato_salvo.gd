@@ -2,6 +2,9 @@ extends CharacterBody2D
 # GATINHO CURADO, ANDANDO ATÉ O PORTAL.
 #
 # INSTANCIADO PELO gato_zumbi.gd NO MOMENTO DA CURA, NA MESMA POSIÇÃO.
+# O ZUMBI DIZ QUAL PERSONAGEM DA FOGUEIRA ELE É (TOMIL, PÊSSEGO...), E ESTE
+# SCRIPT MONTA AS ANIMAÇÕES DAQUELE PERSONAGEM: O GATO QUE ANDA ATÉ O PORTAL
+# É O MESMO QUE APARECE SENTADO NA FOGUEIRA.
 #
 # O DESAFIO É ESCOLTAR: ZUMBI PERTO FAZ O GATINHO SE ENCOLHER E RECUAR,
 # PERDENDO CAMINHO ANDADO. ELE NUNCA SE PERDE -- A POÇÃO JÁ FOI GASTA,
@@ -9,20 +12,37 @@ extends CharacterBody2D
 #
 # CENA:
 #   GatoSalvo (CharacterBody2D)
-#   ├── AnimatedSprite2D    <- paleta quente, o gato já curado
+#   ├── AnimatedSprite2D    <- as animações vêm da folha do personagem
 #   └── CollisionShape2D    <- CapsuleShape2D, só pro chão
 #
-# O NÓ Sensor (Area2D) NÃO É MAIS USADO E PODE SER APAGADO. O RAIO DELE ERA
-# 25 DENTRO DE UM NÓ COM ESCALA 0.3, OU SEJA, 7,5 PX NA TELA: O GATINHO SÓ SE
-# ASSUSTAVA COM O ZUMBI JÁ EM CIMA DELE. AGORA A DISTÂNCIA É MEDIDA EM PIXELS
-# DE VERDADE (raio_susto), SEM DEPENDER DA ESCALA DA CENA.
+# FOLHA DO PERSONAGEM (sprites/acampamento/gatos/NOME_curado.png), QUADROS
+# DE 20 x 20 PX, UMA ANIMAÇÃO POR LINHA:
+#   0: curado  (6 quadros) -- clarão e estrelas, toca uma vez na cura
+#   1: walk    (4 quadros) -- de perfil, andando pra direita
+#   2: hurt    (2 quadros) -- de frente, assustado
+#   3: parado  (2 quadros) -- de frente, igual ao da fogueira
 
-enum Fase { andando, assustado, chegou }
+enum Fase { surgindo, andando, assustado, chegou }
+
+const QUADRO := 20
+## FOLHA USADA SE O ZUMBI NÃO TROUXER PERSONAGEM (MAIS ZUMBIS DO QUE
+## PERSONAGENS EM FalasFogueira). O GATO APARECE, SÓ NÃO TEM FALA PRÓPRIA.
+const FOLHA_PADRAO := "res://sprites/acampamento/gatos/pessego_curado.png"
+# NOME, LINHA NA FOLHA, QUANTIDADE DE QUADROS, QUADROS POR SEGUNDO, REPETE
+const ANIMACOES := [
+	["curado", 0, 6, 10.0, false],
+	["walk", 1, 4, 8.0, true],
+	["hurt", 2, 2, 8.0, true],
+	["parado", 3, 2, 6.0, true],
+]
 
 @export_group("Identidade")
 ## VEM DO ZUMBI QUE FOI CURADO. VIAJA ATÉ A FOGUEIRA E DECIDE QUAL
 ## FALA ESTE GATINHO VAI TER LÁ.
 @export var id: String = ""
+## O DICIONÁRIO DO PERSONAGEM EM FalasFogueira. PREENCHIDO PELO ZUMBI ANTES
+## DE ADICIONAR ESTE NÓ NA CENA.
+var personagem: Dictionary = {}
 
 @export_group("Animações")
 ## NOME DA ANIMAÇÃO DE CAMINHADA NO SEU SpriteFrames.
@@ -30,6 +50,10 @@ enum Fase { andando, assustado, chegou }
 ## ANIMAÇÃO DE SUSTO. "hurt" LÊ MELHOR QUE UMA POSE PARADA -- O JOGADOR
 ## PRECISA VER QUE ALGO ACONTECEU, SENÃO PARECE QUE O JOGO TRAVOU.
 @export var anim_assustado: String = "hurt"
+## ANIMAÇÃO DA CURA, TOCADA UMA VEZ ANTES DE ELE COMEÇAR A ANDAR.
+@export var anim_surgir: String = "curado"
+## ANIMAÇÃO PARADA, QUANDO NÃO HÁ PORTAL PRA ONDE IR.
+@export var anim_parado: String = "parado"
 
 @export_group("Movimento")
 @export var velocidade: float = 50.0
@@ -73,7 +97,7 @@ const ESPERA_ENTRE_PULOS := 0.4
 # QUADRO -- O GATINHO ANDAVA 1 OU 2 PX PRA TRÁS.
 const FREIO_RECUO := 400.0
 
-var fase: Fase = Fase.andando
+var fase: Fase = Fase.surgindo
 
 var _destino: Node2D = null
 var _tempo: float = 0.0
@@ -83,9 +107,38 @@ var _desde_pulo: float = 0.0
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 
+func _enter_tree() -> void:
+	# O ZUMBI CONSULTA ESTE GRUPO NA HORA DA CURA PRA NÃO DAR O MESMO
+	# PERSONAGEM A DOIS GATOS QUE AINDA ESTÃO ANDANDO ATÉ O PORTAL.
+	add_to_group("gato_salvo")
+
+
 func _ready() -> void:
+	var caminho: String = personagem.get("folha_curado", FOLHA_PADRAO)
+	anim.sprite_frames = montar_quadros(load(caminho))
 	_achar_portal()
-	_tocar(anim_andar)
+	_tempo = 0.0
+	_tocar(anim_surgir)
+
+
+## MONTA AS QUATRO ANIMAÇÕES A PARTIR DA FOLHA DO PERSONAGEM. static PRA PODER
+## SER USADA FORA DAQUI (A PRÉVIA NA CENA gato_salvo.tscn FOI MONTADA COM ELA).
+static func montar_quadros(folha: Texture2D) -> SpriteFrames:
+	var quadros := SpriteFrames.new()
+	quadros.remove_animation(&"default")
+	for a in ANIMACOES:
+		var nome: StringName = a[0]
+		quadros.add_animation(nome)
+		quadros.set_animation_speed(nome, a[3])
+		quadros.set_animation_loop(nome, a[4])
+		for i in a[2]:
+			var t := AtlasTexture.new()
+			t.atlas = folha
+			t.region = Rect2(i * QUADRO, a[1] * QUADRO, QUADRO, QUADRO)
+			# NO PARADO, O OLHO ABERTO DURA BEM MAIS QUE A PISCADA.
+			var duracao := 12.0 if (nome == &"parado" and i == 0) else 1.0
+			quadros.add_frame(nome, t, duracao)
+	return quadros
 
 
 func _physics_process(delta: float) -> void:
@@ -104,6 +157,7 @@ func _physics_process(delta: float) -> void:
 			return
 
 	match fase:
+		Fase.surgindo:  _surgindo(delta)
 		Fase.andando:   _andando()
 		Fase.assustado: _assustado(delta)
 		Fase.chegou:    velocity.x = 0.0
@@ -113,6 +167,18 @@ func _physics_process(delta: float) -> void:
 
 # ──────────────────────────────────────────────── fases
 
+# PARADO ENQUANTO O CLARÃO DA CURA TOCA. NESSA HORA ELE NÃO SE ASSUSTA: O
+# JOGADOR ACABOU DE GASTAR UMA POÇÃO E PRECISA VER O GATO APARECER.
+func _surgindo(delta: float) -> void:
+	velocity.x = 0.0
+	_tempo += delta
+	var frames := anim.sprite_frames
+	var duracao := frames.get_frame_count(anim_surgir) / frames.get_animation_speed(anim_surgir)
+	if _tempo >= duracao:
+		_tempo = 0.0
+		fase = Fase.andando
+
+
 func _andando() -> void:
 	var zumbi := _zumbi_por_perto()
 	if zumbi != null:
@@ -121,6 +187,7 @@ func _andando() -> void:
 
 	if _destino == null or not is_instance_valid(_destino):
 		velocity.x = 0.0
+		_tocar(anim_parado)
 		return
 
 	var dx := _destino.global_position.x - global_position.x

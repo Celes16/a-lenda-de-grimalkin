@@ -6,6 +6,7 @@ extends RefCounted
 #   id      -> O MESMO "Id" DO ZUMBI NA FLORESTA (Inspetor, grupo Identidade)
 #   nome    -> O QUE APARECE NA CAIXA DE DIÁLOGO
 #   sprite  -> FOLHA COM DOIS QUADROS DE 16 PX: OLHOS ABERTOS E PISCANDO
+#   folha_curado -> AS ANIMAÇÕES DELE NA FLORESTA, DEPOIS DA CURA (gato_salvo.gd)
 #   falas   -> A PRIMEIRA CONVERSA
 #   repetir -> O QUE ELE DIZ QUANDO O JOGADOR VOLTA A FALAR COM ELE
 #
@@ -28,6 +29,7 @@ const PERSONAGENS: Array = [
 		"id": "floresta_gato_01",
 		"nome": "Tomil",
 		"sprite": "res://sprites/acampamento/gatos/tomil.png",
+		"folha_curado": "res://sprites/acampamento/gatos/tomil_curado.png",
 		"falas": [
 			{"quem": "narracao", "texto": "Tomil cheira a própria pata, depois cheira de novo."},
 			{"texto": "Esse gosto na boca é de erva-prata. Eu plantava isso."},
@@ -49,6 +51,7 @@ const PERSONAGENS: Array = [
 		"id": "floresta_gato_02",
 		"nome": "Pêssego",
 		"sprite": "res://sprites/acampamento/gatos/pessego.png",
+		"folha_curado": "res://sprites/acampamento/gatos/pessego_curado.png",
 		"falas": [
 			{"se_presente": "floresta_gato_03", "quem": "narracao", "texto": "Pêssego não tira os olhos do irmão, do outro lado do fogo."},
 			{"se_presente": "floresta_gato_03", "texto": "O Cinza está aqui. Eu vi ele antes de ver você."},
@@ -70,6 +73,7 @@ const PERSONAGENS: Array = [
 		"id": "floresta_gato_03",
 		"nome": "Cinza",
 		"sprite": "res://sprites/acampamento/gatos/cinza.png",
+		"folha_curado": "res://sprites/acampamento/gatos/cinza_curado.png",
 		"falas": [
 			{"se_presente": "floresta_gato_02", "quem": "narracao", "texto": "Cinza aponta para o irmão com o queixo."},
 			{"se_presente": "floresta_gato_02", "texto": "O Pêssego fala por nós dois. Mas tem uma coisa que só eu vi."},
@@ -92,6 +96,7 @@ const PERSONAGENS: Array = [
 		"id": "floresta_gato_04",
 		"nome": "Bardo",
 		"sprite": "res://sprites/acampamento/gatos/bardo.png",
+		"folha_curado": "res://sprites/acampamento/gatos/bardo_curado.png",
 		"falas": [
 			{"quem": "narracao", "texto": "Bardo segura um alaúde sem cordas."},
 			{"texto": "Eu tocava nas festas do castelo. As últimas não eram festas. Eram brigas com música no fundo."},
@@ -113,6 +118,7 @@ const PERSONAGENS: Array = [
 		"id": "floresta_gato_05",
 		"nome": "Junco",
 		"sprite": "res://sprites/acampamento/gatos/junco.png",
+		"folha_curado": "res://sprites/acampamento/gatos/junco_curado.png",
 		"falas": [
 			{"texto": "Eu cuidava do poço da praça. Tirava a água, trocava a corda, contava os baldes."},
 			{"texto": "Depois que a corte ficou quieta, carroças do castelo começaram a trazer barris para o poço."},
@@ -162,6 +168,32 @@ static func resolver(ids: Array) -> Array:
 				break
 
 	return resultado.filter(func(p): return p != null)
+
+
+## CHAMADO PELO ZUMBI NA HORA DA CURA: DECIDE QUAL PERSONAGEM ELE VIRA.
+## ID CONHECIDO (floresta_gato_01...) DEVOLVE O PERSONAGEM DELE. ID
+## DESCONHECIDO GANHA O PRIMEIRO PERSONAGEM QUE NINGUÉM ESTÁ USANDO, CONTANDO
+## OS QUE JÁ CHEGARAM AO PORTAL E OS QUE AINDA ESTÃO ANDANDO ATÉ ELE.
+## DEVOLVE {} SE TODOS JÁ FORAM USADOS (MAIS ZUMBIS DO QUE PERSONAGENS).
+##
+## A ESCOLHA PRECISA ACONTECER AQUI, E NÃO SÓ NA FOGUEIRA: O GATO ANDA ATÉ O
+## PORTAL JÁ COM A APARÊNCIA DO PERSONAGEM, ENTÃO A FOGUEIRA TEM QUE MOSTRAR
+## O MESMO GATO QUE O JOGADOR VIU SER CURADO.
+static func para_zumbi(id_zumbi: String, arvore: SceneTree) -> Dictionary:
+	for p in PERSONAGENS:
+		if p["id"] == id_zumbi:
+			return p
+
+	var usados := {}
+	for s in Estado.salvos_ids:
+		usados[s] = true
+	for g in arvore.get_nodes_in_group("gato_salvo"):
+		usados[g.id] = true
+
+	for p in PERSONAGENS:
+		if not usados.has(p["id"]):
+			return p
+	return {}
 
 
 static func por_extenso(n: int) -> String:

@@ -190,4 +190,3 @@ func _simular_resgate(n: int) -> void:
 		Estado.salvos_ids.append(FalasFogueira.PERSONAGENS[ordem[i]]["id"])
 	Estado.deixados.clear()
 	Estado.deixados.append(total - n)
-
