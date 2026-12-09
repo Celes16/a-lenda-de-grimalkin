@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://c037bepd5nteq" path="res://scripts/espinhos.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/espinhos_ferro.png" id="2_tex"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fixo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": false,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pontas"]
+size = Vector2(14, 6)
+
+[node name="EspinhosFixos" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+sempre_ativo = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -5)
+sprite_frames = SubResource("SpriteFrames_fixo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_pontas")

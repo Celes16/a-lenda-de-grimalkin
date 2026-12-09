@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 # GATO CONTROLADO PELO SORO DO VERMIS.
 #
-# ESTADOS: walk (ANDA, PATRULHA OU PERSEGUE), hurt (APANHOU), tonto (CAÍDO,
-# ESPERANDO A CURA) E repelido (EMPURRADO PELA BOLHA DO ESCUDO).
+# ESTADOS: walk (ANDA, PATRULHA OU PERSEGUE), hurt (APANHOU) E tonto (CAÍDO,
+# ESPERANDO A CURA). A BOLHA DO ESCUDO NÃO MEXE NELE: ELA SÓ SEGURA LASER.
 #
 # A MESMA CENA SERVE PROS DOIS COMPORTAMENTOS -- MARQUE "persegue" NO
 # INSPETOR PRA ELE IR ATRÁS DO GRIMALKIN QUANDO O VÊ.
@@ -27,7 +27,6 @@ enum ZumbiState {
 	walk,
 	hurt,
 	tonto,
-	repelido,
 }
 
 # NAVEGAÇÃO: O QUE HÁ NO CAMINHO, UM PASSO À FRENTE.
@@ -102,11 +101,6 @@ const QUEDA_PERSEGUICAO := 50.0
 # SEGURANÇA DA FÍSICA (0,08 PX), MENOR QUE UM PASSO VISÍVEL.
 const PASSO_TESTE := 2.0
 
-# EMPURRADO PELA BOLHA: VELOCIDADE PRA FORA E QUANTO TEMPO SEM SER EMPURRADO
-# ATÉ ELE VOLTAR A ANDAR.
-const VELOCIDADE_REPELIDO := 110.0
-const FIM_REPELIDO := 0.2
-
 signal ficou_tonto
 signal acordou
 signal foi_curado(id: String)
@@ -154,8 +148,6 @@ func _physics_process(delta: float) -> void:
 			hurt_state(delta)
 		ZumbiState.tonto:
 			tonto_state(delta)
-		ZumbiState.repelido:
-			repelido_state(delta)
 
 	move_and_slide()
 	_dano_por_contato()
@@ -276,16 +268,6 @@ func tonto_state(delta: float):
 		go_to_walk_state()
 
 
-func repelido_state(delta: float):
-	# A BOLHA CHAMA repelir() TODO QUADRO EM QUE ELE ESTÁ DENTRO DELA. QUANDO
-	# ELA PARA DE CHAMAR (ELE SAIU, OU ELA ACABOU), ELE FREIA E VOLTA A ANDAR.
-	_tempo_estado += delta
-	if _tempo_estado >= FIM_REPELIDO:
-		velocity.x = move_toward(velocity.x, 0.0, FREIO_RECUO * delta)
-		if is_zero_approx(velocity.x):
-			go_to_walk_state()
-
-
 # ──────────────────────────────────────────────── interface pública
 
 func esta_tonto() -> bool:
@@ -309,26 +291,6 @@ func receber_dano(qtd: int, origem_x: float = INF) -> void:
 		go_to_tonto_state()
 	else:
 		go_to_hurt_state(origem_x)
-
-
-## CHAMADO PELA BOLHA DO ESCUDO A CADA QUADRO EM QUE ESTE ZUMBI ESTÁ DENTRO
-## DELA. SÓ AFASTA: NÃO TIRA VIDA, NÃO TOCA A ANIMAÇÃO DE DANO E, ENQUANTO ESTÁ
-## SENDO EMPURRADO, NÃO MACHUCA NEM ASSUSTA NINGUÉM. ELE RECUA DE FRENTE PRA
-## BOLHA, COM A POSE PARADA, COMO QUEM É EMPURRADO SEM CONSEGUIR AVANÇAR.
-## A VERSÃO ANTERIOR USAVA O ESTADO hurt, E A ANIMAÇÃO DE DANO FAZIA PARECER
-## QUE A BOLHA ESTAVA BATENDO NOS GATOS.
-func repelir(centro_x: float) -> void:
-	if status == ZumbiState.tonto:
-		return
-	var dir := 1 if global_position.x >= centro_x else -1
-	status = ZumbiState.repelido
-	_tempo_estado = 0.0
-	velocity.x = dir * VELOCIDADE_REPELIDO
-	# OLHA PRA BOLHA (O LADO OPOSTO AO QUE ESTÁ INDO).
-	if direcao != -dir:
-		direcao = -dir
-		_atualizar_flip()
-	play("parado")
 
 
 ## CHAMADO PELO GRIMALKIN DEPOIS DE SEGURAR E POR 3 SEGUNDOS.
@@ -393,10 +355,9 @@ func _caminho(dir: int, queda_max: float) -> Caminho:
 
 # DANO CHECADO TODO PASSO DE FÍSICA, COMO NOS ESPINHOS, EM VEZ DE body_entered.
 # O SINAL SÓ DISPARA NA ENTRADA: QUEM CONTINUASSE ENCOSTADO DEPOIS DA
-# INVULNERABILIDADE NÃO LEVAVA DANO NENHUM. TONTO OU EMPURRADO PELA BOLHA,
-# ELE NÃO MACHUCA.
+# INVULNERABILIDADE NÃO LEVAVA DANO NENHUM. TONTO, ELE NÃO MACHUCA.
 func _dano_por_contato() -> void:
-	if hitbox == null or status == ZumbiState.tonto or status == ZumbiState.repelido:
+	if hitbox == null or status == ZumbiState.tonto:
 		return
 	for c in hitbox.get_overlapping_bodies():
 		if c.is_in_group(grupo_do_jogador) and c.has_method("receber_dano"):

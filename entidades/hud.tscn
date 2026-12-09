@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://bv5d5gbjdp57c" path="res://scripts/barra_vida.gd" id="4_b84hp"]
 [ext_resource type="Texture2D" path="res://sprites/ui/icone_lata.png" id="5_lata"]
 [ext_resource type="Texture2D" path="res://sprites/ui/icone_escudo.png" id="6_escudo"]
+[ext_resource type="Script" path="res://scripts/tecla_mini.gd" id="7_tecla"]
+[ext_resource type="PackedScene" path="res://entidades/pausa.tscn" id="8_pausa"]
+[ext_resource type="Script" path="res://scripts/icone_recarga.gd" id="9_recarga"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b84hp"]
 bg_color = Color(0, 0, 0, 0.9490196)
@@ -43,6 +46,17 @@ theme_override_font_sizes/font_size = 16
 theme_override_constants/outline_size = 2
 text = "x0"
 
+[node name="Tecla" type="Control" parent="Contador"]
+custom_minimum_size = Vector2(7, 8)
+layout_mode = 0
+offset_top = 11.0
+offset_right = 7.0
+offset_bottom = 19.0
+mouse_filter = 2
+script = ExtResource("7_tecla")
+acao = "interagir"
+letra_no_editor = "E"
+
 [node name="ContadorSalmao" type="Control" parent="."]
 visible = false
 layout_mode = 3
@@ -72,19 +86,17 @@ theme_override_font_sizes/font_size = 16
 theme_override_constants/outline_size = 2
 text = "x0"
 
-[node name="Tecla" type="Label" parent="ContadorSalmao"]
+[node name="Tecla" type="Control" parent="ContadorSalmao"]
+custom_minimum_size = Vector2(7, 8)
 layout_mode = 0
-offset_left = -2.0
-offset_top = 4.0
-offset_right = 11.0
-offset_bottom = 20.0
-theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("3_rfsxd")
-theme_override_font_sizes/font_size = 16
-text = "?"
-horizontal_alignment = 1
+offset_left = 1.0
+offset_top = 11.0
+offset_right = 8.0
+offset_bottom = 19.0
+mouse_filter = 2
+script = ExtResource("7_tecla")
+acao = "comer_salmao"
+letra_no_editor = "I"
 
 [node name="ContadorEscudo" type="Control" parent="."]
 visible = false
@@ -96,13 +108,14 @@ offset_right = 92.0
 offset_bottom = 22.0
 mouse_filter = 2
 
-[node name="Icone" type="TextureRect" parent="ContadorEscudo"]
+[node name="Icone" type="Control" parent="ContadorEscudo"]
 layout_mode = 0
 offset_top = 1.0
 offset_right = 9.0
 offset_bottom = 8.0
 mouse_filter = 2
-texture = ExtResource("6_escudo")
+script = ExtResource("9_recarga")
+textura = ExtResource("6_escudo")
 
 [node name="Quantidade" type="Label" parent="ContadorEscudo"]
 layout_mode = 0
@@ -115,19 +128,17 @@ theme_override_font_sizes/font_size = 16
 theme_override_constants/outline_size = 2
 text = "x4"
 
-[node name="Tecla" type="Label" parent="ContadorEscudo"]
+[node name="Tecla" type="Control" parent="ContadorEscudo"]
+custom_minimum_size = Vector2(7, 8)
 layout_mode = 0
-offset_left = -2.0
-offset_top = 4.0
-offset_right = 11.0
-offset_bottom = 20.0
-theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("3_rfsxd")
-theme_override_font_sizes/font_size = 16
-text = "?"
-horizontal_alignment = 1
+offset_left = 1.0
+offset_top = 11.0
+offset_right = 8.0
+offset_bottom = 19.0
+mouse_filter = 2
+script = ExtResource("7_tecla")
+acao = "escudo"
+letra_no_editor = "K"
 
 [node name="BarraCura" type="ProgressBar" parent="." unique_id=1327387626]
 custom_minimum_size = Vector2(40, 4)
@@ -150,3 +161,5 @@ mouse_filter = 2
 script = ExtResource("4_b84hp")
 tamanho_segmento = Vector2i(7, 5)
 espaco = 1
+
+[node name="Pausa" parent="." instance=ExtResource("8_pausa")]

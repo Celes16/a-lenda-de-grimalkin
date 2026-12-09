@@ -15,8 +15,12 @@ const CUSTO_CURA := 1
 const MAX_LATAS := 3
 ## QUANTOS PONTOS DE VIDA UMA LATA DEVOLVE (A VIDA MÁXIMA É 5).
 const CURA_DA_LATA := 2
-## CARGAS DO ESCUDO QUE O GATO DO ACAMPAMENTO ENTREGA. NÃO RECARREGAM.
+## CARGAS DO ESCUDO QUE O GATO DO ACAMPAMENTO ENTREGA. NÃO VOLTAM SOZINHAS:
+## SÓ AS FOGUEIRAS E OS FRASCOS DE LUZ DO CASTELO DEVOLVEM CARGAS.
 const ESCUDOS_DO_PRESENTE := 4
+## LIMITE DE CARGAS. É ALTO DE PROPÓSITO (NINGUÉM CHEGA PERTO JOGANDO): SÓ
+## EXISTE PRA O CONTADOR DA HUD NUNCA PASSAR DE UM ALGARISMO.
+const MAX_ESCUDOS := 9
 
 ## TECLAS DAS DUAS AÇÕES NOVAS. AS AÇÕES SÃO CRIADAS NO _ready ABAIXO SE NÃO
 ## EXISTIREM NO MAPA DE ENTRADA DO PROJETO.
@@ -50,6 +54,12 @@ var fogueiras_concluidas: Array[String] = []
 var baus: Dictionary = {}
 
 var falou_com_iris: bool = false
+
+## ENCONTROS QUE JÁ ACONTECERAM ("ferrugem_apresentado", "ferrugem_poupado"...).
+## FICA FORA DA FOTO DO TRECHO DE PROPÓSITO: MORRER NA LUTA COM O FERRUGEM
+## VOLTA AS LATAS E OS ESCUDOS PRO COMEÇO DA LUTA, MAS A CONVERSA DE
+## APRESENTAÇÃO JÁ ACONTECEU E NÃO SE REPETE. SÓ O resetar() (MENU) APAGA.
+var encontros: Dictionary = {}
 
 # ──────────────────────────────────────────────── trecho atual
 
@@ -143,6 +153,16 @@ func gastar_escudo() -> bool:
 	return true
 
 
+## FRASCO DE LUZ DO CASTELO: UMA CARGA A MAIS. DEVOLVE false NO LIMITE, E O
+## FRASCO QUE CHAMOU FICA ONDE ESTÁ.
+func ganhar_escudo() -> bool:
+	if escudos >= MAX_ESCUDOS:
+		return false
+	escudos += 1
+	escudos_mudaram.emit(escudos)
+	return true
+
+
 ## CHAMADO NO FIM DA CONVERSA QUE ENTREGA A AJUDA DE UMA FOGUEIRA. ENCHE O
 ## ESCUDO E AS LATAS ATÉ OS VALORES PEDIDOS (NUNCA TIRA: QUEM CHEGA COM MAIS
 ## LATAS DO QUE A FOGUEIRA DÁ FICA COM AS SUAS). SÓ VALE UMA VEZ POR FOGUEIRA:
@@ -168,6 +188,15 @@ func receber_presente() -> void:
 	escudos = ESCUDOS_DO_PRESENTE
 	escudos_mudaram.emit(escudos)
 	presente_recebido.emit()
+
+# ──────────────────────────────────────────────── encontros
+
+func marcar_encontro(id: String) -> void:
+	encontros[id] = true
+
+
+func ja_encontrou(id: String) -> bool:
+	return encontros.get(id, false)
 
 # ──────────────────────────────────────────────── baús
 
@@ -275,6 +304,7 @@ func resetar() -> void:
 	fogueiras_concluidas.clear()
 	baus.clear()
 	falou_com_iris = false
+	encontros.clear()
 	salvos_ids.clear()
 	deixados.clear()
 	gatinhos_no_portal = 0

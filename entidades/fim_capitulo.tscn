@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fim_capitulo.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="2_fonte"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_porta"]
+size = Vector2(20, 60)
+
+[node name="FimCapitulo" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_porta")
+
+[node name="Escuro" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Cor" type="ColorRect" parent="Escuro"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Texto" type="Label" parent="Escuro"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
+theme_override_fonts/font = ExtResource("2_fonte")
+theme_override_font_sizes/font_size = 32
+text = "CONTINUA..."
+horizontal_alignment = 1
+vertical_alignment = 1

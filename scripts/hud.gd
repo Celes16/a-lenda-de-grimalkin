@@ -6,14 +6,18 @@ extends CanvasLayer
 #   HUD (CanvasLayer)
 #   ├── Contador (Control)
 #   │   ├── IconePocao (TextureRect)
-#   │   └── Quantidade (Label)
+#   │   ├── Quantidade (Label)
+#   │   └── Tecla (Control, scripts/tecla_mini.gd)   <- E, a tecla da cura
 #   ├── ContadorSalmao (Control)       <- só aparece depois do acampamento
 #   │   ├── Icone (TextureRect)
 #   │   ├── Quantidade (Label)
-#   │   └── Tecla (Label)              <- a tecla da ação, lida do Mapa de Entrada
-#   ├── ContadorEscudo (Control)       <- mesma estrutura
+#   │   └── Tecla (Control)            <- a tecla da ação, lida do Mapa de Entrada
+#   ├── ContadorEscudo (Control)       <- mesma estrutura, mas o Icone é um
+#   │                                     Control (scripts/icone_recarga.gd)
+#   │                                     que mostra a recarga do amuleto
 #   ├── BarraCura (ProgressBar)
-#   └── BarraVida (Control, scripts/barra_vida.gd)
+#   ├── BarraVida (Control, scripts/barra_vida.gd)
+#   └── Pausa (entidades/pausa.tscn)   <- menu do ESC
 
 @onready var quantidade: Label = $Contador/Quantidade
 @onready var barra_cura: ProgressBar = $BarraCura
@@ -27,8 +31,6 @@ const TEMPO_DESTAQUE = 0.4
 const COR_DESTAQUE = Color(1.0, 0.69, 0.24)   # ÂMBAR: GANHOU OU GASTOU
 const COR_NEGADA = Color(1.0, 0.35, 0.3)      # VERMELHO: A TECLA NÃO FEZ NADA
 const COR_NORMAL = Color.WHITE
-# ÍCONE DO ESCUDO ACESO ENQUANTO A BOLHA EXISTE.
-const COR_ESCUDO_ATIVO = Color(1.6, 2.0, 2.0)
 
 # Label -> SEGUNDOS QUE FALTAM DE DESTAQUE. UM RELÓGIO POR CONTADOR: COM UM SÓ,
 # PEGAR UMA POÇÃO APAGAVA O DESTAQUE DO SALMÃO NO MEIO.
@@ -87,11 +89,14 @@ func _process(delta: float) -> void:
 			rotulo.modulate = COR_NORMAL
 			_destaques.erase(rotulo)
 
-	# O ÍCONE DO ESCUDO FICA ACESO ENQUANTO A BOLHA EXISTE. É O ÚNICO LUGAR DA
-	# TELA QUE AVISA QUE AS CARGAS NÃO SOMEM SOZINHAS: SÓ UMA ESTÁ EM USO.
-	if contador_escudo and _jogador and is_instance_valid(_jogador) and _jogador.has_method("protegido"):
-		var icone: CanvasItem = contador_escudo.get_node("Icone")
-		icone.modulate = COR_ESCUDO_ATIVO if _jogador.protegido() else COR_NORMAL
+	# O ÍCONE DO ESCUDO FICA ACESO ENQUANTO A BOLHA EXISTE E, DEPOIS DELA,
+	# TRANSLÚCIDO, ENCHENDO DE BAIXO PRA CIMA ATÉ O AMULETO RECARREGAR. É O QUE
+	# DIZ AO JOGADOR QUANDO O K VAI FUNCIONAR DE NOVO.
+	if contador_escudo and _jogador and is_instance_valid(_jogador) and _jogador.has_method("carga_do_amuleto"):
+		var icone := contador_escudo.get_node("Icone")
+		if "cheio" in icone:
+			icone.aceso = _jogador.protegido()
+			icone.cheio = _jogador.carga_do_amuleto()
 
 
 # ──────────────────────────────────────────────── contadores
@@ -137,9 +142,11 @@ func _escrever(contador: Control, valor: int, acao: String) -> void:
 	if contador == null:
 		return
 	_rotulo(contador).text = "x%d" % valor
-	var tecla: Label = contador.get_node_or_null("Tecla")
+	# A TECLINHA LÊ A TECLA DA AÇÃO SOZINHA (scripts/tecla_mini.gd). AQUI SÓ
+	# PEDE PRA REDESENHAR, CASO O MAPA DE ENTRADA TENHA MUDADO.
+	var tecla: CanvasItem = contador.get_node_or_null("Tecla")
 	if tecla:
-		tecla.text = Estado.nome_da_tecla(acao)
+		tecla.queue_redraw()
 
 
 func _rotulo(contador: Control) -> Label:

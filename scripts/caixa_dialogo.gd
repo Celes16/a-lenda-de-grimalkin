@@ -2,6 +2,12 @@ extends CanvasLayer
 
 ## EMITIDO QUANDO A CONVERSA INTEIRA ACABA.
 signal dialogo_terminou
+## EMITIDO QUANDO O JOGADOR CONFIRMA UMA OPÇÃO NUMA LINHA DE ESCOLHA.
+## indice É A POSIÇÃO DA OPÇÃO NA LISTA (0, 1...).
+signal escolha_feita(indice: int)
+
+## COR DA OPÇÃO SELECIONADA. A MESMA DO "E" DOS INDICADORES.
+const COR_ESCOLHA := "#ffb03c"
 
 ## CARACTERES POR SEGUNDO. 30 É CONFORTÁVEL; ACIMA DE 50 O JOGADOR
 ## NÃO PERCEBE MAIS O EFEITO E PODERIA SER TEXTO INSTANTÂNEO.
@@ -19,6 +25,9 @@ var _ativo: bool = false
 var _escrevendo: bool = false
 var _tempo: float = 0.0
 var _velocidade_atual: float = 30.0
+# LINHA DE ESCOLHA ABERTA: AS OPÇÕES E QUAL ESTÁ SELECIONADA.
+var _opcoes: Array = []
+var _selecionada: int = 0
 
 # GUARDA O FRAME EM QUE A CONVERSA ABRIU. A AMIGA E A CAIXA LEEM A MESMA
 # TECLA, ENTÃO O E QUE ABRE A CONVERSA CHEGARIA AQUI NO MESMO FRAME E JÁ
@@ -55,6 +64,10 @@ func esta_livre() -> bool:
 ## CADA ITEM DE `linhas` É UM DICIONÁRIO:
 ##   FALA:     { "nome": "Íris", "texto": "...", "retrato": <Texture2D> }
 ##   NARRAÇÃO: { "narracao": true, "texto": "...", "retrato": <Texture2D> }
+##   ESCOLHA:  { "nome": "Grimalkin", "retrato": <Texture2D>,
+##               "opcoes": [ { "texto": "Poupar", "linhas": [ ...falas... ] }, ... ] }
+##             AS SETAS (OU A E D) TROCAM A OPÇÃO E O E CONFIRMA. AS FALAS DA
+##             OPÇÃO ESCOLHIDA ENTRAM LOGO DEPOIS, E A CONVERSA CONTINUA.
 func iniciar(linhas: Array) -> void:
 	if linhas.is_empty() or _ativo:
 		return
@@ -75,6 +88,10 @@ func _process(delta: float) -> void:
 	if Engine.get_process_frames() == _frame_de_abertura:
 		return
 
+	if not _opcoes.is_empty():
+		_processar_escolha()
+		return
+
 	if _escrevendo:
 		_tempo += delta
 		# visible_ratio VAI DE 0 A 1. DIVIDO PELO TOTAL DE CARACTERES PRA
@@ -93,9 +110,56 @@ func _process(delta: float) -> void:
 			_avancar()
 
 
+func _processar_escolha() -> void:
+	var muda := 0
+	for acao in ["ui_up", "ui_left", "left"]:
+		if Input.is_action_just_pressed(acao):
+			muda = -1
+	for acao in ["ui_down", "ui_right", "right"]:
+		if Input.is_action_just_pressed(acao):
+			muda = 1
+	if muda != 0:
+		_selecionada = wrapi(_selecionada + muda, 0, _opcoes.size())
+		_desenhar_opcoes()
+	if Input.is_action_just_pressed("interagir") or Input.is_action_just_pressed("ui_accept"):
+		var escolhida: Dictionary = _opcoes[_selecionada]
+		var indice := _selecionada
+		_opcoes = []
+		# AS FALAS DA OPÇÃO ENTRAM LOGO DEPOIS DA LINHA DE ESCOLHA.
+		var resto: Array = _linhas.slice(_indice + 1)
+		_linhas = _linhas.slice(0, _indice + 1) + escolhida.get("linhas", []) + resto
+		escolha_feita.emit(indice)
+		_avancar()
+
+
+func _desenhar_opcoes() -> void:
+	var partes: Array = []
+	for i in _opcoes.size():
+		var t: String = _opcoes[i]["texto"]
+		if i == _selecionada:
+			partes.append("[color=%s]> %s[/color]" % [COR_ESCOLHA, t])
+		else:
+			partes.append("  " + t)
+	texto.text = "\n".join(partes)
+	texto.visible_ratio = 1.0
+
+
 func _mostrar_linha() -> void:
 	var linha: Dictionary = _linhas[_indice]
 	var eh_narracao: bool = linha.get("narracao", false)
+
+	if linha.has("opcoes"):
+		rotulo_nome.text = linha.get("nome", "")
+		var img_e = linha.get("retrato", null)
+		if img_e != null:
+			retrato.texture = img_e
+		retrato.visible = retrato.texture != null
+		_opcoes = linha["opcoes"]
+		_selecionada = 0
+		_escrevendo = false
+		seta.visible = false
+		_desenhar_opcoes()
+		return
 
 	# NARRAÇÃO NÃO TEM NOME: É ISSO QUE A SEPARA VISUALMENTE DA FALA.
 	rotulo_nome.text = "" if eh_narracao else linha.get("nome", "")

@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud_luta.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/barra_luta.gd" id="2_barra"]
+[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="3_fonte"]
+
+[node name="HudLuta" type="CanvasLayer"]
+layer = 6
+script = ExtResource("1_script")
+
+[node name="BarraJogador" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 126.0
+offset_bottom = 10.0
+mouse_filter = 2
+script = ExtResource("2_barra")
+
+[node name="NomeJogador" type="Label" parent="."]
+offset_left = 6.0
+offset_top = 8.0
+offset_right = 126.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_fonte")
+theme_override_font_sizes/font_size = 16
+text = "GRIMALKIN"
+
+[node name="BarraChefe" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -126.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 10.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("2_barra")
+lado_direito = true
+
+[node name="NomeChefe" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -126.0
+offset_top = 8.0
+offset_right = -6.0
+offset_bottom = 24.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_fonte")
+theme_override_font_sizes/font_size = 16
+text = "FERRUGEM"
+horizontal_alignment = 2
+
+[node name="Centro" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -14.0
+offset_top = 0.0
+offset_right = 14.0
+offset_bottom = 16.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_fonte")
+theme_override_font_sizes/font_size = 16
+text = "VS"
+horizontal_alignment = 1
+
+[node name="Anuncio" type="Label" parent="."]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -42.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.09, 0.14, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_fonte")
+theme_override_font_sizes/font_size = 32
+text = "LUTE!"
+horizontal_alignment = 1
+vertical_alignment = 1

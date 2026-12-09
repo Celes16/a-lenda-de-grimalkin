@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/saida_rua.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="2_fonte"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_saida"]
+size = Vector2(24, 120)
+
+[node name="SaidaRua" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -50)
+shape = SubResource("RectangleShape2D_saida")
+
+[node name="Aviso" type="Label" parent="."]
+offset_left = -70.0
+offset_top = -48.0
+offset_right = 10.0
+offset_bottom = -34.0
+theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_fonte")
+theme_override_font_sizes/font_size = 16
+text = "Espere os gatinhos."
+horizontal_alignment = 1

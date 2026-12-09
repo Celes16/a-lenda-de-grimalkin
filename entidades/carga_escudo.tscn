@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/carga_escudo.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/frasco_luz.png" id="2_tex"]
+[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="3_fonte"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 12, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1"]
+atlas = ExtResource("2_tex")
+region = Rect2(12, 0, 12, 13)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_frasco"]
+animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frasco"]
+size = Vector2(14, 14)
+
+[node name="CargaEscudo" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_frasco")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_frasco")
+
+[node name="Aviso" type="Label" parent="."]
+offset_left = -20.0
+offset_top = -22.0
+offset_right = 20.0
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(0.55, 1, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_fonte")
+theme_override_font_sizes/font_size = 16
+text = "+1"
+horizontal_alignment = 1

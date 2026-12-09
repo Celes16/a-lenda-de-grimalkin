@@ -247,6 +247,74 @@ const PERSONAGENS: Array = [
 			{"texto": "Se sobrar uma lata, guarde. A próxima subida é longa."},
 		],
 	},
+	# ── VILAREJO (DEPOIS DO SEGUNDO PARKOUR). AS FALAS FICAM PRONTAS PRA
+	# PRÓXIMA FOGUEIRA, QUE AINDA NÃO EXISTE.
+	{
+		"id": "vilarejo_gato_01",
+		"nome": "Ameixa",
+		"sprite": "res://sprites/acampamento/gatos/ameixa.png",
+		"folha_curado": "res://sprites/acampamento/gatos/ameixa_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/ameixa_zumbi.png",
+		"falas": [
+			{"quem": "narracao", "texto": "Ameixa passa a pata nas unhas, cheias de farpas."},
+			{"texto": "Eu era a tanoeira da vila. Fazia barril, balde, tina."},
+			{"texto": "O rato encomendou cem barris de uma vez. Pagou adiantado, em moeda do castelo."},
+			{"quem": "grimalkin", "texto": "Os barris que desceram para o poço."},
+			{"texto": "Eu não sabia o que ia dentro. Mas fui eu que fechei cada um."},
+		],
+		"repetir": [
+			{"texto": "Se eu fizer barril de novo, vai ser só para água da chuva."},
+		],
+	},
+	{
+		"id": "vilarejo_gato_02",
+		"nome": "Trigo",
+		"sprite": "res://sprites/acampamento/gatos/trigo.png",
+		"folha_curado": "res://sprites/acampamento/gatos/trigo_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/trigo_zumbi.png",
+		"falas": [
+			{"texto": "O moinho era meu. Depois que a vila bebeu, os ratos de braço de ferro tomaram ele."},
+			{"texto": "Tiraram as pedras e puseram engrenagens. Agora o moinho faz peças para as máquinas."},
+			{"se_presente": "floresta2_gato_01", "texto": "A Malva sabe. O fio de cobre dela ia para lá."},
+			{"texto": "Quando o vento vem do castelo, dá para ouvir o barulho daqui."},
+		],
+		"repetir": [
+			{"texto": "Ainda tenho farinha no pelo. Não sai de jeito nenhum."},
+		],
+	},
+	{
+		"id": "vilarejo_gato_03",
+		"nome": "Lume",
+		"sprite": "res://sprites/acampamento/gatos/lume.png",
+		"folha_curado": "res://sprites/acampamento/gatos/lume_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/lume_zumbi.png",
+		"falas": [
+			{"texto": "Eu acendia os lampiões da rua toda noite. Desde o soro, quem acende são os ratos."},
+			{"texto": "Eles não precisam da luz. Precisam que ninguém ande no escuro sem ser visto."},
+			{"quem": "grimalkin", "texto": "Os ratos de metal vigiam a vila."},
+			{"texto": "Vigiam o caminho do castelo. A vila é só a porta."},
+		],
+		"repetir": [
+			{"texto": "Amanhã quero acender um lampião só para mim."},
+		],
+	},
+	{
+		"id": "vilarejo_gato_04",
+		"nome": "Nanquim",
+		"sprite": "res://sprites/acampamento/gatos/nanquim.png",
+		"folha_curado": "res://sprites/acampamento/gatos/nanquim_curado.png",
+		"folha_zumbi": "res://sprites/zumbis/nanquim_zumbi.png",
+		"falas": [
+			{"texto": "Eu escrevia as cartas da vila. Guardei uma cópia de tudo o que o castelo mandou."},
+			{"texto": "A última ordem dizia: todos os gatos no portão norte, ao anoitecer."},
+			{"texto": "Assinada pela corte. Mas a letra era a do rato."},
+			{"quem": "grimalkin", "texto": "Onde estão essas cartas?"},
+			{"texto": "Na minha mesa, embaixo do tinteiro. Se a casa ainda estiver de pé."},
+		],
+		"repetir": [
+			{"texto": "Tenho tinta nas patas até hoje. Combina com o resto de mim."},
+		],
+	},
 ]
 
 
@@ -269,8 +337,9 @@ const PRESENTE := [
 	{"texto": "Se estiver ferido, aperte {I} e coma uma. Só não dá para carregar mais de três."},
 	{"quem": "narracao", "texto": "{nome} empurra um amuleto de vidro para perto do Grimalkin. Dentro dele, uma luz verde-água se mexe devagar."},
 	{"texto": "Era dos alquimistas. Aperte {K} e ele abre uma bolha em volta de você."},
-	{"texto": "A luz dos robôs não atravessa, e os gatos do soro não chegam perto."},
+	{"texto": "A luz dos robôs não atravessa. Só a luz: gato do soro e espinho machucam do mesmo jeito."},
 	{"texto": "Quem estiver junto de você fica protegido também. A luz dá para quatro bolhas, e cada uma dura pouco."},
+	{"texto": "Depois de cada bolha o vidro esvazia e leva um tempo para encher de novo. Fique de olho nele."},
 	{"quem": "grimalkin", "texto": "Vou guardar para quando estiver levando alguém até o portal."},
 ]
 
@@ -284,7 +353,7 @@ const LEMBRETE := [
 const PRESENTE_SEM_GATOS := [
 	{"quem": "narracao", "texto": "Ao lado da fogueira há um amuleto de vidro e uma lata de salmão vazia, com um bilhete preso embaixo."},
 	{"quem": "narracao", "texto": "\"Os gatos do soro da próxima floresta comem salmão de lata, e sempre sobra alguma pelo caminho. Aperte {I} para comer uma. Não dá para levar mais de três.\""},
-	{"quem": "narracao", "texto": "\"O amuleto abre uma bolha que segura a luz dos robôs e afasta os gatos do soro. Aperte {K}. Protege quem estiver perto. A luz dá para quatro vezes.\""},
+	{"quem": "narracao", "texto": "\"O amuleto abre uma bolha que segura a luz dos robôs. Aperte {K}. Protege quem estiver perto. A luz dá para quatro vezes, e o vidro leva um tempo para encher entre uma e outra.\""},
 	{"quem": "narracao", "texto": "\"Os alquimistas.\""},
 	{"quem": "grimalkin", "texto": "Quatro vezes. Vou guardar para quem precisar."},
 ]

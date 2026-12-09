@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://ii1a07npplbf"]
 
-[ext_resource type="PackedScene" uid="uid://cg8b5eyhfn2in" path="res://entidades/parallax_2d.tscn" id="2_sng2h"]
+[ext_resource type="PackedScene" path="res://entidades/fundo_noite.tscn" id="2_jrd6n"]
 [ext_resource type="TileSet" uid="uid://p3fpylybpygg" path="res://entidades/tileset_floresta.tres" id="3_5g16k"]
 [ext_resource type="TileSet" uid="uid://eltcr8krm3yh" path="res://tiles/decoracao.tres" id="3_xwcet"]
 [ext_resource type="Texture2D" uid="uid://k3bmfnj6dual" path="res://sprites/Seasonal Tilesets/3 - Tropics/Tropics_entities (16 x 16).png" id="5_p1ry8"]
@@ -74,7 +74,8 @@ metadata/_edit_vertical_guides_ = [1114.0]
 [node name="Player" parent="." unique_id=135050333 instance=ExtResource("14_ve786")]
 position = Vector2(150, 185)
 
-[node name="Parallax2D" parent="." unique_id=897196028 instance=ExtResource("2_sng2h")]
+[node name="FundoNoite" parent="." unique_id=2027270306 instance=ExtResource("2_jrd6n")]
+position = Vector2(0, 28)
 
 [node name="Tiles" type="Node2D" parent="." unique_id=1138643287]
 position = Vector2(124, 26)

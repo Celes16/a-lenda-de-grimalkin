@@ -27,6 +27,10 @@ extends CanvasLayer
 @export var espera_botoes: float = 0.6
 ## DURAÇÃO DO ESCURECIMENTO, EM SEGUNDOS.
 @export var duracao_fade: float = 0.6
+## CENA DO BOTÃO "MENU PRINCIPAL". CAMINHO ESCRITO AQUI E NÃO A CENA PRINCIPAL
+## DO PROJETO: ENQUANTO A CENA PRINCIPAL FOR A ABERTURA (game.tscn), O BOTÃO
+## LEVAVA PRA PRIMEIRA FASE EM VEZ DO MENU.
+@export_file("*.tscn") var cena_menu: String = "res://scene/menu_inicial.tscn"
 
 @onready var fundo: ColorRect = $Fundo
 @onready var centro: Control = $Centro
@@ -74,14 +78,12 @@ func _tentar_de_novo() -> void:
 	get_tree().reload_current_scene()
 
 
-# ZERA O PROGRESSO E VAI PRA CENA PRINCIPAL DO PROJETO, QUE É O MENU INICIAL.
-# LÊ A CENA DAS CONFIGURAÇÕES DO PROJETO EM VEZ DE UM CAMINHO ESCRITO AQUI:
-# SE A CENA PRINCIPAL MUDAR, ESTE BOTÃO ACOMPANHA SEM MEXER NO CÓDIGO.
+# ZERA O PROGRESSO E VAI PRO MENU INICIAL.
 func _ir_ao_menu() -> void:
 	_ligar_botoes(false)
 	Estado.resetar()
 	get_tree().paused = false
-	get_tree().change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	get_tree().change_scene_to_file(cena_menu)
 
 
 func _sair() -> void:

@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://dan45ghl8im21"]
 
 [ext_resource type="Script" uid="uid://d31bk4rfbw7wj" path="res://scripts/acampamento.gd" id="1_0lj1y"]
-[ext_resource type="PackedScene" uid="uid://cg8b5eyhfn2in" path="res://entidades/parallax_2d.tscn" id="1_et1ad"]
 [ext_resource type="TileSet" uid="uid://p3fpylybpygg" path="res://entidades/tileset_floresta.tres" id="2_spj64"]
 [ext_resource type="PackedScene" uid="uid://cptl7ipf1hya3" path="res://entidades/gatinho_fogueira.tscn" id="3_h5mg3"]
 [ext_resource type="Texture2D" uid="uid://c0leikbunsowg" path="res://sprites/Meow Knight/6184e235-554e-44fa-bd73-dab2b7e89c5f.png" id="3_n651e"]
 [ext_resource type="PackedScene" uid="uid://c5a4b6s66xtfv" path="res://entidades/Player.tscn" id="4_3omv3"]
+[ext_resource type="PackedScene" path="res://entidades/fundo_noite.tscn" id="4_n651e"]
 [ext_resource type="PackedScene" uid="uid://ds4dibt14u722" path="res://entidades/camera.tscn" id="5_kx2la"]
 [ext_resource type="PackedScene" uid="uid://ymyrs4xqckbe" path="res://entidades/caixa_dialogo.tscn" id="6_c3tkh"]
 [ext_resource type="Texture2D" uid="uid://d18wkqas1cjmn" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Tree.png" id="6_juwsc"]
@@ -51,9 +51,8 @@ cena_gatinho = ExtResource("3_h5mg3")
 retrato_grimalkin = ExtResource("3_n651e")
 debug_quantidade = 5
 
-[node name="Parallax2D" parent="." unique_id=897196028 instance=ExtResource("1_et1ad")]
-scroll_scale = Vector2(0.3, 0.3)
-scroll_offset = Vector2(-162, -11)
+[node name="FundoNoite" parent="." unique_id=774402155 instance=ExtResource("4_n651e")]
+position = Vector2(0, 21)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1699857560]
 position = Vector2(-162, -11)

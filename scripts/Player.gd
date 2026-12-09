@@ -71,6 +71,10 @@ const TEMPO_INVULNERAVEL = 0.9
 @export_group("Habilidades")
 ## BOLHA CRIADA AO APERTAR K. preload PELO MESMO MOTIVO DA TELA DE FIM DE JOGO.
 @export var cena_escudo: PackedScene = preload("res://entidades/escudo.tscn")
+## SEGUNDOS QUE O AMULETO LEVA PRA RECARREGAR DEPOIS QUE A BOLHA SOME. A
+## CONTAGEM COMEÇA NO FIM DA BOLHA, E NÃO NO APERTO DO K: CONTANDO DO APERTO,
+## UMA BOLHA DE 4 s DEIXARIA SÓ 1 s DE ESPERA, E A RECARGA NÃO EXISTIRIA.
+@export var recarga_escudo: float = 5.0
 
 signal vida_mudou(atual: int, maximo: int)
 signal morreu
@@ -102,6 +106,8 @@ var _segurando: float = 0.0
 # A BOLHA ATIVA, OU null. ELA SE APAGA SOZINHA NO FIM, E is_instance_valid()
 # DIZ SE AINDA EXISTE.
 var _escudo: Node2D = null
+# SEGUNDOS QUE FALTAM PRO AMULETO PODER SER USADO DE NOVO. 0 = PRONTO.
+var _recarga: float = 0.0
 
 
 func _ready() -> void:
@@ -158,6 +164,11 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_processar_cura(delta)
+	# A RECARGA CORRE NO _process E NÃO NO _physics_process: A CAIXA DE DIÁLOGO
+	# DESLIGA O _physics_process, E O AMULETO NÃO PODE FICAR PARADO DURANTE UMA
+	# CONVERSA. NA PAUSA (ESC) O _process TAMBÉM PARA, E A RECARGA ESPERA JUNTO.
+	if _recarga > 0.0:
+		_recarga = maxf(_recarga - delta, 0.0)
 
 
 # ──────────────────────────────────────────────── cura
@@ -419,10 +430,9 @@ func _voltar_ao_normal():
 func receber_dano(dano: int, origem_x: float = global_position.x) -> void:
 	if _morto or _invulneravel > 0.0:
 		return
-	# DENTRO DA BOLHA NADA MACHUCA: ZUMBI, DRONE, LASER E ESPINHO. CAIR NO
-	# ABISMO CONTINUA MATANDO, PORQUE A ZONA DE MORTE CHAMA matar(), NÃO ISTO.
-	if protegido():
-		return
+	# A BOLHA NÃO TORNA O GRIMALKIN INVULNERÁVEL: ELA SÓ DESFAZ OS LASERS ANTES
+	# QUE CHEGUEM NELE (escudo.gd E laser.gd). ZUMBI, DRONE, ESPINHO E O CHEFE
+	# MACHUCAM COM OU SEM BOLHA.
 
 	vida -= dano
 	vida_mudou.emit(maxi(vida, 0), VIDA_MAXIMA)
@@ -514,14 +524,17 @@ func comer_salmao() -> void:
 
 
 ## TECLA K. CRIA A BOLHA EM VOLTA DO GRIMALKIN.
-## COM UMA BOLHA JÁ ATIVA A TECLA NÃO FAZ NADA: DUAS BOLHAS JUNTAS GASTARIAM
-## UMA CARGA SEM PROTEGER NADA A MAIS.
+## COM UMA BOLHA JÁ ATIVA, OU COM O AMULETO RECARREGANDO, A TECLA NÃO FAZ NADA
+## (A HUD PISCA O CONTADOR EM VERMELHO). A CARGA SÓ É GASTA QUANDO A BOLHA
+## REALMENTE APARECE.
 func ativar_escudo() -> void:
-	if protegido() or cena_escudo == null or not Estado.gastar_escudo():
+	if protegido() or _recarga > 0.0 or cena_escudo == null or not Estado.gastar_escudo():
 		acao_negada.emit("escudo")
 		return
 	_escudo = cena_escudo.instantiate()
 	_escudo.alvo = self
+	# QUANDO A BOLHA SAI DA ÁRVORE (FIM DO TEMPO), A RECARGA COMEÇA.
+	_escudo.tree_exiting.connect(_ao_escudo_acabar)
 	# FILHA DA CENA E NÃO DO GRIMALKIN: COMO FILHA DELE, A BOLHA VIRARIA JUNTO
 	# COM O flip E HERDARIA O DESLOCAMENTO DE 15 PX DA ORIGEM. ELA MESMA SEGUE
 	# O CENTRO DO CORPO A CADA QUADRO.
@@ -529,9 +542,29 @@ func ativar_escudo() -> void:
 	escudo_ativado.emit()
 
 
+func _ao_escudo_acabar() -> void:
+	_escudo = null
+	_recarga = recarga_escudo
+
+
 ## true ENQUANTO A BOLHA EXISTE.
 func protegido() -> bool:
 	return _escudo != null and is_instance_valid(_escudo)
+
+
+## QUANTO DO AMULETO JÁ RECARREGOU, DE 0.0 (A BOLHA ACABOU DE SUMIR) A 1.0
+## (PRONTO). A HUD USA ISTO PRA ENCHER O ÍCONE DE BAIXO PRA CIMA.
+func carga_do_amuleto() -> float:
+	if recarga_escudo <= 0.0:
+		return 1.0
+	return 1.0 - _recarga / recarga_escudo
+
+
+## FRAÇÃO DO TEMPO QUE A BOLHA ATIVA AINDA TEM, DE 1.0 A 0.0. SEM BOLHA, 0.0.
+func tempo_da_bolha() -> float:
+	if not protegido() or not _escudo.has_method("restante"):
+		return 0.0
+	return _escudo.restante() / maxf(_escudo.duracao, 0.001)
 
 
 ## CENTRO DO CORPO NO MUNDO (X E Y). A BOLHA E OS ROBÔS USAM ISTO.

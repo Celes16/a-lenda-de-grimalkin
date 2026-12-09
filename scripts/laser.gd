@@ -43,6 +43,12 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _desfeito:
 		return
+	# A PRÓPRIA BALA PERGUNTA SE ENTROU NUMA BOLHA, ALÉM DA BOLHA PROCURAR AS
+	# BALAS: UM TIRO QUE NASCE DENTRO DELA (RATO OU MINI ROBÔ ENCOSTADO NO
+	# GRIMALKIN) PODERIA ACERTAR ANTES DE A BOLHA RODAR O QUADRO DELA.
+	if Escudo.protege(get_tree(), global_position):
+		desfazer()
+		return
 	position += direcao * velocidade * delta
 	_vivo += delta
 	if _vivo >= duracao:
@@ -70,6 +76,10 @@ func _ao_tocar(corpo: Node) -> void:
 	if _desfeito:
 		return
 	if corpo.is_in_group(grupo_do_jogador):
+		# DENTRO DA BOLHA O TIRO SE DESFAZ EM VEZ DE MACHUCAR.
+		if Escudo.protege(get_tree(), global_position):
+			desfazer()
+			return
 		if corpo.has_method("receber_dano"):
 			# DEFERIDO: ESTE SINAL CHEGA NO MEIO DA CHECAGEM DE COLISÕES, E O
 			# DANO DESLIGA A Hitbox DO GRIMALKIN, O QUE O GODOT NÃO DEIXA

@@ -346,7 +346,8 @@ func _debug_ativo() -> bool:
 # NÃO FORAM ENCONTRADOS); NA VISITA 2 ENTRAM OS DAS DUAS.
 func _simular_resgate(n: int) -> void:
 	var possiveis: Array = FalasFogueira.PERSONAGENS.filter(
-		func(p): return visita == 2 or p["id"].begins_with("floresta_gato_"))
+		func(p): return p["id"].begins_with("floresta_gato_") \
+			or (visita == 2 and p["id"].begins_with("floresta2_gato_")))
 	var total := possiveis.size()
 	n = clampi(n, 0, total)
 	var ordem := range(total)

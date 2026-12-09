@@ -1,0 +1,225 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/arena_ferrugem.gd" id="1_ttxir"]
+[ext_resource type="Texture2D" uid="uid://c0leikbunsowg" path="res://sprites/Meow Knight/6184e235-554e-44fa-bd73-dab2b7e89c5f.png" id="2_07u77"]
+[ext_resource type="AudioStream" uid="uid://dx7galj1duq17" path="res://audio/Loops/mp3/5. Riders of the Storm.mp3" id="3_mdkrw"]
+[ext_resource type="AudioStream" uid="uid://nn55xdfqyge" path="res://audio/Loops/mp3/28. Tales of the Hearth.mp3" id="4_r0tix"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/castelo_parede.png" id="5_a6dp0"]
+[ext_resource type="TileSet" path="res://entidades/tileset_castelo.tres" id="6_6cpi4"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/janela_gotica.png" id="7_5hsnn"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/trono.png" id="8_hjs7r"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/cortina.png" id="9_xky4y"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/estandarte_grande.png" id="10_2vh1f"]
+[ext_resource type="PackedScene" path="res://entidades/lustre.tscn" id="11_cknfd"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/faixa_meio.png" id="12_re1o3"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/faixa_ponta.png" id="13_yviqf"]
+[ext_resource type="FontFile" uid="uid://csax6c5cqn2ps" path="res://fontes/m5x7.ttf" id="14_xa65i"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/escotilha.png" id="15_bfil1"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/porta_castelo.png" id="16_cfa1g"]
+[ext_resource type="Texture2D" path="res://sprites/castelo/grade_portao.png" id="17_3wcfr"]
+[ext_resource type="PackedScene" uid="uid://rhlx3dpwe8tn" path="res://entidades/level_end.tscn" id="18_fnioc"]
+[ext_resource type="PackedScene" path="res://entidades/ferrugem.tscn" id="19_04ddx"]
+[ext_resource type="PackedScene" uid="uid://c5a4b6s66xtfv" path="res://entidades/Player.tscn" id="20_dloa7"]
+[ext_resource type="PackedScene" uid="uid://ds4dibt14u722" path="res://entidades/camera.tscn" id="21_fcdkw"]
+[ext_resource type="PackedScene" uid="uid://ymyrs4xqckbe" path="res://entidades/caixa_dialogo.tscn" id="22_vlcvi"]
+[ext_resource type="PackedScene" uid="uid://dmfwhk6aoimu4" path="res://entidades/hud.tscn" id="23_umxr4"]
+[ext_resource type="PackedScene" path="res://entidades/hud_luta.tscn" id="24_mjr10"]
+[ext_resource type="Script" uid="uid://i6qedp3kf3c3" path="res://musica_da_cena.gd" id="25_g8xgn"]
+[ext_resource type="AudioStream" uid="uid://tivx4glcx2ec" path="res://audio/Loops/mp3/12. March of Iron.mp3" id="26_i37vf"]
+
+[sub_resource type="Gradient" id="Gradient_rxe6w"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yrp8m"]
+gradient = SubResource("Gradient_rxe6w")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_bweg2"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_uecjv"]
+gradient = SubResource("Gradient_bweg2")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="SalaoFerrugem" type="Node2D" unique_id=61837874]
+script = ExtResource("1_ttxir")
+retrato_grimalkin = ExtResource("2_07u77")
+musica_luta = ExtResource("3_mdkrw")
+musica_conversa = ExtResource("4_r0tix")
+
+[node name="ParedeFundo" type="Sprite2D" parent="." unique_id=887558063]
+z_index = -20
+texture_repeat = 2
+position = Vector2(-128, -48)
+texture = ExtResource("5_a6dp0")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 300)
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=520061893]
+tile_map_data = PackedByteArray("AAD6//3/AAABAAEAAAD6//7/AAABAAIAAAD6////AAABAAEAAAD6/wAAAAABAAEAAAD6/wEAAAABAAEAAAD6/wIAAAABAAEAAAD6/wMAAAABAAEAAAD6/wQAAAABAAEAAAD6/wUAAAABAAEAAAD6/wYAAAABAAEAAAD6/wcAAAABAAEAAAD6/wgAAAABAAEAAAD6/wkAAAABAAEAAAD6/woAAAABAAEAAAD6/wsAAAABAAEAAAD6/wwAAAABAAEAAAD6/w0AAAABAAEAAAD6/w4AAAABAAEAAAD6/w8AAAABAAEAAAD7//3/AAABAAEAAAD7//7/AAABAAIAAAD7////AAABAAEAAAD7/wAAAAABAAEAAAD7/wEAAAABAAEAAAD7/wIAAAABAAEAAAD7/wMAAAABAAEAAAD7/wQAAAABAAEAAAD7/wUAAAABAAEAAAD7/wYAAAABAAEAAAD7/wcAAAABAAEAAAD7/wgAAAABAAEAAAD7/wkAAAABAAEAAAD7/woAAAABAAEAAAD7/wsAAAABAAEAAAD7/wwAAAABAAEAAAD7/w0AAAABAAEAAAD7/w4AAAABAAEAAAD7/w8AAAABAAEAAAD8//3/AAABAAEAAAD8//7/AAABAAIAAAD8////AAABAAEAAAD8/wAAAAABAAEAAAD8/wEAAAABAAEAAAD8/wIAAAABAAEAAAD8/wMAAAABAAEAAAD8/wQAAAABAAEAAAD8/wUAAAABAAEAAAD8/wYAAAABAAEAAAD8/wcAAAABAAEAAAD8/wgAAAABAAEAAAD8/wkAAAABAAEAAAD8/woAAAABAAEAAAD8/wsAAAABAAEAAAD8/wwAAAABAAEAAAD8/w0AAAABAAEAAAD8/w4AAAABAAEAAAD8/w8AAAABAAEAAAD9//3/AAABAAEAAAD9//7/AAABAAIAAAD9////AAABAAEAAAD9/wAAAAABAAEAAAD9/wEAAAABAAEAAAD9/wIAAAABAAEAAAD9/wMAAAABAAEAAAD9/wQAAAABAAEAAAD9/wUAAAABAAEAAAD9/wYAAAABAAEAAAD9/wcAAAABAAEAAAD9/wgAAAABAAEAAAD9/wkAAAABAAEAAAD9/woAAAABAAEAAAD9/wsAAAABAAEAAAD9/wwAAAABAAEAAAD9/w0AAAABAAEAAAD9/w4AAAABAAEAAAD9/w8AAAABAAEAAAD+//3/AAABAAEAAAD+//7/AAABAAIAAAD+////AAABAAEAAAD+/wAAAAABAAEAAAD+/wEAAAABAAEAAAD+/wIAAAABAAEAAAD+/wMAAAABAAEAAAD+/wQAAAABAAEAAAD+/wUAAAABAAEAAAD+/wYAAAABAAEAAAD+/wcAAAABAAEAAAD+/wgAAAABAAEAAAD+/wkAAAABAAEAAAD+/woAAAABAAEAAAD+/wsAAAABAAEAAAD+/wwAAAABAAEAAAD+/w0AAAABAAEAAAD+/w4AAAABAAEAAAD+/w8AAAABAAEAAAD///3/AAABAAEAAAD///7/AAABAAIAAAD/////AAABAAEAAAD//wAAAAABAAEAAAD//wEAAAABAAEAAAD//wIAAAABAAEAAAD//wMAAAABAAEAAAD//wQAAAABAAEAAAD//wUAAAABAAEAAAD//wYAAAABAAEAAAD//wcAAAABAAEAAAD//wgAAAABAAEAAAD//wkAAAABAAEAAAD//woAAAABAAEAAAD//wsAAAABAAEAAAD//wwAAAABAAEAAAD//w0AAAABAAEAAAD//w4AAAABAAEAAAD//w8AAAABAAEAAAAUAP3/AAABAAEAAAAUAP7/AAABAAIAAAAUAP//AAABAAEAAAAUAAAAAAABAAEAAAAUAAEAAAABAAEAAAAUAAIAAAABAAEAAAAUAAMAAAABAAEAAAAUAAQAAAABAAEAAAAUAAUAAAABAAEAAAAUAAYAAAABAAEAAAAUAAcAAAABAAEAAAAUAAgAAAABAAEAAAAUAAkAAAABAAEAAAAUAAoAAAABAAEAAAAUAAsAAAABAAEAAAAUAAwAAAABAAEAAAAUAA0AAAABAAEAAAAUAA4AAAABAAEAAAAUAA8AAAABAAEAAAAVAP3/AAABAAEAAAAVAP7/AAABAAIAAAAVAP//AAABAAEAAAAVAAAAAAABAAEAAAAVAAEAAAABAAEAAAAVAAIAAAABAAEAAAAVAAMAAAABAAEAAAAVAAQAAAABAAEAAAAVAAUAAAABAAEAAAAVAAYAAAABAAEAAAAVAAcAAAABAAEAAAAVAAgAAAABAAEAAAAVAAkAAAABAAEAAAAVAAoAAAABAAEAAAAVAAsAAAABAAEAAAAVAAwAAAABAAEAAAAVAA0AAAABAAEAAAAVAA4AAAABAAEAAAAVAA8AAAABAAEAAAAWAP3/AAABAAEAAAAWAP7/AAABAAIAAAAWAP//AAABAAEAAAAWAAAAAAABAAEAAAAWAAEAAAABAAEAAAAWAAIAAAABAAEAAAAWAAMAAAABAAEAAAAWAAQAAAABAAEAAAAWAAUAAAABAAEAAAAWAAYAAAABAAEAAAAWAAcAAAABAAEAAAAWAAgAAAABAAEAAAAWAAkAAAABAAEAAAAWAAoAAAABAAEAAAAWAAsAAAABAAEAAAAWAAwAAAABAAEAAAAWAA0AAAABAAEAAAAWAA4AAAABAAEAAAAWAA8AAAABAAEAAAAXAP3/AAABAAEAAAAXAP7/AAABAAIAAAAXAP//AAABAAEAAAAXAAAAAAABAAEAAAAXAAEAAAABAAEAAAAXAAIAAAABAAEAAAAXAAMAAAABAAEAAAAXAAQAAAABAAEAAAAXAAUAAAABAAEAAAAXAAYAAAABAAEAAAAXAAcAAAABAAEAAAAXAAgAAAABAAEAAAAXAAkAAAABAAEAAAAXAAoAAAABAAEAAAAXAAsAAAABAAEAAAAXAAwAAAABAAEAAAAXAA0AAAABAAEAAAAXAA4AAAABAAEAAAAXAA8AAAABAAEAAAAYAP3/AAABAAEAAAAYAP7/AAABAAIAAAAYAP//AAABAAEAAAAYAAAAAAABAAEAAAAYAAEAAAABAAEAAAAYAAIAAAABAAEAAAAYAAMAAAABAAEAAAAYAAQAAAABAAEAAAAYAAUAAAABAAEAAAAYAAYAAAABAAEAAAAYAAcAAAABAAEAAAAYAAgAAAABAAEAAAAYAAkAAAABAAEAAAAYAAoAAAABAAEAAAAYAAsAAAABAAEAAAAYAAwAAAABAAEAAAAYAA0AAAABAAEAAAAYAA4AAAABAAEAAAAYAA8AAAABAAEAAAAZAP3/AAABAAEAAAAZAP7/AAABAAIAAAAZAP//AAABAAEAAAAZAAAAAAABAAEAAAAZAAEAAAABAAEAAAAZAAIAAAABAAEAAAAZAAMAAAABAAEAAAAZAAQAAAABAAEAAAAZAAUAAAABAAEAAAAZAAYAAAABAAEAAAAZAAcAAAABAAEAAAAZAAgAAAABAAEAAAAZAAkAAAABAAEAAAAZAAoAAAABAAEAAAAZAAsAAAABAAEAAAAZAAwAAAABAAEAAAAZAA0AAAABAAEAAAAZAA4AAAABAAEAAAAZAA8AAAABAAEAAAAAAP3/AAABAAEAAAAAAP7/AAABAAIAAAABAP3/AAABAAEAAAABAP7/AAABAAIAAAACAP3/AAABAAEAAAACAP7/AAABAAIAAAADAP3/AAABAAEAAAADAP7/AAABAAIAAAAEAP3/AAABAAEAAAAEAP7/AAABAAIAAAAFAP3/AAABAAEAAAAFAP7/AAABAAIAAAAGAP3/AAABAAEAAAAGAP7/AAABAAIAAAAHAP3/AAABAAEAAAAHAP7/AAABAAIAAAAIAP3/AAABAAEAAAAIAP7/AAABAAIAAAAJAP3/AAABAAEAAAAJAP7/AAABAAIAAAAKAP3/AAABAAEAAAAKAP7/AAABAAIAAAALAP3/AAABAAEAAAALAP7/AAABAAIAAAAMAP3/AAABAAEAAAAMAP7/AAABAAIAAAANAP3/AAABAAEAAAANAP7/AAABAAIAAAAOAP3/AAABAAEAAAAOAP7/AAABAAIAAAAPAP3/AAABAAEAAAAPAP7/AAABAAIAAAAQAP3/AAABAAEAAAAQAP7/AAABAAIAAAARAP3/AAABAAEAAAARAP7/AAABAAIAAAASAP3/AAABAAEAAAASAP7/AAABAAIAAAATAP3/AAABAAEAAAATAP7/AAABAAIAAAAAAAsAAAAEAAEAAAAAAAwAAAAAAAEAAAAAAA0AAAAAAAEAAAAAAA4AAAAAAAEAAAAAAA8AAAAAAAEAAAABAAsAAAAFAAEAAAABAAwAAAABAAEAAAABAA0AAAABAAEAAAABAA4AAAABAAEAAAABAA8AAAABAAEAAAACAAsAAAAFAAEAAAACAAwAAAABAAEAAAACAA0AAAABAAEAAAACAA4AAAABAAEAAAACAA8AAAABAAEAAAADAAsAAAAFAAEAAAADAAwAAAABAAEAAAADAA0AAAABAAEAAAADAA4AAAABAAEAAAADAA8AAAABAAEAAAAEAAsAAAAFAAEAAAAEAAwAAAABAAEAAAAEAA0AAAABAAEAAAAEAA4AAAABAAEAAAAEAA8AAAABAAEAAAAFAAsAAAAFAAEAAAAFAAwAAAABAAEAAAAFAA0AAAABAAEAAAAFAA4AAAABAAEAAAAFAA8AAAABAAEAAAAGAAsAAAAFAAEAAAAGAAwAAAABAAEAAAAGAA0AAAABAAEAAAAGAA4AAAABAAEAAAAGAA8AAAABAAEAAAAHAAsAAAAFAAEAAAAHAAwAAAABAAEAAAAHAA0AAAABAAEAAAAHAA4AAAABAAEAAAAHAA8AAAABAAEAAAAIAAsAAAAFAAEAAAAIAAwAAAABAAEAAAAIAA0AAAABAAEAAAAIAA4AAAABAAEAAAAIAA8AAAABAAEAAAAJAAsAAAAFAAEAAAAJAAwAAAABAAEAAAAJAA0AAAABAAEAAAAJAA4AAAABAAEAAAAJAA8AAAABAAEAAAAKAAsAAAAFAAEAAAAKAAwAAAABAAEAAAAKAA0AAAABAAEAAAAKAA4AAAABAAEAAAAKAA8AAAABAAEAAAALAAsAAAAFAAEAAAALAAwAAAABAAEAAAALAA0AAAABAAEAAAALAA4AAAABAAEAAAALAA8AAAABAAEAAAAMAAsAAAAFAAEAAAAMAAwAAAABAAEAAAAMAA0AAAABAAEAAAAMAA4AAAABAAEAAAAMAA8AAAABAAEAAAANAAsAAAAFAAEAAAANAAwAAAABAAEAAAANAA0AAAABAAEAAAANAA4AAAABAAEAAAANAA8AAAABAAEAAAAOAAsAAAAFAAEAAAAOAAwAAAABAAEAAAAOAA0AAAABAAEAAAAOAA4AAAABAAEAAAAOAA8AAAABAAEAAAAPAAsAAAAFAAEAAAAPAAwAAAABAAEAAAAPAA0AAAABAAEAAAAPAA4AAAABAAEAAAAPAA8AAAABAAEAAAAQAAsAAAAFAAEAAAAQAAwAAAABAAEAAAAQAA0AAAABAAEAAAAQAA4AAAABAAEAAAAQAA8AAAABAAEAAAARAAsAAAAFAAEAAAARAAwAAAABAAEAAAARAA0AAAABAAEAAAARAA4AAAABAAEAAAARAA8AAAABAAEAAAASAAsAAAAFAAEAAAASAAwAAAABAAEAAAASAA0AAAABAAEAAAASAA4AAAABAAEAAAASAA8AAAABAAEAAAATAAsAAAAGAAEAAAATAAwAAAACAAEAAAATAA0AAAACAAEAAAATAA4AAAACAAEAAAATAA8AAAACAAEAAAA=")
+tile_set = ExtResource("6_6cpi4")
+
+[node name="Decoracao" type="Node2D" parent="." unique_id=614222905]
+
+[node name="Janela1" type="Sprite2D" parent="Decoracao" unique_id=1250433926]
+z_index = -12
+position = Vector2(50, 108)
+texture = ExtResource("7_5hsnn")
+
+[node name="LuarJanela1" type="PointLight2D" parent="Decoracao" unique_id=1854465588]
+position = Vector2(50, 116)
+color = Color(0.72, 0.6, 1, 1)
+energy = 0.45
+texture = SubResource("GradientTexture2D_yrp8m")
+texture_scale = 1.6
+
+[node name="Janela2" type="Sprite2D" parent="Decoracao" unique_id=2007362512]
+z_index = -12
+position = Vector2(270, 108)
+texture = ExtResource("7_5hsnn")
+
+[node name="LuarJanela2" type="PointLight2D" parent="Decoracao" unique_id=578572209]
+position = Vector2(270, 116)
+color = Color(0.72, 0.6, 1, 1)
+energy = 0.45
+texture = SubResource("GradientTexture2D_uecjv")
+texture_scale = 1.6
+
+[node name="Trono" type="Sprite2D" parent="Decoracao" unique_id=1038367287]
+z_index = -8
+position = Vector2(160, 143)
+texture = ExtResource("8_hjs7r")
+
+[node name="Cortina" type="Sprite2D" parent="Decoracao" unique_id=960266899]
+z_index = -9
+position = Vector2(160, -8)
+texture = ExtResource("9_xky4y")
+
+[node name="Estandarte1" type="Sprite2D" parent="Decoracao" unique_id=1692996525]
+z_index = -8
+position = Vector2(110, 84)
+texture = ExtResource("10_2vh1f")
+
+[node name="Estandarte2" type="Sprite2D" parent="Decoracao" unique_id=1145592359]
+z_index = -8
+position = Vector2(210, 84)
+texture = ExtResource("10_2vh1f")
+
+[node name="Lustre1" parent="Decoracao" unique_id=99669306 instance=ExtResource("11_cknfd")]
+position = Vector2(100, -16)
+
+[node name="Lustre2" parent="Decoracao" unique_id=583428006 instance=ExtResource("11_cknfd")]
+position = Vector2(220, -16)
+
+[node name="Faixa" type="Node2D" parent="Decoracao" unique_id=592371313]
+z_index = -8
+position = Vector2(160, 60)
+
+[node name="Meio" type="Sprite2D" parent="Decoracao/Faixa" unique_id=1366694801]
+texture_repeat = 2
+texture = ExtResource("12_re1o3")
+region_enabled = true
+region_rect = Rect2(0, 0, 89, 16)
+
+[node name="PontaEsquerda" type="Sprite2D" parent="Decoracao/Faixa" unique_id=1505818725]
+position = Vector2(-52.5, 0)
+texture = ExtResource("13_yviqf")
+
+[node name="PontaDireita" type="Sprite2D" parent="Decoracao/Faixa" unique_id=753781432]
+position = Vector2(52.5, 0)
+texture = ExtResource("13_yviqf")
+flip_h = true
+
+[node name="Texto" type="Label" parent="Decoracao/Faixa" unique_id=110597075]
+offset_left = -84.5
+offset_top = -9.0
+offset_right = 84.5
+offset_bottom = 14.0
+theme_override_fonts/font = ExtResource("14_xa65i")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.98, 0.84, 0.45, 1)
+text = "NINGUÉM PASSA"
+horizontal_alignment = 1
+
+[node name="Escotilha40" type="Sprite2D" parent="Decoracao" unique_id=1966731645]
+z_index = -4
+position = Vector2(40, -2)
+texture = ExtResource("15_bfil1")
+
+[node name="Saida" type="Marker2D" parent="Decoracao/Escotilha40" unique_id=361172633 groups=["escotilha"]]
+position = Vector2(0, 16)
+
+[node name="Escotilha160" type="Sprite2D" parent="Decoracao" unique_id=1534562898]
+z_index = -4
+position = Vector2(160, -2)
+texture = ExtResource("15_bfil1")
+
+[node name="Saida" type="Marker2D" parent="Decoracao/Escotilha160" unique_id=41318018 groups=["escotilha"]]
+position = Vector2(0, 16)
+
+[node name="Escotilha280" type="Sprite2D" parent="Decoracao" unique_id=231741437]
+z_index = -4
+position = Vector2(280, -2)
+texture = ExtResource("15_bfil1")
+
+[node name="Saida" type="Marker2D" parent="Decoracao/Escotilha280" unique_id=2059563629 groups=["escotilha"]]
+position = Vector2(0, 16)
+
+[node name="PortaAberta" type="Sprite2D" parent="Decoracao" unique_id=198200408]
+z_index = -7
+position = Vector2(300, 152)
+texture = ExtResource("16_cfa1g")
+
+[node name="PortaFechada" type="Sprite2D" parent="." unique_id=1863548536]
+z_index = -6
+position = Vector2(300, 152.75)
+scale = Vector2(0.55, 0.75)
+texture = ExtResource("17_3wcfr")
+
+[node name="Porta" parent="." unique_id=2142423227 instance=ExtResource("18_fnioc")]
+position = Vector2(306, 162)
+cena_seguinte = "res://scene/castelo2.tscn"
+
+[node name="Ferrugem" parent="." unique_id=1038220486 instance=ExtResource("19_04ddx")]
+position = Vector2(250, 176)
+arena_max_x = 290.0
+
+[node name="IndicadorE" type="Label" parent="." unique_id=50040573]
+offset_left = 242.0
+offset_top = 120.0
+offset_right = 258.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("14_xa65i")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.69, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "E"
+horizontal_alignment = 1
+
+[node name="Player" parent="." unique_id=135050333 instance=ExtResource("20_dloa7")]
+position = Vector2(30, 166)
+
+[node name="Camera" parent="." unique_id=1589397678 instance=ExtResource("21_fcdkw")]
+position = Vector2(144, 104)
+limit_top = -48
+limit_right = 320
+limit_bottom = 224
+
+[node name="CaixaDialogo" parent="." unique_id=2001154201 instance=ExtResource("22_vlcvi")]
+
+[node name="HUD" parent="." unique_id=493431410 instance=ExtResource("23_umxr4")]
+
+[node name="HudLuta" parent="." unique_id=1429446838 instance=ExtResource("24_mjr10")]
+
+[node name="Noite" type="CanvasModulate" parent="." unique_id=1375819469]
+color = Color(0.66, 0.6, 0.78, 1)
+
+[node name="MusicaDaCena" type="Node" parent="." unique_id=2080468502]
+script = ExtResource("25_g8xgn")
+faixa = ExtResource("26_i37vf")

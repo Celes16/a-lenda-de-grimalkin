@@ -1,0 +1,18 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/castelo/acido.png" id="1_u4wed"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6qe0c"]
+texture = ExtResource("1_u4wed")
+0:0/animation_speed = 5.0
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 1.0
+0:0/animation_frame_2/duration = 1.0
+0:0/animation_frame_3/duration = 1.0
+0:0/0 = 0
+0:0/0/z_index = 2
+0:1/0 = 0
+0:1/0/z_index = 2
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_6qe0c")

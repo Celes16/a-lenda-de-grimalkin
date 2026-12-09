@@ -1,14 +1,14 @@
 [gd_scene format=4]
 
-[ext_resource type="Texture2D" path="res://sprites/Background_0.png" id="1_8e3s2"]
-[ext_resource type="TileSet" path="res://entidades/tileset_floresta.tres" id="2_hymvo"]
-[ext_resource type="Texture2D" path="res://sprites/Seasonal Tilesets/1 - Grassland/Grassland_entities (16 x 16).png" id="3_l6spc"]
-[ext_resource type="Texture2D" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Tree.png" id="4_gqla2"]
-[ext_resource type="Texture2D" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_TallGrass_1.png" id="5_dpsae"]
-[ext_resource type="Texture2D" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_LoneTrunk.png" id="6_7p1f3"]
-[ext_resource type="Texture2D" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Trunk_Center2.png" id="7_jjefj"]
-[ext_resource type="Texture2D" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Entry_2.png" id="8_35i56"]
-[ext_resource type="Texture2D" path="res://sprites/Meow Knight/Meow-Knight_Idle.png" id="9_amy4b"]
+[ext_resource type="PackedScene" path="res://entidades/fundo_noite.tscn" id="1_8e3s2"]
+[ext_resource type="TileSet" uid="uid://p3fpylybpygg" path="res://entidades/tileset_floresta.tres" id="2_hymvo"]
+[ext_resource type="Texture2D" uid="uid://brl6r5waju0x3" path="res://sprites/Seasonal Tilesets/1 - Grassland/Grassland_entities (16 x 16).png" id="3_l6spc"]
+[ext_resource type="Texture2D" uid="uid://d18wkqas1cjmn" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Tree.png" id="4_gqla2"]
+[ext_resource type="Texture2D" uid="uid://xswr1lrvf5m0" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_TallGrass_1.png" id="5_dpsae"]
+[ext_resource type="Texture2D" uid="uid://dw5phbwvaedgr" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_LoneTrunk.png" id="6_7p1f3"]
+[ext_resource type="Texture2D" uid="uid://ccc501nisnyc7" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Trunk_Center2.png" id="7_jjefj"]
+[ext_resource type="Texture2D" uid="uid://sf4hqxq36l3j" path="res://sprites/Multi_Platformer_Tileset_Free/GrassLand/Props/GrassLand_Entry_2.png" id="8_35i56"]
+[ext_resource type="Texture2D" uid="uid://dw3yjqvyoc7kf" path="res://sprites/Meow Knight/Meow-Knight_Idle.png" id="9_amy4b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yorot"]
 texture = ExtResource("3_l6spc")
@@ -160,18 +160,7 @@ animations = [{
 
 [node name="CenarioMenu" type="Node2D" unique_id=1323108875]
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1542493088]
-z_index = -4
-scroll_scale = Vector2(0.2, 0.2)
-repeat_size = Vector2(768, 0)
-autoscroll = Vector2(-4, 0)
-repeat_times = 3
-screen_offset = Vector2(0, -80)
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=685140447]
-z_index = -3
-position = Vector2(382, 14)
-texture = ExtResource("1_8e3s2")
+[node name="FundoNoite" parent="." unique_id=1552811479 instance=ExtResource("1_8e3s2")]
 
 [node name="Mapa" type="Node2D" parent="." unique_id=1825536404]
 
